@@ -161,7 +161,7 @@
     const onward = document.createElement("a");
     onward.className = "door";
     onward.href = "stage-5.html";
-    onward.textContent = "When the ordinary job breaks →";
+    onward.textContent = "When a step becomes a verdict →";
 
     actions.appendChild(copyButton);
     actions.appendChild(again);
@@ -173,7 +173,7 @@
     card.appendChild(actions);
     const note = document.createElement("p");
     note.className = "door-note";
-    note.textContent = "One kind of sentence still breaks every check you just used.";
+    note.textContent = "A careful step can still get promoted into a verdict the text never made.";
     card.appendChild(note);
     card.appendChild(onward);
     card.scrollIntoView({ block: "nearest" });
@@ -189,10 +189,9 @@
     const box = step.querySelector("[data-feedback]");
     step.querySelectorAll("[data-tag]").forEach(function (button) {
       button.addEventListener("click", function () {
-        if (button.disabled) return;
         step.querySelectorAll("[data-tag]").forEach(function (other) {
+          other.disabled = false;
           other.setAttribute("aria-pressed", other === button ? "true" : "false");
-          other.disabled = true;
         });
         tags[stepIndex] = button.dataset.tag;
         box.hidden = false;

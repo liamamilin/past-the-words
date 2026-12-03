@@ -17,8 +17,22 @@
       button.addEventListener("click", function () {
         row.querySelectorAll("button").forEach(function (other) {
           other.setAttribute("aria-pressed", other === button ? "true" : "false");
-          other.classList.remove("is-wrong");
+          other.classList.remove("is-wrong", "is-right");
         });
+        var hit = button.dataset.pick === row.dataset.answer;
+        button.classList.add(hit ? "is-right" : "is-wrong");
+        var local = row.querySelector("[data-local]");
+        if (!local) {
+          local = document.createElement("p");
+          local.className = "feedback";
+          local.setAttribute("data-local", "");
+          local.setAttribute("aria-live", "polite");
+          row.appendChild(local);
+        }
+        local.textContent = hit
+          ? row.dataset.why
+          : "That side fails the wall. " + row.dataset.why;
+        local.className = "feedback " + (hit ? "hold" : "miss");
       });
     });
   });

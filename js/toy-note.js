@@ -20,6 +20,18 @@
         block.querySelectorAll("button").forEach(function (other) {
           other.setAttribute("aria-pressed", other === button ? "true" : "false");
         });
+        var local = block.querySelector("[data-local]");
+        if (!local) {
+          local = document.createElement("p");
+          local.className = "feedback";
+          local.setAttribute("data-local", "");
+          local.setAttribute("aria-live", "polite");
+          block.appendChild(local);
+        }
+        var hit = button.dataset.move === block.dataset.answer;
+        local.textContent = notes[block.dataset.situation][button.dataset.move];
+        local.className = "feedback " + (hit ? "hold" : "miss");
+        next.hidden = true;
         say(feedback, "");
       });
     });
@@ -72,7 +84,24 @@
         group.querySelectorAll("button").forEach(function (other) {
           other.setAttribute("aria-pressed", other === button ? "true" : "false");
         });
-        say(feedbackNext, "");
+        var hit = button.dataset.value === group.dataset.answer;
+        var line = {
+          plate: {
+            refuse: "A plate is being offered. “I already ate” declines it. The words are doing that job.",
+            broke: "A broken promise needs someone saying you were supposed to wait. A plate is an offer.",
+            plain: "A flat lunch-log answers “did you ever eat?” A plate held out is an offer."
+          },
+          wait: {
+            broke: "“You said you would wait” names the broken plan. The same words are now that move.",
+            refuse: "Nobody is offering a plate. The next sentence is an accusation about waiting.",
+            plain: "A neutral lunch-log does not answer “you said you would wait.”"
+          },
+          bound: {
+            no: "The situation may choose only among moves these words can carry. Adoption is a different subject.",
+            yes: "A feeling in the kitchen cannot make the milk note mean a subject the words never bear."
+          }
+        }[group.dataset.group][button.dataset.value];
+        say(feedbackNext, line, hit ? "hold" : "miss");
       });
     });
   });
