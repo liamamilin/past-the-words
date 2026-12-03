@@ -1,0 +1,621 @@
+/* Stage 2 — Read relationships. Sentence sense does not explain how a passage is built. */
+(function (root) {
+  root.PTWTrails = root.PTWTrails || [];
+  root.PTWTrails.push(
+    {
+      id: "t4",
+      stage: 2,
+      seed: "You can settle what the words mean in one sentence. Why can the next sentence still be the wrong next sentence?",
+      seedGloss: "每一句都懂了，为什么下一句仍可能接错？",
+      chips: ["after is not because", "first the water, then the path", "the path closed because"],
+      endTitle: "Time order, step order, and a cause are different hinges.",
+      nextSeed: "You can tell a time order from a cause. What is a paragraph for when putting “then” between its parts would be a lie?",
+      findings: [
+        ["01", "The hinge", "“After” orders two events. “Because” claims a reason. The words can otherwise match."],
+        ["02", "Chronological", "A chronological passage is organized by time: what happened earlier, then later."],
+        ["03", "Sequential", "A sequential passage is organized as steps to do or make something."],
+        ["04", "Cause and effect", "A cause-and-effect passage is organized to show why, not merely what came next."],
+        ["05", "Three passages", "The same rain can be a clock, a set of steps, or a reason. The evidence is in the passage."]
+      ],
+      steps: [
+        {
+          id: "t4s1",
+          concepts: ["hinge"],
+          tag: "THE SEED · 01",
+          title: "Each sentence is clear. The link is not.",
+          intro: "You can paraphrase both sentences and still lie about how they connect.",
+          bridgeTitle: "“After” and “because” are not two spellings of the same job",
+          bridge: "You can read “She closed the door after he asked” and “She closed the door because he asked” with full accuracy. Each sentence, alone, is understood. They are not the same relationship. One only places his asking earlier. The other claims his asking is the reason. If you cannot point at the word that does the stronger job, you have a guess standing next to an order.",
+          anchor: "An order is not a cause. Point at the word that claims a reason.",
+          eyebrow: "PLAY 01 · THE HINGE",
+          playTitle: "Tap the word that does the linking",
+          playLead: "First find the word that only puts two events in order. Then find the word that claims a reason.",
+          focus: "“After” does not apply for the job of “because.”",
+          next: "Continue",
+          tasks: [
+            {
+              kind: "mark",
+              label: "Order only",
+              prompt: "Which one word orders the events without claiming a cause?",
+              words: ["She", "closed", "the", "door", "quietly", "after", "he", "asked"],
+              expect: [5],
+              okSay: "“After” places his asking earlier and her closing later. It does not say the asking made her do it.",
+              hint: "“Quietly” only says how. The order word is the small one between the two events."
+            },
+            {
+              kind: "mark",
+              label: "A reason",
+              prompt: "Same people, same door. Now which word claims a reason?",
+              words: ["She", "closed", "the", "door", "quietly", "because", "he", "asked"],
+              expect: [5],
+              okSay: "“Because” takes the stronger job. It claims she closed the door for that reason, not merely after the asking.",
+              hint: "Look for the word that would be a lie if the asking had nothing to do with the closing."
+            }
+          ],
+          name: { title: "Sequence and cause, in one sentence", body: "A sequence word such as “after,” “then,” or “later” places events in order. A cause word such as “because,” “so,” or “therefore” claims a reason. The rest of the sentence can match. If you cannot point at the word that claims the reason, you have an order, and a guess beside it. This is the hinge between two events. It is not yet the shape of a whole passage." },
+          exit: "You can test one link. A passage can be built entirely out of time, and you still have to say what that whole shape is for."
+        },
+        {
+          id: "t4s2",
+          concepts: ["structure-chronological"],
+          tag: "GROWTH · 02",
+          title: "The page is a clock",
+          intro: "One “after” is a hinge. A chronological passage is a series of hinges organized by time.",
+          bridgeTitle: "Knowing “after” does not yet put Wednesday after the winter",
+          bridge: "You can spot a single “after.” You can still fail a short account of the door: the lock stuck three winters ago, the lock was replaced last spring, and on Wednesday the key worked. Each sentence is clear. The reading question is now the order of the whole account. Time words are the evidence. The topic “the door” is not.",
+          anchor: "List the time marks the text gives. Earliest first. Do not invent a year.",
+          eyebrow: "PLAY 02 · THE CLOCK",
+          playTitle: "Put the whens in time order",
+          playLead: "Ignore which sentence you would rather meet first.",
+          focus: "No time mark, no chronological order.",
+          next: "Continue",
+          tasks: [
+            {
+              kind: "order",
+              label: "Earliest first",
+              prompt: "Put these events in chronological order, earliest first.",
+              items: [
+                { id: "c", t: "Wednesday: the new key worked." },
+                { id: "a", t: "Three winters earlier: the old key stuck." },
+                { id: "b", t: "Last spring: the lock was replaced." }
+              ],
+              correct: ["a", "b", "c"],
+              okSay: "Winters, then spring, then Wednesday. That is chronological order (时间顺序): the passage is organized by when things happened.",
+              why: {
+                c: "Wednesday is the latest time mark. It cannot lead a list that still has “three winters earlier” and “last spring.”",
+                b: "Last spring is after the winter of the stuck key, and before Wednesday. Check which time mark is earlier than this one.",
+                a: "“Three winters earlier” is the earliest mark on the page. If it is not first, a later event is standing in its slot."
+              },
+              hint: "Use only the time marks. “Earlier,” “last spring,” and “Wednesday” are the clock."
+            },
+            {
+              kind: "choice",
+              label: "A passage without a clock",
+              prompt: "“She likes oak. She likes pine. She dislikes plastic.” Is this chronological?",
+              options: [
+                { t: "Yes. The sentences are in a row, so time is implied.", ok: false, say: "A row on the page is not a clock. Nothing says one liking happened later than another. Calling it chronological invents time." },
+                { t: "No. There is no time mark, so the order is not a timeline of events.", ok: true, say: "Chronological structure needs events and time. Preferences in a list are a different job. You will meet that job soon. This step only refuses the fake clock." }
+              ]
+            }
+          ],
+          name: { title: "Chronological structure (时间顺序)", body: "A chronological passage is organized by time. The evidence is time marks: dates, “earlier,” “then,” “the next morning.” You put events in the order they happened, which may or may not be the order you noticed them. A list of opinions, or a list of steps with no claim about when a story happened, is not chronological just because the sentences sit in a row." },
+          exit: "You can rebuild a clock. A recipe is also an order, and it is not the story of a day."
+        },
+        {
+          id: "t4s3",
+          concepts: ["structure-sequential"],
+          tag: "GROWTH · 03",
+          title: "The order is the order of doing",
+          intro: "Steps can be strict without being a story’s clock.",
+          bridgeTitle: "The diary and the recipe use the same apples and not the same order",
+          bridge: "Nell writes a diary: at 8 she washed apples, at 9 the power failed, at 10 she ate one raw. That is chronological. The card on the fridge says: wash the apples, slice them, then bake. That order is the order of the job. Swap “bake” and “wash” and you do not get a different time of day. You get a ruined pan. Sentence-level “after” cannot tell you which of these two shapes you are in.",
+          anchor: "Sequential order tells you what to do next. Chronological order tells you what happened when.",
+          eyebrow: "PLAY 03 · STEPS",
+          playTitle: "Which order is a set of steps?",
+          playLead: "Same kitchen. Different job.",
+          focus: "If swapping two parts ruins the process, you are in steps.",
+          next: "Continue",
+          tasks: [
+            {
+              kind: "choice",
+              label: "The card",
+              prompt: "“Wash the apples. Slice them. Bake them until soft.” What is this structure?",
+              options: [
+                { t: "Chronological. Apples have a history.", ok: false, say: "The card is not telling you when Nell’s morning happened. It is telling you the order of the work. A history of apples would need time marks of events, not commands." },
+                { t: "Sequential. These are steps, and the order is the order of doing.", ok: true, say: "Sequential structure (步骤顺序) organizes a process or a set of directions. Do this, then this. It can sit inside a single morning, and it is still not the same shape as a diary of that morning." },
+                { t: "A cause. Washing makes the apples exist.", ok: false, say: "No reason is claimed. The card claims an order of actions. A cause would say why, not merely what to do next." }
+              ]
+            },
+            {
+              kind: "choice",
+              label: "The diary line",
+              prompt: "“At 8 she washed apples. At 9 the power failed. At 10 she ate one raw.” Why is this not sequential directions?",
+              options: [
+                { t: "Because it uses clocks, and a clock is never an order.", ok: false, say: "Clocks are exactly what chronological order uses. The miss is not “it has times.” The miss is treating a record of a morning as instructions." },
+                { t: "Because it records when events happened, including a power failure she did not “do” as a step.", ok: true, say: "A diary of events is chronological. The power failure is not a step in a recipe. You would not follow it to bake. That difference is the whole point of keeping the two names." },
+                { t: "Because three sentences are too short to have a structure.", ok: false, say: "Length is not the test. Three commands can be sequential. Three time-stamped events can be chronological." }
+              ]
+            }
+          ],
+          name: { title: "Sequential structure (步骤顺序)", body: "In this course, sequential structure means the order of steps in a process or a set of directions: first do this, then that. Chronological structure means the time order of events that happened. People sometimes use “sequence” for both. The split matters because a recipe and a diary can share a topic and still be organized differently. Swapping steps ruins a process. Swapping diary times falsifies a clock. Those are different mistakes." },
+          exit: "You can tell steps from a clock. A reason can wear the costume of “after” and still be a claim about why."
+        },
+        {
+          id: "t4s4",
+          concepts: ["structure-cause"],
+          tag: "GROWTH · 04",
+          title: "The path closed after the rain, and “after” is not enough",
+          intro: "Time order tempts you to invent a cause. Sometimes the passage really is claiming one.",
+          bridgeTitle: "Two rains, two jobs",
+          bridge: "“After the rain, the path was muddy. After the mud, Nell turned back. After the turn, she was home.” That is a chain of time. “The path closed because the rain lifted the creek over it, so the town blocked the gate.” That passage is built to answer why. You already know “because” in a single sentence. You do not yet know what to call a whole paragraph whose job is the reason and the result.",
+          anchor: "A cause-and-effect structure is organized to show why or what followed from a cause. A timeline is not automatically that.",
+          eyebrow: "PLAY 04 · WHY",
+          playTitle: "Which passage is doing cause and effect?",
+          playLead: "Signal words are evidence. They are not the definition by themselves.",
+          focus: "If no reason is claimed, do not promote an order into a cause.",
+          next: "Continue",
+          tasks: [
+            {
+              kind: "choice",
+              label: "Two paragraphs",
+              prompt: "Which passage is organized as cause and effect?",
+              passages: [
+                { h: "A", t: "After the rain, the path was muddy. Later, Nell turned back. Then she was home." },
+                { h: "B", t: "The path closed because the rain lifted the creek over it. The town then blocked the gate so no one would use the flooded bend." }
+              ],
+              options: [
+                { t: "A. It uses after, later, and then.", ok: false, say: "Those are time links. Nobody claims the rain made her go home. You would be inventing the cause because it feels natural." },
+                { t: "B. It claims the rain made the path close, and the flood made the town block the gate.", ok: true, say: "Cause and effect (因果) as a structure means the passage is organized to show reasons and results. “Because” and “so” are the evidence here. The name is the job, not the mere presence of a storm." },
+                { t: "Both. Rain is always a cause.", ok: false, say: "Rain can be a setting, a time mark, or a cause. The passage has to claim the link. Topic is not structure." }
+              ]
+            },
+            {
+              kind: "choice",
+              label: "A sneaky after",
+              prompt: "“After the lamp died, the room went dark.” Is the cause claimed, or only the time?",
+              options: [
+                { t: "Only the time. “After” never carries a cause.", ok: false, say: "Often “after” is only time. Here the second event, darkness, is what a dead lamp produces. The cause is in the events, not only in a favorite signal word. Still, you should be able to say why you are promoting it." },
+                { t: "The cause is claimed by the events: a dead lamp brings the dark. The word “after” is weaker evidence than “because,” and the result still gives it away.", ok: true, say: "Signal words help. They are not the whole test. Ask whether the passage is built to explain why the result happened. Here the dark is the effect of the dead lamp, not a separate event that merely followed." },
+                { t: "Neither. Darkness cannot be an effect.", ok: false, say: "Darkness is exactly the kind of result a cause-and-effect passage can explain. Refusing every result makes the structure impossible to use." }
+              ]
+            }
+          ],
+          name: { title: "Cause and effect (因果结构)", body: "A cause-and-effect passage is organized to show why something happened or what result followed from a cause. A chronological passage can include the same events and only order them in time. “After” is a clue that often means time. Promote it to a cause only when the passage is actually claiming a reason, the way “because” and “so” do more openly. An order of events is not automatically a cause." },
+          exit: "You can separate time, steps, and causes in examples that wear their labels. The next rain will not wear a label."
+        },
+        {
+          id: "t4s5",
+          concepts: ["structure-evidence"],
+          reviewOf: ["structure-chronological", "structure-sequential", "structure-cause"],
+          tag: "GROWTH · 05",
+          title: "Same rain. You have to show which shape it is.",
+          intro: "A structure name without evidence is a guess you like.",
+          bridgeTitle: "Three cards about one storm, and the topic cannot sort them",
+          bridge: "If you say “it is about rain, so it is cause and effect,” all three cards win and the differences die. The work is to name the structure and point at the part that proves it. That pointing is what keeps the label from being a costume.",
+          anchor: "Name the structure. Then point at the evidence that would be a lie if you had the wrong name.",
+          eyebrow: "PLAY 05 · THREE CARDS",
+          playTitle: "Sort the rain",
+          playLead: "The topic is not the evidence.",
+          focus: "A label you cannot point for is not a reading yet.",
+          next: "Finish this trail",
+          tasks: [
+            {
+              kind: "classify",
+              label: "Three cards",
+              prompt: "Sort each card.",
+              bins: [
+                { id: "time", label: "Chronological" },
+                { id: "steps", label: "Sequential" },
+                { id: "why", label: "Cause and effect" }
+              ],
+              items: [
+                { id: "a", t: "At noon the rain started. At one the creek rose. At two the path closed.", bin: "time", wrong: { steps: "These are not instructions. Nobody is told to make the creek rise.", why: "The times record what happened. They do not, by themselves, say the rain caused the closing." } },
+                { id: "b", t: "Check the creek. If it covers the third stone, close the gate. Then post the sign.", bin: "steps", wrong: { time: "This is what to do, not a diary of a day that already happened.", why: "A reason is not the job. The job is the order of actions." } },
+                { id: "c", t: "The path closed because the creek rose over it, so the town blocked the gate.", bin: "why", wrong: { time: "“Because” and “so” claim reasons and results, not merely a clock.", steps: "This tells you why the gate was blocked. It does not tell a worker the steps to perform." } }
+              ],
+              okSay: "Each card kept its own evidence. Time marks, commands in working order, and because/so are different proofs.",
+              hint: "Ask what the card is for: when it happened, what to do next, or why it happened."
+            },
+            {
+              kind: "choice",
+              label: "A fourth card",
+              prompt: "“Rain is useful. Rain is cold. Rain is loud.” Which structure is it?",
+              options: [
+                { t: "Chronological, because three things are listed.", ok: false, say: "A list is not a clock. There is no time mark and no event chain." },
+                { t: "Cause and effect, because rain has effects in real life.", ok: false, say: "Real life may contain causes. This card does not claim any. It lists qualities. You will need a different name for that job." },
+                { t: "None of the three. No time, no steps, and no reason is claimed.", ok: true, say: "Good. The three structures you have do not cover every paragraph. The next question starts exactly where this card refuses them." }
+              ]
+            }
+          ],
+          name: { title: "Evidence for a structure", body: "You identify a structure by what the passage is organized to do, and you support it with evidence: time marks, steps, or a claimed reason. The topic cannot choose. If a different label would survive the same evidence, you do not have the structure yet." },
+          exit: "You can tell a time order from a cause, and steps from both. You cannot yet say what a paragraph is for when “then” between its parts would be a lie."
+        }
+      ]
+    },
+    {
+      id: "t5",
+      stage: 2,
+      seed: "You can tell a time order from a cause. What is a paragraph for when putting “then” between its parts would be a lie?",
+      seedGloss: "如果在各部分之间加上 then 会变成假话，这段话到底在干什么？",
+      chips: ["The hall was cold.", "A hinge is a small metal piece.", "Oak keeps heat. Pine lets air through."],
+      endTitle: "A paragraph has a job, and “then” cannot do all of them.",
+      nextSeed: "You can name the job a paragraph is doing. What changes when the same facts are built in a different shape?",
+      findings: [
+        ["01", "Description", "Description hangs qualities together. If “then” is a lie, it is not a sequence of events."],
+        ["02", "Informative", "Informative nonfiction explains a subject. The name is the job, not a promise that every sentence is true."],
+        ["03", "Compare and contrast", "Two subjects stay visible, joined by one likeness or difference."],
+        ["04", "Problem and solution", "A trouble, and what meets it. A failed response can still be the structure."],
+        ["05", "Narrative", "Someone doing things in an order the text claims. Qualities and definitions are different jobs."]
+      ],
+      steps: [
+        {
+          id: "t5s1",
+          concepts: ["structure-descriptive"],
+          tag: "THE SEED · 01",
+          title: "“Then” would be a lie",
+          intro: "Not every group of details is a timeline in disguise.",
+          bridgeTitle: "The cold, the lamp, and the coat are in the room together",
+          bridge: "“The hall was cold, the lamp was out, and the coat still held her shape.” Your time-order tool wants a clock. Put “then” between the cold and the lamp and you have invented time the sentence never claimed. Each part can be understood. The paragraph’s job is still unexplained by chronology, steps, or cause.",
+          anchor: "If “then” is dishonest, you are not in a sequence of events.",
+          eyebrow: "PLAY 01 · THE THEN TEST",
+          playTitle: "What is this sentence for?",
+          playLead: "The hall was cold, the lamp was out, and the coat still held her shape.",
+          focus: "A quality can be true and still not be an event.",
+          next: "Continue",
+          tasks: [
+            {
+              kind: "choice",
+              prompt: "What is the sentence organized to do?",
+              options: [
+                { t: "A chronology: cold, then the lamp, then the coat.", ok: false, say: "“Then” is a lie here. The three qualities are in the room together. You added a clock because the last trails were full of clocks." },
+                { t: "A description: qualities hung on the hall so you can stand in it.", ok: true, say: "Description (描写) organizes details so a reader can sense a person, place, or thing. No event has to take a next turn. The job is the picture." },
+                { t: "A cause: the cold put the lamp out.", ok: false, say: "No word claims that cause. You supplied it because it would make a familiar kind of sense." }
+              ]
+            },
+            {
+              kind: "choice",
+              label: "A transfer",
+              prompt: "“The soup was thick, peppery, and too hot to stir.” Which test does it pass?",
+              options: [
+                { t: "The “then” test. Thick happened, then pepper, then heat.", ok: false, say: "Those are qualities of one pot at one moment. “Then” invents a story the sentence does not tell." },
+                { t: "The description test. The details let you sense the soup.", ok: true, say: "New subject, same job. Sensory details organized to show a thing are description, even when no hall and no coat are involved." },
+                { t: "Sequential steps for a cook.", ok: false, say: "A cook is not being told what to do next. The sentence is not a recipe. It is a picture of the result." }
+              ]
+            }
+          ],
+          name: { title: "Descriptive structure (描写)", body: "Description organizes details, often sensory ones, so the reader can picture or sense something. The “then” test helps: if adding “then” between the details invents time, you are not looking at a chronology. Description is not “has adjectives.” An event can carry adjectives and still be an event. The test is whether the passage is organized to show qualities rather than to order actions." },
+          exit: "You can hang qualities on a thing. You can still meet a paragraph with no scene at all, whose job is to say what a thing is."
+        },
+        {
+          id: "t5s2",
+          concepts: ["structure-informative"],
+          tag: "GROWTH · 02",
+          title: "Nobody is in the scene, and the job is still real",
+          intro: "No hall. No one to stand in it. The sentence tells you what a hinge is.",
+          bridgeTitle: "“A hinge is a small metal piece” fails the “then” test and also fails the picture test",
+          bridge: "“A hinge is a small metal piece with two leaves, and it lets a door swing.” “Then” is a lie, and there is also no scene to sense. You are being told what the thing is and what it is for. That job has a name, and the name is not a compliment. An explanation can be wrong and still be trying to inform.",
+          anchor: "Informative nonfiction’s job is to explain a subject. Check whether the parts hold that job.",
+          eyebrow: "PLAY 02 · WHAT IT IS",
+          playTitle: "Which next sentence stays inside the job?",
+          playLead: "A hinge is a small metal piece with two leaves, and it lets a door swing.",
+          focus: "The name “informative” does not mean “true.” It means this is the job the passage is attempting.",
+          next: "Continue",
+          tasks: [
+            {
+              kind: "choice",
+              prompt: "Which next sentence stays inside an informative explanation of a hinge?",
+              options: [
+                { t: "She oiled it, then shut the door on him.", ok: false, say: "A person and a story event have started. The job is no longer “what a hinge is.”" },
+                { t: "One leaf is screwed to the frame, and the other to the door.", ok: true, say: "That part holds the same account. You are still being told how a hinge works. That is informative nonfiction (说明性非虚构) when the subject is presented as a real thing, not as a character’s private moment." },
+                { t: "The hall was cold and the lamp was out.", ok: false, say: "That is a picture of a room. It does not hold the account of the hinge." }
+              ]
+            },
+            {
+              kind: "choice",
+              label: "A false explanation",
+              prompt: "“A hinge is a kind of bird, and it lets a door swing by singing.” What is the structure, if we ignore whether it is true?",
+              options: [
+                { t: "It has no structure, because it is false.", ok: false, say: "False informative writing is still organized as an explanation. Truth is a separate question. You will separate fact from claim later. Do not make “true” the definition of the structure." },
+                { t: "It is still trying to inform: it says what a hinge supposedly is and does.", ok: true, say: "The job is explanation. The content is wrong. Keeping those apart stops you from calling every true sentence “informative structure” and every false one “nothing.”" },
+                { t: "It is description, because birds are vivid.", ok: false, say: "A bird can be described. This sentence is defining and explaining. Vivid is not the test." }
+              ]
+            }
+          ],
+          name: { title: "Informative nonfiction (说明性非虚构)", body: "Informative nonfiction is organized to explain a real subject: what it is, how it works, or how to think about it. It often contains facts, definitions, and sometimes steps or causes inside it. The structure name is the job, not a medal for truth. A passage can be informative in shape and still be mistaken. A story about a person using a hinge is not informative nonfiction just because a hinge is real." },
+          exit: "You can tell an explanation from a picture. You cannot yet keep two subjects from collapsing into one."
+        },
+        {
+          id: "t5s3",
+          concepts: ["structure-compare"],
+          tag: "GROWTH · 03",
+          title: "One account erased a split",
+          intro: "Two subjects are the point. Merging them is the failure.",
+          bridgeTitle: "Explain only oak, and the pine vanishes",
+          bridge: "“Oak keeps a room’s heat in. Pine lets the room breathe.” You can call this informative, and then a summary that says “wood is useful in houses” deletes the split the paragraph exists to hold. “Then” is still a lie. This is not oak happening first. The new job is the relationship between two subjects.",
+          anchor: "Name both subjects, and say whether the hinge is likeness or difference.",
+          eyebrow: "PLAY 03 · TWO SUBJECTS",
+          playTitle: "What is the hinge between them?",
+          playLead: "Oak keeps a room’s heat in. Pine lets the room breathe.",
+          focus: "A single-subject explanation will quietly delete one side.",
+          next: "Continue",
+          tasks: [
+            {
+              kind: "choice",
+              prompt: "What is this pair organized to do?",
+              options: [
+                { t: "A chronology. Oak, then pine.", ok: false, say: "Nothing happened next. The two woods are being set side by side." },
+                { t: "A contrast: what each wood does with heat and air.", ok: true, say: "Compare-and-contrast structure (比较对照) keeps two subjects and organizes the passage around likeness, difference, or both. Here the hinge is a difference." },
+                { t: "One explanation: wood is useful in houses.", ok: false, say: "That merge is what the split refuses. The paragraph is not about wood in general. A compare-contrast reading has to be able to name both sides." }
+              ]
+            },
+            {
+              kind: "choice",
+              label: "A likeness",
+              prompt: "“Oak and pine both burn. Oak burns longer.” What must a reading keep?",
+              options: [
+                { t: "Only the difference. Likeness does not belong in this structure.", ok: false, say: "Compare and contrast includes both. A passage may be built on a likeness, a difference, or a likeness that sets up a difference." },
+                { t: "Both the shared fact and the difference. Drop either one and you have changed the passage.", ok: true, say: "They are alike in burning and different in how long. That is the structure doing its job. “Both” is evidence of likeness. “Longer” is evidence of difference." },
+                { t: "A recipe for a fire.", ok: false, say: "No steps are given. You would be changing the structure into a sequential one." }
+              ]
+            }
+          ],
+          name: { title: "Compare and contrast (比较对照)", body: "Compare-and-contrast structure keeps two or more subjects visible and organizes the writing around how they are alike, how they differ, or both. A summary that merges them into one subject has missed the structure. A timeline of one subject is a different shape. The evidence is the pairing: both, while, unlike, more, less, or two names kept in play." },
+          exit: "You can hold a split. A trouble can sit in a paragraph with nobody meeting it, and that is still not this structure."
+        },
+        {
+          id: "t5s4",
+          concepts: ["structure-problem"],
+          tag: "GROWTH · 04",
+          title: "A trouble, and what meets it",
+          intro: "A why can sit there with nobody doing anything about it.",
+          bridgeTitle: "“Because the door was pine” explains. It does not meet the cold.",
+          bridge: "You can say how oak and pine differ. “The room was cold because the door was pine” is a cause. “The room would not hold heat, so they hung an oak door” is that cause plus a response. Someone meets a trouble. The meeting can fail and still be a meeting. If you call every cause a solution, you lose the difference between explaining a problem and answering it.",
+          anchor: "Point at the trouble. Point at what meets it. A failed meeting still counts.",
+          eyebrow: "PLAY 04 · THE RESPONSE",
+          playTitle: "Which line has a response, not only a cause?",
+          playLead: "Do not upgrade “solution” into “victory.”",
+          focus: "“Because” answers why. The response answers what was done about it.",
+          next: "Continue",
+          tasks: [
+            {
+              kind: "choice",
+              prompt: "Which line is problem and solution?",
+              options: [
+                { t: "The room was cold because the door was pine.", ok: false, say: "A why, and nobody meets it. That is cause and effect, which you already know. There is no response." },
+                { t: "The room would not hold heat, so they hung an oak door.", ok: true, say: "A trouble, and a response. Problem-and-solution structure (问题与解决) is organized around that pair. You do not need the room to warm up before the structure counts." },
+                { t: "Oak keeps heat better than pine.", ok: false, say: "Two subjects, a difference, no trouble being met. That is compare and contrast." }
+              ]
+            },
+            {
+              kind: "choice",
+              label: "A failed response",
+              prompt: "They hung the oak door. The room stayed cold because the window was open. Is the problem-solution structure gone?",
+              options: [
+                { t: "Yes. A solution has to work, or the name is a lie.", ok: false, say: "You are adding a success rule the structure does not have. The passage still shows a trouble and an attempt to meet it. The attempt can fail." },
+                { t: "No. The response is there. Its failure is a result, not a change of structure.", ok: true, say: "Keep the name. Then you can say the response did not work, which is a further claim. Structure first. Success second." },
+                { t: "It became description, because cold is a feeling.", ok: false, say: "Cold here is the trouble, not a list of qualities. The open window is a cause of the remaining cold. The hung door is still the response." }
+              ]
+            }
+          ],
+          name: { title: "Problem and solution (问题与解决)", body: "Problem-and-solution structure presents a trouble and what is done about it. The response does not have to succeed. Keep it off pure cause and effect: a cause answers why, and this structure also answers what meets the trouble. Keep it off compare and contrast: a difference is not yet a response. The evidence is the pair you can point at." },
+          exit: "You can see a response. You still need the name for a passage that is someone doing things, in an order, where “then” is honest."
+        },
+        {
+          id: "t5s5",
+          concepts: ["structure-narrative", "narrative-elements"],
+          tag: "GROWTH · 05",
+          title: "Someone does the things",
+          intro: "The door sentences were never a definition, a contrast, or a list of qualities.",
+          bridgeTitle: "Delete the person, and the closing has nobody",
+          bridge: "“She closed the door quietly after he asked.” “Then” is honest: the asking is before the closing. It is not a recipe, not a definition of doors, and not a contrast of two doors. It is someone doing something in an order the text claims. You can now say that. You still need the elements that make a narrative more than a verb: a person, a place when the place matters, a problem, and the events.",
+          anchor: "A narrative is an event chain. A quality list is not. A definition is not.",
+          eyebrow: "PLAY 05 · THE CHAIN",
+          playTitle: "What breaks if you delete it?",
+          playLead: "She closed the door quietly after he asked.",
+          focus: "Paint can be true and still not be the chain.",
+          next: "Finish this trail",
+          tasks: [
+            {
+              kind: "choice",
+              label: "Delete “she”",
+              prompt: "Delete the person. What happens to the event?",
+              options: [
+                { t: "Nothing important. The door can close itself in the sentence.", ok: false, say: "Without a doer, this closing has nobody to perform it. The chain breaks. A story can later give a door a will. This sentence does not." },
+                { t: "The event chain breaks. Someone has to do the closing.", ok: true, say: "Narrative structure (记叙) organizes a passage as events, usually with someone acting through a problem. The person is one of its elements, not a sticker added at the end." }
+              ]
+            },
+            {
+              kind: "choice",
+              label: "Delete “quietly”",
+              prompt: "Delete “quietly.” What remains?",
+              options: [
+                { t: "The closing still happens, after the asking.", ok: true, say: "The detail was hanging on the event. It was description inside a narrative. The chain survives. A narrative’s elements here are the person, the event, and the order. “Quietly” is not holding them." },
+                { t: "The whole sentence becomes impossible.", ok: false, say: "Quiet is manner, not the doer and not the order. Cutting paint is not cutting the structure." },
+                { t: "It becomes informative nonfiction about doors.", ok: false, say: "It is still one person acting. You did not turn it into an explanation of what a door is." }
+              ]
+            }
+          ],
+          name: { title: "Narrative structure (记叙)", body: "A narrative is organized as events: someone does things in an order the text claims, usually around a problem. Its elements are the people, the place when the place changes what can happen, the problem, and the events that answer it. Description can ride along inside it, as “quietly” does, without becoming the structure. A definition, a contrast, a set of steps, and a cause can also appear inside a story. The dominant job of a narrative passage is the event chain." },
+          exit: "You can name the job a paragraph is doing. You cannot yet show what changes when the same facts are rebuilt in another shape."
+        }
+      ]
+    },
+    {
+      id: "t6",
+      stage: 2,
+      seed: "You can name the job a paragraph is doing. What changes when the same facts are built in a different shape?",
+      seedGloss: "同一组事实，换成另一种结构，读者被要求理解的东西为什么变了？",
+      chips: ["Same storm, two shapes.", "A detail does not rename the whole.", "Write the response, not only the cause."],
+      endTitle: "Structure is a choice that changes the meaning.",
+      nextSeed: "You can show how a passage is built, and you can build a short one. Which claims is that passage willing to stand behind?",
+      findings: [
+        ["01", "Side by side", "Two problem-solution passages can share a shape and not share a trouble."],
+        ["02", "Same facts, new shape", "A description and a cause-and-effect account of one storm ask the reader for different work."],
+        ["03", "The dominant job", "A descriptive sentence inside a narrative does not turn the narrative into a description."],
+        ["04", "Write the shape", "You can build a short problem-and-solution paragraph, then check it against the pair it had to hold."]
+      ],
+      steps: [
+        {
+          id: "t6s1",
+          concepts: ["structure-compare-passages"],
+          tag: "THE SEED · 01",
+          title: "Same shape. The trouble is not the same.",
+          intro: "Naming “problem and solution” once does not mean you can see the shape in a second passage.",
+          bridgeTitle: "The oak door and the library fine are the same machine",
+          bridge: "You can name the cold room and the oak door. A second passage never mentions wood: Priya’s library card is blocked, so she pays the fine and the card works again. If “problem and solution” only means “that door story,” you cannot see that these two passages share a structure. If the name erases what they do not share, you have also failed. The shape is shared. The trouble is not.",
+          anchor: "Say what is shared. Say what is not. Evidence for both.",
+          eyebrow: "PLAY 01 · THE SHARED MACHINE",
+          playTitle: "What matches, and what does not?",
+          playLead: "Hold both passages.",
+          focus: "Similar structure is not similar topic.",
+          next: "Continue",
+          passagesNote: "",
+          tasks: [
+            {
+              kind: "choice",
+              label: "What is shared",
+              prompt: "Passage A: the room would not hold heat, so they hung an oak door. Passage B: Priya’s card was blocked, so she paid the fine and it worked. What is the same?",
+              options: [
+                { t: "The topic. Both are about houses.", ok: false, say: "The library card is not a house. Topic-matching is the old mistake, moved to a new pair." },
+                { t: "The structure. Each has a trouble and a response.", ok: true, say: "Similar structures can carry different subjects. You compare the machine: trouble, then what meets it. That is what “similar structure” means." },
+                { t: "The ending. Both fail.", ok: false, say: "The card works. The door’s result is not even stated. You invented a shared ending." }
+              ]
+            },
+            {
+              kind: "choice",
+              label: "What is not shared",
+              prompt: "What must you not merge?",
+              options: [
+                { t: "The troubles. Heat and a blocked card are different problems.", ok: true, say: "Comparing structures includes seeing the limit of the likeness. Same shape, different trouble, different response. A merge would fake a shared topic." },
+                { t: "Nothing. Same structure means same meaning.", ok: false, say: "Structure is not the whole meaning. It is how the meaning is built. The meanings here are about different troubles." },
+                { t: "The responses. Paying and hanging a door are the same act.", ok: false, say: "They are the same kind of slot in the structure, and they are not the same act. The slot is what matches." }
+              ]
+            }
+          ],
+          name: { title: "Comparing similar structures", body: "When two passages share a structure, name the shared slots and keep the subjects apart. Problem and solution can organize a door and a library card. The likeness is the shape. The difference is what fills it. Evidence is the pair you can point at in each passage, not a shared vocabulary that is not actually there." },
+          exit: "You can see a shared shape. You have not yet watched one set of facts change jobs when the shape changes."
+        },
+        {
+          id: "t6s2",
+          concepts: ["structure-shape-meaning"],
+          tag: "GROWTH · 02",
+          title: "Same storm. The reader is asked for a different job.",
+          intro: "Structure is not a label pasted on after the meaning is finished. It decides which meaning is available.",
+          bridgeTitle: "One report lets you stand in the rain. The other tells you why the street closed.",
+          bridge: "Fact set: rain, a dark street, a closed bus line, a creek over the path. Passage A hangs the dark, the shine on the road, and the smell of wet wool. Passage B says the creek rose because of the rain, so the town closed the bus line. A reader of A is asked to sense the storm. A reader of B is asked to follow a cause to a result. If you say the meaning is “the storm” either way, you have thrown away what the structure did.",
+          anchor: "Ask what question the shape forces the reader to answer.",
+          eyebrow: "PLAY 02 · TWO BUILDS",
+          playTitle: "What does each shape make you do?",
+          playLead: "The facts may overlap. The job does not.",
+          focus: "“It is about the storm” is too cheap for both.",
+          next: "Continue",
+          tasks: [
+            {
+              kind: "choice",
+              label: "Passage A",
+              prompt: "“The street went dark. The road shone. Wet wool smelled in the doorway.” What is the reader being asked to do?",
+              options: [
+                { t: "Explain why the bus line closed.", ok: false, say: "The bus line is not even in this version. You imported a cause from the other shape." },
+                { t: "Sense the storm. The details are qualities, and “then” would be a lie.", ok: true, say: "The descriptive shape makes sensory understanding the point. The same rain, built this way, does not argue a cause." },
+                { t: "Follow steps to close a street.", ok: false, say: "There are no directions. Darkness is not a step you perform." }
+              ]
+            },
+            {
+              kind: "choice",
+              label: "Passage B",
+              prompt: "“The creek rose because of the rain, so the town closed the bus line.” What changed?",
+              options: [
+                { t: "Nothing. It is still a picture of rain.", ok: false, say: "The picture is gone. A reason and a result replaced it. Saying “still the storm” ignores the new job." },
+                { t: "The reader is now asked to follow a cause to a decision.", ok: true, say: "Same broad topic, different structure, different meaning-work. How a passage is built changes what there is to understand. That is the analysis, not a second copy of the definition." },
+                { t: "The town became a character in a long story.", ok: false, say: "A decision is mentioned. You do not yet have a narrative chain with a person you could follow through scenes. Do not inflate it." }
+              ]
+            }
+          ],
+          name: { title: "How structure shapes meaning", body: "Analyze structure by asking what question the shape forces. Description asks you to sense. Cause and effect asks you to follow why and what resulted. The facts can overlap while the understanding does not. “It is about X” is not an analysis. An analysis says what the shape makes the reader able to do, and what it leaves out." },
+          exit: "You can watch a shape change the job. A single sensory sentence inside a story is about to tempt you to rename the whole story."
+        },
+        {
+          id: "t6s3",
+          concepts: ["structure-dominant"],
+          tag: "GROWTH · 03",
+          title: "One cold sentence did not rename the story",
+          intro: "Passages mix jobs. The whole piece still has a dominant one.",
+          bridgeTitle: "“The hall was cold” is sitting inside an event chain",
+          bridge: "“The hall was cold. Nell put the key on the chair, opened the door, and told Cal the cup was her fault.” The first sentence is description. If you name the whole paragraph description, you erase the confession. If you say a paragraph may have only one kind of sentence, you erase the cold hall. The dominant structure is the job the whole passage is organized to do.",
+          anchor: "A local detail of another type does not rename the passage.",
+          eyebrow: "PLAY 03 · THE DOMINANT JOB",
+          playTitle: "What is the whole paragraph organized to do?",
+          playLead: "The hall was cold. Nell put the key on the chair, opened the door, and told Cal the cup was her fault.",
+          focus: "Point at the chain, and do not pretend the cold sentence is absent.",
+          next: "Continue",
+          tasks: [
+            {
+              kind: "choice",
+              prompt: "What is the dominant structure?",
+              options: [
+                { t: "Description, because the hall is cold.", ok: false, say: "The cold is one sentence. The paragraph is organized so that Nell acts and tells the truth. One descriptive sentence does not take over." },
+                { t: "Narrative. The descriptive opening serves the moment when she tells him.", ok: true, say: "Dominant structure is the organizing job of the whole passage. Here the events carry it. The cold hall is a detail inside the narrative, and it can still matter as feeling without renaming the piece." },
+                { t: "Cause and effect. Cold caused the confession.", ok: false, say: "The passage never claims that. You promoted a mood into a cause." }
+              ]
+            },
+            {
+              kind: "choice",
+              label: "A recipe with a smell",
+              prompt: "“The peel smells sharp. Then slice the apples, then bake.” What is dominant?",
+              options: [
+                { t: "Description. The peel is the real point.", ok: false, say: "The smell is a lead-in. The passage is organized as steps. A cook who only remembers the smell cannot make the dish." },
+                { t: "Sequential. The smell is a detail on the way into the steps.", ok: true, say: "Same rule, new mix. The dominant job is the order of doing. Description can open a set of directions without becoming the structure." },
+                { t: "Chronological diary of Nell’s morning.", ok: false, say: "No clock times of a lived morning are given. Commands are steps, not a diary." }
+              ]
+            }
+          ],
+          name: { title: "Dominant structure", body: "A passage may use more than one kind of sentence. Name the dominant structure: the job the whole passage is organized to do. A descriptive sentence can open a narrative. A cause can sit inside a problem-and-solution piece. Do not let a local detail rename the whole, and do not pretend the detail is not there. Say both: the part, and the job of the whole." },
+          exit: "You can protect the dominant job. You have not yet built a paragraph that has to hold a trouble and a response."
+        },
+        {
+          id: "t6s4",
+          concepts: ["write-problem"],
+          tag: "GROWTH · 04",
+          title: "Build the pair, not a paragraph that only explains",
+          intro: "Finding a structure and making one are the same knowledge, used in opposite directions.",
+          bridgeTitle: "The facts do not include a response until you write one",
+          bridge: "Facts you may use: the library card is blocked; the fine is forty cents; Priya wants the book tonight. A cause-only paragraph can say the card is blocked because of the fine. That is not yet problem and solution. The structure is missing its second slot until a response is on the page. Writing is where the missing slot becomes obvious.",
+          anchor: "A problem-solution paragraph has a trouble and something done about it.",
+          eyebrow: "PLAY 04 · WRITE THE RESPONSE",
+          playTitle: "Write the shape you were asked for",
+          playLead: "Use the facts. Add a response Priya could actually do. Do not turn it into a story about her whole week.",
+          focus: "The page will not grade your style. It will make you look at a reference that keeps both slots.",
+          next: "Finish this trail",
+          tasks: [
+            {
+              kind: "write",
+              label: "Your paragraph",
+              minWords: 20,
+              prompt: "Write 2–4 sentences. The card is blocked because of a forty-cent fine, and Priya needs the book tonight. Include what she does about it.",
+              rubric: [
+                "The trouble is on the page: the card, the fine, or both.",
+                "A response is on the page: something Priya does, even if it is small.",
+                "You did not replace the response with only “because.”",
+                "You did not wander into a different day or a different problem."
+              ],
+              reference: "Priya’s library card was blocked over a forty-cent fine, and she needed the book tonight. She emptied her coat pocket, paid the fine at the desk, and the card worked again.",
+              okSay: "You kept a draft and looked at one way to hold both slots. Your sentences do not have to match the reference. They have to contain a trouble and a response."
+            },
+            {
+              kind: "choice",
+              label: "Check a stranger’s draft",
+              prompt: "Someone writes: “The card was blocked because the fine was forty cents, and fines are annoying.” Did they write problem and solution?",
+              options: [
+                { t: "Yes. A feeling about fines is a solution.", ok: false, say: "Annoyance is a reaction, not a response that meets the blocked card. The book is still unavailable. The cause is there. The solution slot is empty." },
+                { t: "No. They explained the cause and added an opinion. Nobody acts on the trouble.", ok: true, say: "You can now catch the missing slot in someone else’s paragraph, which is the same test you used on your own. Cause and effect plus an opinion is not yet problem and solution." },
+                { t: "Yes, because forty cents is a fact.", ok: false, say: "A fact can sit in any structure. The fact does not supply the missing response." }
+              ]
+            }
+          ],
+          name: { title: "Writing a problem-and-solution paragraph", body: "To write this structure, put a trouble on the page and put a response on the page. A reason alone is cause and effect. An opinion about the trouble is not a response. The response does not need to be heroic. It needs to be something done about the trouble. Other structures will get their own writing later. This one is the pattern: the shape has slots, and the draft has to fill them." },
+          exit: "You can show how a passage is built, and you can build a short one. You can still not say which claims the passage is willing to stand behind."
+        }
+      ]
+    }
+  );
+})(typeof globalThis !== "undefined" ? globalThis : this);

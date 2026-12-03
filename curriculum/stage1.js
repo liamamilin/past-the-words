@@ -1,0 +1,623 @@
+/* Stage 1 — Read accurately. From recognizing words to reading them correctly. */
+(function (root) {
+  root.PTWTrails = root.PTWTrails || [];
+  root.PTWTrails.push(
+    {
+      id: "t1",
+      stage: 1,
+      seed: "I can recognize every word. Why might I still not have truly understood the passage?",
+      seedGloss: "我明明认识所有的单词，为什么仍然可能没有真正读懂一篇文章？",
+      chips: ["The milk is not in the fridge.", "A skipped not flips the note.", "She left?"],
+      endTitle: "Knowing the words was never the whole reading.",
+      nextSeed: "You can match the page, group the words, and obey the marks. What is a listener actually grading when you read aloud, and what is a timer not allowed to decide alone?",
+      findings: [
+        ["01", "The move", "The same known words can answer a problem in the room, or leave that problem waiting."],
+        ["02", "Accuracy", "Accuracy (准确) means the words you read match the page. It is not the same as understanding."],
+        ["03", "Phrasing", "Phrasing (意群) groups words that work together. A perfect word list can still hide the meaning."],
+        ["04", "Punctuation", "The marks tell you where a move ends, turns, or asks. Skipping them can change the move."]
+      ],
+      steps: [
+        {
+          id: "t1s1",
+          concepts: ["speech-act"],
+          tag: "THE SEED · 01",
+          title: "The words are finished. Is the reading?",
+          intro: "Do not start with a definition. Start with a note you can already read.",
+          bridgeTitle: "Every word is familiar, and the listener is still waiting",
+          bridge: "You can say every word on the note. That used to feel like the whole job. It stops being enough when those same words still leave a person waiting, or when they answer a charge that is actually in the room.",
+          anchor: "Knowing the words is not the same as seeing what the note did.",
+          eyebrow: "PLAY 01 · THE NOTE",
+          playTitle: "What did the note do?",
+          playLead: "You told your brother Cal he finished the milk. He wrote this and walked out: “The milk is in the fridge.”",
+          focus: "The listener is either still waiting, or the charge has been answered.",
+          next: "Continue",
+          tasks: [
+            {
+              kind: "choice",
+              label: "In the kitchen",
+              prompt: "Which reading is actually finished?",
+              options: [
+                { t: "A fridge report. The milk has been located. Reading complete.", ok: false, say: "The words are easy. The accusation is still in the room. A location, by itself, does not answer a charge." },
+                { t: "A defense. He is saying the milk was not drunk. Look.", ok: true, say: "The words did not change. The problem in the room did. The note answers the charge, so you are not waiting for a grocery update." },
+                { t: "A symbol. The milk stands for a cold relationship.", ok: false, say: "Nothing in those words is about a relationship. The situation may choose among jobs the words can bear. It cannot invent a new subject." }
+              ]
+            },
+            {
+              kind: "choice",
+              label: "A different room",
+              prompt: "Priya left her project on the desk. Nell writes only: “It is in your bag.” What did Nell’s note do?",
+              options: [
+                { t: "It described a bag, and the reading can stop there.", ok: false, say: "Priya was missing a project, not asking for a description of bags. The note is answering that problem." },
+                { t: "It tells Priya where the project went, so the search has an answer.", ok: true, say: "Same test, new room. The words are plain. The finished reading is the one that meets the problem that was actually there." },
+                { t: "It means Nell is tired of Priya.", ok: false, say: "The note never says that. You added a feeling the words do not carry." }
+              ]
+            }
+          ],
+          name: { title: "The move", body: "A message is a move: who is speaking, to whom, and what problem they are answering. You can recognize every word and still miss the move. The dictionary finishes a different job." },
+          exit: "You can see that a note does a job. You can still misread the words themselves, and then the job you recover is a different note."
+        },
+        {
+          id: "t1s2",
+          concepts: ["accuracy"],
+          tag: "GROWTH · 02",
+          title: "Almost the same words are a different note",
+          intro: "The move only counts if you read the words that were written.",
+          bridgeTitle: "Cal dropped one word, and the charge flipped",
+          bridge: "The real note says, “The milk is not in the fridge.” Cal knows every one of those words. He reads aloud, “The milk is in the fridge,” and skips “not.” Nell reads every word, including “not.” Both readers “know the words.” Only one of them read the note.",
+          anchor: "Accuracy asks whether the words match the page. It does not ask whether you understand the fight.",
+          eyebrow: "PLAY 02 · THE SMALL WORD",
+          playTitle: "Who read what was written?",
+          playLead: "A reader can know a word and still not read it.",
+          focus: "A skipped “not” is not a small slip of style. It is a different sentence.",
+          next: "Continue",
+          tasks: [
+            {
+              kind: "choice",
+              label: "The milk note",
+              prompt: "The page says, “The milk is not in the fridge.” Who was accurate?",
+              options: [
+                { t: "Cal. The sentence is still about milk and a fridge.", ok: false, say: "He dropped “not.” The sentence he spoke is the opposite of the sentence on the page. Sharing a topic is not accuracy." },
+                { t: "Nell. She read every word that was written, including “not.”", ok: true, say: "Accuracy (准确) means the words you read match the words on the page. You do not skip, swap, or add. Nell has not yet explained the kitchen fight. That is a different job, and this step does not grade it." },
+                { t: "Both. They already knew all the words.", ok: false, say: "Recognizing a word on a list is not the same as reading the words that are there. Cal’s skip flipped the meaning." }
+              ]
+            },
+            {
+              kind: "choice",
+              label: "A new line",
+              prompt: "The page says, “Priya did not take the last orange.” Which reading is accurate?",
+              options: [
+                { t: "“Priya took the last orange.”", ok: false, say: "“Not” was on the page. Leaving it out is an inaccurate reading, even if the rest of the words look familiar." },
+                { t: "“Priya did not take the last orange.”", ok: true, say: "The reading matches the page. You still have not been asked what Priya was like, or why the orange mattered. Accuracy stops at the words." },
+                { t: "“Priya hates oranges.”", ok: false, say: "That idea is not on the page. Adding it is not a more careful reading. It is a different sentence." }
+              ]
+            }
+          ],
+          name: { title: "Accuracy (准确)", body: "Accuracy means the words you read match the page. Small words count. Accuracy is not comprehension. You can read every word correctly and still not know what problem the sentence is answering. You can also grasp the topic and still be inaccurate, if the words you say are not the words that were written." },
+          exit: "Matching the page is a real skill, and it is not the whole reading. Correct words can still arrive as a pile."
+        },
+        {
+          id: "t1s3",
+          concepts: ["phrasing"],
+          tag: "GROWTH · 03",
+          title: "Every word was right, and the line still fell apart",
+          intro: "Accuracy can be perfect while the groups are wrong.",
+          bridgeTitle: "Nell’s accurate reading still sounded like a word list",
+          bridge: "Nell reads the page exactly: “She / closed / the / door / quietly / after / he / asked.” No word is wrong. Cal reads the same words as “She closed the door / quietly / after he asked.” A listener can follow Cal. Nell’s listener hears pebbles. The page did not change. The grouping did.",
+          anchor: "Phrasing puts together the words that do one job.",
+          eyebrow: "PLAY 03 · THE GROUPS",
+          playTitle: "Which groups keep the meaning?",
+          playLead: "Do not reward a reading only because it is slow.",
+          focus: "A break in the wrong place cuts a job in half.",
+          next: "Continue",
+          tasks: [
+            {
+              kind: "choice",
+              label: "The door",
+              prompt: "Which reading is phrased so the meaning stays visible?",
+              options: [
+                { t: "She / closed / the / door / quietly / after / he / asked.", ok: false, say: "Every word matches, so this reading is accurate. It is still a list. “After he asked” is one group, and the list hides that." },
+                { t: "She closed the door / quietly / after he asked.", ok: true, say: "Phrasing (意群) groups words that work together, the way a breath would if the meaning were in charge. Accuracy asked a different question, and this reading can pass accuracy and phrasing at once." },
+                { t: "Either. The words are the same, so the reading is the same.", ok: false, say: "The words match. The grouping is extra information the listener needs. Same words, worse phrasing, harder meaning." }
+              ]
+            },
+            {
+              kind: "choice",
+              label: "The jar",
+              prompt: "The sentence is “The old key in the blue jar is not yours.” Which grouping should you keep?",
+              options: [
+                { t: "The old key / in the blue jar / is not yours.", ok: true, say: "Each group is a real unit: the thing, where it is, and whose it is not. A listener can check the claim." },
+                { t: "The old / key in the / blue jar is not / yours.", ok: false, say: "Those cuts are not units of meaning. “In the blue jar” belongs together. “Is not yours” belongs together. Accuracy can survive this reading. Phrasing does not." },
+                { t: "The old key in the blue jar is / not yours / and she is angry.", ok: false, say: "The last group was never on the page. Phrasing organizes the words you have. It does not add a new claim." }
+              ]
+            }
+          ],
+          name: { title: "Phrasing (意群)", body: "Phrasing is grouping words that belong together. It is not accuracy. Accuracy asks whether the words match the page. Phrasing asks whether the groups match the meaning. A word-perfect list can still be badly phrased. A smooth group that skips a word can be well phrased and inaccurate. Score them separately." },
+          exit: "You can keep the words and the groups. A mark on the page can still turn the move, and a reading that ignores the mark has not finished the line."
+        },
+        {
+          id: "t1s4",
+          concepts: ["punctuation"],
+          tag: "GROWTH · 04",
+          title: "The words stayed. The mark changed the move.",
+          intro: "Punctuation is part of what is written, not decoration after the reading.",
+          bridgeTitle: "“She left” can report, ask, or keep going",
+          bridge: "You can phrase “She left” as one group and still not know whether the speaker is telling you, asking you, or adding a second event. The mark does that work. Treat it as decoration and you can be accurate about the words while you perform the wrong move.",
+          anchor: "A period ends a move. A question mark makes it ask. A comma can keep you inside one move, or turn to a person.",
+          eyebrow: "PLAY 04 · THE MARK",
+          playTitle: "What did the mark change?",
+          playLead: "Read the mark as part of the line.",
+          focus: "Equal treatment of every mark is a way of reading none of them.",
+          next: "Finish this trail",
+          share: {
+            kicker: "PAST THE WORDS",
+            title: "The words were on the page. The reading was not finished.",
+            text: "Match the words. Group them. Then let the mark do its job."
+          },
+          tasks: [
+            {
+              kind: "choice",
+              label: "Three lines",
+              prompt: "Which line is asking, not reporting?",
+              options: [
+                { t: "She left.", ok: false, say: "The period ends the move. The leaving is offered as done. You are not being asked to confirm it." },
+                { t: "She left?", ok: true, say: "The question mark turns a report into a question. The words did not have to change. A reader who ignores the mark reports something the line was asking." },
+                { t: "She left, and the lamp stayed on.", ok: false, say: "The comma keeps you inside a larger move, and the second part adds an event. The line does not ask." }
+              ]
+            },
+            {
+              kind: "choice",
+              label: "A name",
+              prompt: "Nell wants Cal to wait. Which line does that job?",
+              options: [
+                { t: "Wait, Cal.", ok: true, say: "The comma marks a direct address. She is speaking to Cal and telling him to wait. The mark is doing the pointing." },
+                { t: "Wait. Cal.", ok: false, say: "The period ends the command before the name. What is left sounds like two separate moves, and “Cal” is standing alone. That is not the same request." },
+                { t: "Wait Cal?", ok: false, say: "The question mark makes it a question, and the missing comma never shows that “Cal” is the person being spoken to. Both the ask and the address are wrong." }
+              ]
+            }
+          ],
+          name: { title: "Punctuation (标点)", body: "Punctuation tells you where a move ends, where it turns, and whether it asks. Alertness means you let the marks change the reading. You can say every word accurately, in neat phrases, and still perform the wrong move if you skip the mark. The mark is not a prize for expression. It is part of the line." },
+          exit: "You can match the page, group the words, and obey the marks. A listener may still not hear which word is doing the work, and a timer still cannot tell you whether the reading held."
+        }
+      ]
+    },
+    {
+      id: "t2",
+      stage: 1,
+      seed: "You can match the page, group the words, and obey the marks. What is a listener actually grading when you read aloud, and what is a timer not allowed to decide alone?",
+      seedGloss: "字已经读对了，别人听的时候到底在评什么？计时器又不能单独做主什么？",
+      chips: ["Stress the word that works.", "Clear is not shouting.", "Fast and lost is not a better rate."],
+      endTitle: "The voice, the timer, and the meaning are three scores.",
+      nextSeed: "You can read a line accurately, at a pace that still holds the meaning, aloud or silently. Why can a word you already recognize still break the sentence?",
+      findings: [
+        ["01", "Expression", "Expression (重读与语气) puts weight on the word that does the work."],
+        ["02", "Volume and poise", "Volume (音量) is clear enough to hear. Poise (镇定) is steady. Neither one is accuracy."],
+        ["03", "Fluency", "Fluency (流畅) is a smooth reading in phrases. It is not accuracy, and it is not comprehension."],
+        ["04", "Rate", "Rate (语速) is a speed. A higher number that drops the words or the meaning is not progress."],
+        ["05", "Oral and silent", "A listener can grade the voice. A silent quiz can grade speed and understanding. Those checks do not swap."],
+        ["06", "The log", "A reading log keeps time, misses, and a meaning check together. The fastest line with a blank meaning is not your best rate."]
+      ],
+      steps: [
+        {
+          id: "t2s1",
+          concepts: ["expression", "oral-reading"],
+          tag: "THE SEED · 01",
+          title: "Every word got the same weight",
+          intro: "A listener can hear a list even when you caught the words.",
+          bridgeTitle: "The command disappeared because “the” was as loud as “shut”",
+          bridge: "You can read “Shut the window on the rain” accurately, in phrases, and still give every word the same push. Out loud, the act disappears. The listener hears words. The listener does not hear a command.",
+          anchor: "Stress the word that does the work. A function word cannot carry the act.",
+          eyebrow: "PLAY 01 · THE WEIGHT",
+          playTitle: "Where does the voice lean?",
+          playLead: "The words can stay. The act can vanish.",
+          focus: "Equal weight is a way of stressing nothing.",
+          next: "Continue",
+          tasks: [
+            {
+              kind: "mark",
+              label: "The command",
+              prompt: "In “Shut the window on the rain,” mark the one word that has to take the weight or the command disappears.",
+              words: ["Shut", "the", "window", "on", "the", "rain"],
+              expect: [0],
+              okSay: "“Shut” is the act. Hit that, and a listener can hear the job. The rain is what the window is shut against. It is not the command.",
+              hint: "A little word like “the” or “on” cannot carry the act. The thing you act on is not the act itself."
+            },
+            {
+              kind: "choice",
+              label: "A contrast",
+              prompt: "The line is “I wanted the small key, not the new one.” Which stress keeps the contrast?",
+              options: [
+                { t: "Lean on “wanted.” The feeling is the point.", ok: false, say: "The sentence is contrasting two keys. Stressing the wanting hides which key is which." },
+                { t: "Lean on “small” and “new.” Those are the two sides.", ok: true, say: "Expression (重读与语气) shows the move. Here the move is a contrast. The voice has to mark the two keys, or the “not” has nothing to push against." },
+                { t: "Lean on both “the”s, so the phrase sounds even.", ok: false, say: "Even stress sounds neat and erases the contrast. Expression is not a flat polish." }
+              ]
+            }
+          ],
+          name: { title: "Expression (重读与语气)", body: "Expression is how the voice shows the move: stress, pause, and tone that match the meaning. It is not volume. It is not a performance added after the meaning is lost. If you stress words that do no work, the listener hears a sentence with no point. You can be accurate and still be inexpressive." },
+          exit: "The weight can sit on the right word and still fail to reach the room, or reach it in a rush that will not hold still."
+        },
+        {
+          id: "t2s2",
+          concepts: ["volume", "poise"],
+          tag: "GROWTH · 02",
+          title: "They heard nothing, or they heard a rush",
+          intro: "Being right about the words does not put the voice in the room.",
+          bridgeTitle: "Nell’s reading was accurate, and the back row missed it",
+          bridge: "Three readers all match the page. Nell whispers, calm and clear to herself. Cal shouts and shifts from foot to foot. Priya speaks so the room can hear, and she stands quietly. A grade that only checks the words gives all three the same mark. A listener cannot.",
+          anchor: "Loud enough is not as loud as possible. Steady is not the same as correct.",
+          eyebrow: "PLAY 02 · THE ROOM",
+          playTitle: "What can the room actually use?",
+          playLead: "Separate the voice that arrives from the words that are correct.",
+          focus: "Shouting is not poise. A whisper the room cannot hear is not enough volume.",
+          next: "Continue",
+          tasks: [
+            {
+              kind: "choice",
+              label: "Volume",
+              prompt: "Who has a fitting volume for a class that needs to hear the reading?",
+              options: [
+                { t: "Nell. A quiet voice is always the polite one.", ok: false, say: "Volume (音量) means loud enough to be heard clearly by the people who are supposed to hear. Polite and audible can go together. Too quiet fails this part even when every word is right." },
+                { t: "Cal. Louder is more confident.", ok: false, say: "Past clear, louder does not add meaning. Shouting makes the room flinch. It is not the goal." },
+                { t: "Priya. She is clear, and she is not shouting.", ok: true, say: "Fitting volume is the level at which the listeners can follow without strain. It is a separate check from accuracy and from expression." }
+              ]
+            },
+            {
+              kind: "choice",
+              label: "Poise",
+              prompt: "Which description is poise?",
+              options: [
+                { t: "Cal’s energy. Moving around shows he cares.", ok: false, say: "Poise (镇定) is a steady, calm delivery. Rushing and fidgeting fight it. Energy is not the same thing." },
+                { t: "Priya’s quiet stance and even pace, so the listener can attend to the reading.", ok: true, say: "Poise lets the reading be the event in the room. It is not accuracy. A poised reader can still say the wrong word, and then accuracy fails on its own." },
+                { t: "Knowing the definition of every word.", ok: false, say: "That is word knowledge. Poise is how you hold yourself while you read aloud. A definition list cannot stand in for it." }
+              ]
+            }
+          ],
+          name: { title: "Volume (音量) and poise (镇定)", body: "Volume is being loud enough to be heard clearly, and no louder than that. Poise is a steady body and a steady pace, so the reading can be followed. Neither one means the words were right, and neither one means the meaning was understood. A whispered accurate reading fails volume. A shouted accurate reading can fail poise. A poised reading can still be inaccurate." },
+          exit: "The room can hear a steady voice and still be listening to a stumble, or to a smooth line that is the wrong line."
+        },
+        {
+          id: "t2s3",
+          concepts: ["fluency"],
+          tag: "GROWTH · 03",
+          title: "Smooth, correct, and understood are three different reports",
+          intro: "Do not let one compliment stand in for the other two.",
+          bridgeTitle: "Ada sounded finished. She had read the wrong winter.",
+          bridge: "The sentence is “The winter window stuck.” Ada reads it smoothly, with a phrase and a real stress: “The window window stuck.” It sounds fluent, and one word is wrong. Bo reads every word correctly, with a long pause after each one, flat as a list. Asked later, Bo can say what the problem was. A smooth sound and a correct meaning just came from different readers.",
+          anchor: "Fluency is the way the line moves. Accuracy is the words. Comprehension is the meaning.",
+          eyebrow: "PLAY 03 · THREE REPORTS",
+          playTitle: "Which name belongs to which reader?",
+          playLead: "Use the reader who actually shows the thing you were asked about.",
+          focus: "A fluent reading can be wrong. A choppy reading can be understood.",
+          next: "Continue",
+          tasks: [
+            {
+              kind: "choice",
+              label: "Name the smooth one",
+              prompt: "Who is showing fluency, whether or not the words are all correct?",
+              options: [
+                { t: "Bo. He was careful, and care is fluency.", ok: false, say: "Bo’s pauses and flat list are the opposite of fluency. Care is not the definition. He may be accurate, and he may understand. He is not fluent on this reading." },
+                { t: "Ada. The line moved in a phrase, with stress, and she did not get stuck.", ok: true, say: "Fluency (流畅) is a smooth reading in meaningful phrases, with expression that fits, without stumbling. Ada is fluent here and not accurate. The smoothness does not repair “window” where the page said “winter.”" },
+                { t: "Whichever reader can explain the sentence afterward.", ok: false, say: "Explaining is comprehension. A reader can be fluent and miss the point, and a choppy reader can still explain it. You do not trade one score for the other." }
+              ]
+            },
+            {
+              kind: "choice",
+              label: "Bo speeds up",
+              prompt: "Bo reads faster. He is still pausing inside phrases, and now he skips a line. What did the speed give him?",
+              options: [
+                { t: "Fluency. Faster feels smoother.", ok: false, say: "Speed is not fluency. He is still not grouping the words, and he has now lost accuracy too." },
+                { t: "Nothing that counts as fluency. The phrases are still broken, and a line is gone.", ok: true, say: "Fluency needs the groups and the onward movement. A faster stumble is still a stumble. Comprehension is not even in this report yet." },
+                { t: "Accuracy, because he tried to be quick and careful.", ok: false, say: "He skipped a line. Accuracy failed. Trying is not a third definition that covers the miss." }
+              ]
+            }
+          ],
+          name: { title: "Fluency (流畅)", body: "Fluency is reading onward in meaningful phrases, smoothly enough to follow, with expression that fits, and without getting stuck. It is not accuracy. It is not comprehension. A smooth wrong reading is fluent and inaccurate. A choppy correct reading is accurate and not fluent. A beautiful reading that cannot be explained may still have failed comprehension. Those are three reports." },
+          exit: "You can describe the voice without yet knowing whether a faster clock is a better reading."
+        },
+        {
+          id: "t2s4",
+          concepts: ["rate"],
+          tag: "GROWTH · 04",
+          title: "The fastest clock lost the passage",
+          intro: "Words per minute are a measurement. They are not a prize.",
+          bridgeTitle: "Cal finished in half Nell’s time and could not say what she had decided",
+          bridge: "The passage is 80 words. Nell takes 40 seconds, misses nothing, and can say what the character decided. Cal takes 20 seconds, misses six words, and gives the wrong answer. Priya takes 55 seconds, misses nothing, and answers correctly. If you rank them by the clock alone, Cal wins and the reading loses.",
+          anchor: "The fitting rate is as quick as you can go while the words and the meaning still hold.",
+          eyebrow: "PLAY 04 · THE CLOCK",
+          playTitle: "Which speed counts as progress?",
+          playLead: "Do not crown a number that dropped the passage.",
+          focus: "There is no universal words-per-minute that replaces understanding.",
+          next: "Continue",
+          tasks: [
+            {
+              kind: "choice",
+              label: "Three clocks",
+              prompt: "Which rate is too fast to count as progress on this passage?",
+              options: [
+                { t: "Nell’s. Forty seconds is neither the fastest nor the slowest.", ok: false, say: "Nell’s rate kept the words and the meaning. A middle number can be a fitting rate. The clock is not in trouble just because someone else was quicker." },
+                { t: "Cal’s. Half the time, six misses, and the meaning is gone.", ok: true, say: "Rate (语速) is speed, often words per minute. A higher speed that drops accuracy and comprehension is not a better rate. Cal’s clock is information about a reading that did not hold." },
+                { t: "Priya’s. She was the slowest, so the rate failed.", ok: false, say: "A slower rate that keeps the words and the meaning is still a real reading. You may practice toward a smoother pace. You do not call understanding a failure because it took longer." }
+              ]
+            },
+            {
+              kind: "choice",
+              label: "A rule people want",
+              prompt: "Nell and Priya both read accurately and understood. Which rule is the sound one?",
+              options: [
+                { t: "Only a rate over 200 words a minute is real Grade 5 reading.", ok: false, say: "There is no universal number hiding in the definition. Readers differ. A number that loses the passage is not the standard." },
+                { t: "Both rates are usable. Work for a pace that stays smooth while accuracy and comprehension still hold.", ok: true, say: "The fitting rate is as quick as this reader can go on this passage without dropping words or meaning. Among readings that hold, a smoother pace is worth practice. The fastest broken reading is not the goal." },
+                { t: "Always choose the slowest accurate reading. Speed is never allowed.", ok: false, say: "Rate is allowed to improve. The limit is the checks, not a ban on speed. Appropriate speed is speed that still carries the reading." }
+              ]
+            }
+          ],
+          name: { title: "Rate (语速)", body: "Rate is how fast you read. It is a measurement, not a virtue. The fitting rate is as quick as you can go while accuracy and comprehension still hold. Faster than that is not improvement. Slower, if those checks hold, is still reading. You learn your own usable rate by keeping a record. You do not copy someone else’s number." },
+          exit: "A clock and a meaning check still do not tell you whether the voice was steady. A steady voice does not tell you the silent quiz score."
+        },
+        {
+          id: "t2s5",
+          concepts: ["silent-reading", "oral-silent-assess"],
+          tag: "GROWTH · 05",
+          title: "She graded a voice she never heard",
+          intro: "Oral reading and silent reading both need comprehension. They do not offer the same evidence.",
+          bridgeTitle: "The silent quiz was perfect, and poise was still invisible",
+          bridge: "Ms. Adey wants a weekly oral grade for expression, volume, and poise. Cal points at a timed silent quiz he scored well on and says the oral grade is already done. The quiz shows that he understood at a certain speed. Nobody heard a voice. The two practices felt similar to him because both are “reading.” The evidence is not the same.",
+          anchor: "What you can observe depends on whether a voice was in the room.",
+          eyebrow: "PLAY 05 · TWO SCORES",
+          playTitle: "Which task can actually show it?",
+          playLead: "Do not move a score from the silent page onto the voice.",
+          focus: "A lively voice still has to answer a comprehension question.",
+          next: "Continue",
+          tasks: [
+            {
+              kind: "choice",
+              label: "What she can hear",
+              prompt: "Ms. Adey wants evidence of expression, volume, and poise. Which task gives it?",
+              options: [
+                { t: "The timed silent quiz, because the score was high.", ok: false, say: "A silent quiz can show comprehension and speed. It cannot show volume, poise, or expression. No voice was there to hear." },
+                { t: "An oral reading she can hear, with a question afterward so comprehension is not assumed.", ok: true, say: "Oral reading (朗读) is where accuracy in the voice, phrasing, expression, volume, and poise can be heard. Comprehension still needs a question. A smooth voice does not prove understanding." },
+                { t: "Either. Reading is reading, so the scores match.", ok: false, say: "The practices support each other. The scores do not swap. What you can observe is different, so the assessment is different." }
+              ]
+            },
+            {
+              kind: "choice",
+              label: "What silence can show",
+              prompt: "What can a timed silent reading honestly be used to grade?",
+              options: [
+                { t: "Poise and volume.", ok: false, say: "Those are features of a heard voice. Silence does not display them. Pretending it does inflates the quiz." },
+                { t: "Rate and comprehension, if you time the reading and ask about the meaning. You still have not heard phrasing.", ok: true, say: "Silent reading (默读) is checked with a clock and with questions. You do not award expression, volume, or poise from a page nobody heard. Oral fluency and silent comprehension need separate practice." },
+                { t: "The author’s private feelings.", ok: false, say: "A quiz does not open an author’s mind. It checks what this reader understood at this pace." }
+              ]
+            }
+          ],
+          name: { title: "Oral reading and silent reading (朗读与默读)", body: "Both oral reading and silent reading are supposed to include comprehension. They are not the same assessment. Oral reading lets a listener hear accuracy, phrasing, expression, volume, and poise, and the listener still asks a question to check meaning. Silent reading is timed and questioned. A high silent score does not award poise. A lively oral reading does not award comprehension until the questions are answered. Practice them as two skills." },
+          exit: "You know which score belongs to which task. You still need a way to record your own time, your misses, and your meaning check together."
+        },
+        {
+          id: "t2s6",
+          concepts: ["reading-log"],
+          tag: "GROWTH · 06",
+          title: "The fastest line had an empty meaning box",
+          intro: "A rate with no meaning check is a number about a blur.",
+          bridgeTitle: "Cal’s log named a speed and hid the miss",
+          bridge: "Last week Cal wrote “30 seconds” next to a passage and left the comprehension line blank. He called it his best rate because it was his fastest. The log cannot say that. A reading record is useful only when time, missed words, and a meaning check sit on the same line.",
+          anchor: "Record the pace. Record the misses. Then prove the meaning. Keep the rate only if those hold.",
+          eyebrow: "PLAY 06 · THE LOG",
+          playTitle: "Read, record, and check the meaning",
+          playLead: "Read this silently. Time yourself if you can. The page uses your numbers as a record, then checks whether you understood.",
+          focus: "Words per minute are written down. They do not grade themselves.",
+          next: "Finish this trail",
+          tasks: [
+            {
+              kind: "log",
+              label: "Your record",
+              prompt: "Read the passage once, silently. Enter the seconds and the words you missed. Write 0 if you missed none. Then answer.",
+              passage: "Nell stood in the hall with the key in her fist. The kitchen light was on, and Cal's bowl was still on the table. She had come to say that the cracked cup was her fault. The words stayed behind her teeth. She set the key on the chair, turned the light off, and left the bowl where it was. In the morning Cal found the key and the dark kitchen, and he did not know what she had decided.",
+              wordCount: 80,
+              okSay: "The log now has a time, a note about misses, and a meaning that holds. The words-per-minute figure is useful beside those, and only beside those.",
+              questions: [
+                {
+                  prompt: "What did Nell fail to do?",
+                  options: [
+                    { t: "She failed to say that the cracked cup was her fault.", ok: true, say: "The passage states that she had come to say it, and that the words stayed behind her teeth. That is the meaning check. Your speed does not replace it." },
+                    { t: "She failed to find the kitchen.", ok: false, say: "She was in the hall, and the kitchen light was on. She found the room. The thing she did not do was speak." },
+                    { t: "She lost the key in the street.", ok: false, say: "She set the key on the chair. A reading log that misses a stated action is a comprehension miss, whatever the clock says." }
+                  ]
+                },
+                {
+                  prompt: "You recorded a very short time, and this meaning answer was wrong. Is that short time your best rate?",
+                  options: [
+                    { t: "Yes. The smallest number of seconds wins.", ok: false, say: "A fast wrong reading is not your best rate. The record would be advertising a miss." },
+                    { t: "No. A rate counts as a good working rate only while accuracy and comprehension still hold.", ok: true, say: "This is the rule the log is for. You may keep practicing speed. You record a best working rate only for readings that still match the page and still answer the meaning." }
+                  ]
+                }
+              ]
+            },
+            {
+              kind: "choice",
+              label: "Cal’s old log",
+              prompt: "Cal wrote 30 seconds, 90 words, and left the comprehension line blank. He said it was his best rate because it was his fastest. What is wrong with that log?",
+              options: [
+                { t: "Nothing. A blank meaning line means the reading was obvious.", ok: false, say: "A blank is not a pass. The log never checked the meaning, so the speed has nothing to stand next to." },
+                { t: "The log has a speed and no meaning check, so it cannot name a best rate.", ok: true, say: "A reading log (阅读记录) keeps time, missed words, and comprehension together. Fastest without the other two is not the rate you were asked to find." },
+                { t: "The log should record only the words he liked.", ok: false, say: "The log is not a list of favorites. It is a check on pace, accuracy, and understanding." }
+              ]
+            }
+          ],
+          name: { title: "A reading log (阅读记录)", body: "A useful reading log records three things about the same attempt: how long it took, which words you missed or were unsure about, and whether you could answer a question about the meaning. Words per minute are then information. They become a “best rate” only for attempts where accuracy and comprehension held. Oral practice still has its own grades. This log does not measure volume or poise." },
+          exit: "You can read a line accurately, at a pace that still holds the meaning, aloud or silently. A word you recognize on sight can still be the wrong sense in this sentence."
+        }
+      ]
+    },
+    {
+      id: "t3",
+      stage: 1,
+      seed: "You can read a line accurately, at a pace that still holds the meaning, aloud or silently. Why can a word you already recognize still break the sentence?",
+      seedGloss: "这一句里的词你都认识，为什么还可能读错意思？",
+      chips: ["Which bat?", "Which bank?", "The sentence does not say."],
+      endTitle: "A familiar spelling can still be the wrong sense.",
+      nextSeed: "You can settle what the words mean in one sentence. Why can the next sentence still be the wrong next sentence?",
+      findings: [
+        ["01", "Context", "The sentence decides which sense a familiar word is using."],
+        ["02", "The fitting definition", "A true definition of the other sense is still a wrong reading here."],
+        ["03", "Transfer", "A new passage does not get to keep yesterday’s sense by habit."],
+        ["04", "Not settled", "If the sentence allows two senses, you do not guess and call it knowledge."]
+      ],
+      steps: [
+        {
+          id: "t3s1",
+          concepts: ["vocabulary-context"],
+          tag: "THE SEED · 01",
+          title: "You knew the word. You brought the wrong thing.",
+          intro: "Recognition is not a sense. The sentence has to choose.",
+          bridgeTitle: "“Bat” walked into the room, and two different animals arrived",
+          bridge: "Nell reads “Nell grabbed the bat and ran to the field” and pictures a small flying animal in her hand. She knows the word. She has even read it accurately, aloud, at a steady pace. The field and the grabbing still make that picture the wrong one. The spelling did not break. The sense did.",
+          anchor: "Find the words in the sentence that rule a sense out.",
+          eyebrow: "PLAY 01 · TWO BATS",
+          playTitle: "Which bat is this sentence using?",
+          playLead: "Do not bring the sense from the last story you liked.",
+          focus: "A clue is a word that makes one sense hard to keep.",
+          next: "Continue",
+          tasks: [
+            {
+              kind: "choice",
+              label: "The field",
+              prompt: "“Nell grabbed the bat and ran to the field.” Which sense fits?",
+              options: [
+                { t: "The flying animal. “Grabbed” can happen to an animal.", ok: false, say: "It can, in some sentence. This sentence adds “the field.” People take a sports bat to a field. A flying animal is not what that errand is for. Context (语境) is the rest of the sentence doing that ruling-out." },
+                { t: "The stick used in the game. The field is the clue.", ok: true, say: "You already knew both senses. The sentence, not your memory of the spelling, picked this one. That is vocabulary in reading: meaning decided in context." },
+                { t: "Both at once. A word keeps every sense it has ever had.", ok: false, say: "A dictionary may list both. A sentence is using one, unless it is a joke that needs both. This sentence is not that joke." }
+              ]
+            },
+            {
+              kind: "mark",
+              label: "The bridge",
+              prompt: "“A small bat hung under the bridge.” Mark the one word that most strongly makes this the animal, not the sports stick.",
+              words: ["A", "small", "bat", "hung", "under", "the", "bridge"],
+              expect: [3],
+              okSay: "“Hung” is the clue that does the work. A sports bat can be small, and it can be under a bridge if someone left it there. It does not hang the way this sentence means. Context is often one verb.",
+              hint: "“Small” fits both senses. Look for the action a stick does not do."
+            }
+          ],
+          name: { title: "Vocabulary in context (语境中的词义)", body: "A word you recognize can still be the wrong meaning. Context is the other words in the sentence or passage, used as evidence for which sense is working. You do not prove a sense by saying you have seen the word before. You prove it by showing which nearby words rule the other senses out." },
+          exit: "You can feel which sense fits. A printed definition can still be the true definition of the sense this sentence is not using."
+        },
+        {
+          id: "t3s2",
+          concepts: ["vocabulary-definitions"],
+          tag: "GROWTH · 02",
+          title: "The glossary was true, and it was the wrong line",
+          intro: "A definition has to fit this sentence, not the word in the abstract.",
+          bridgeTitle: "“Land along a river” is a real definition, and the picnic is the test",
+          bridge: "The bottom of the page offers two definitions for bank. One is land along a river. One is a place that keeps money. Both are real English. In “They picnicked on the bank until the water rose,” only one of them can survive the water. Picking a definition because it is listed first, or because you like it, is not reading.",
+          anchor: "Match the definition to the clues. A true definition of another sense is still a miss.",
+          eyebrow: "PLAY 02 · THE GLOSSARY",
+          playTitle: "Which definition is this sentence cashing?",
+          playLead: "The glossary is a tool. The sentence is the judge.",
+          focus: "Do not stop at “I found the word.”",
+          next: "Continue",
+          tasks: [
+            {
+              kind: "choice",
+              label: "The picnic",
+              prompt: "“They picnicked on the bank until the water rose.” Which definition fits?",
+              options: [
+                { t: "A place that keeps money.", ok: false, say: "That definition is true of another sense. This sentence has a picnic and rising water. A money-bank does not rise like that. A correct dictionary line can still be the wrong reading." },
+                { t: "Land along a river.", ok: true, say: "The definition fits the clues. Vocabulary work in reading is this match: word, definition, and the sentence that has to be able to use it." },
+                { t: "A pile of dirt, because “bank” sometimes means that in other books.", ok: false, say: "You left the glossary and imported a sense the sentence does not need. Rising water and a picnic point at the river edge, not at a new invention." }
+              ]
+            },
+            {
+              kind: "choice",
+              label: "The coins",
+              prompt: "“She put her coins in the bank on Oak Street.” Which reading is now right?",
+              options: [
+                { t: "Land along a river. The last answer was river, so this one stays.", ok: false, say: "Yesterday’s sense does not travel. Coins and a street address rule the river out. Loyalty to the last lesson is a miss." },
+                { t: "A place that keeps money.", ok: true, say: "Same spelling, new sentence, new match. A definition earns its place one sentence at a time." },
+                { t: "Both. She buried coins by a river on Oak Street.", ok: false, say: "The sentence does not say that. Combining senses is not more careful. It is two readings at once, and neither clue supports the mix." }
+              ]
+            }
+          ],
+          name: { title: "Words and definitions (词与释义)", body: "A definition is the sense you are willing to use. In reading, you choose the definition that this passage can actually bear. A definition can be perfectly true of the word and still be the wrong choice here, because it is a different sense. Check the definition against the clues. Then be ready to drop it when the next sentence uses the word another way." },
+          exit: "You can match a definition to a clue. A fresh passage will try to sell you yesterday’s match again."
+        },
+        {
+          id: "t3s3",
+          concepts: ["vocabulary-transfer"],
+          reviewOf: ["vocabulary-context", "vocabulary-definitions"],
+          tag: "GROWTH · 03",
+          title: "The word “solution” walked into a new room",
+          intro: "Transfer means the old example does not get to decide.",
+          bridgeTitle: "The puzzle sense will not pour into a jar",
+          bridge: "You can choose “bat” and “bank” when the passages look like the lesson. “Solution” is the test that you did not merely memorize those pages. In one sentence it is the answer to a problem. In the next it is a liquid. The spelling is no help. The nearby words are the whole method, used on a word the lesson did not feature.",
+          anchor: "Name the clue before you name the sense.",
+          eyebrow: "PLAY 03 · A NEW WORD",
+          playTitle: "Which solution is in the jar?",
+          playLead: "Do not reuse the sense from the first sentence.",
+          focus: "If you cannot point at the clue, you are guessing.",
+          next: "Continue",
+          tasks: [
+            {
+              kind: "choice",
+              label: "The puzzle",
+              prompt: "“Cal saw the solution once Priya said the middle clue.” What does solution mean here?",
+              options: [
+                { t: "A liquid in a jar.", ok: false, say: "Nothing is being poured. A clue in a puzzle is the context. The liquid sense is real and unused." },
+                { t: "The answer to the problem.", ok: true, say: "“Clue” settles it. You transferred the context test to a word the earlier steps did not use." },
+                { t: "A promise that everyone will be happy.", ok: false, say: "The sentence does not say that. A hopeful mood is not a definition." }
+              ]
+            },
+            {
+              kind: "mark",
+              label: "The jar",
+              prompt: "“She poured the solution into the jar until it fizzed.” Mark the one word that most strongly makes this a liquid.",
+              words: ["She", "poured", "the", "solution", "into", "the", "jar"],
+              expect: [1],
+              okSay: "“Poured” is an action an answer-to-a-riddle does not take. The jar helps, and the pour is the word that rules the puzzle sense out.",
+              hint: "Find the action. A puzzle answer is not poured."
+            }
+          ],
+          name: { title: "Using the test on a new word", body: "Context and a fitting definition are a method, not a list of examples. On a new word, point at the clue that rules out the other sense, then choose the definition that survives. If you cannot point, you do not yet have the sense." },
+          exit: "The method works when a clue is there. It also has to survive a sentence that refuses to choose."
+        },
+        {
+          id: "t3s4",
+          concepts: ["context-limit"],
+          tag: "GROWTH · 04",
+          title: "The sentence will not choose",
+          intro: "Guessing is not a bold reading. It is a claim the line did not make.",
+          bridgeTitle: "“Nell went to the bank” can still be either place",
+          bridge: "You know how to use a clue when you have one. “Nell went to the bank” gives you the spelling and a trip. It does not give you water, coins, ducks, or a teller. Both ordinary senses still fit. A reader who “decides” anyway has stopped reading and started preferring.",
+          anchor: "If two senses survive, say that the sense is not settled.",
+          eyebrow: "PLAY 04 · NOT YET",
+          playTitle: "What are you allowed to claim?",
+          playLead: "Do not let the last lesson’s river, or the usual money-bank, cast a vote.",
+          focus: "Unsettled is an accurate result.",
+          next: "Finish this trail",
+          tasks: [
+            {
+              kind: "choice",
+              label: "No clue",
+              prompt: "The whole sentence is “Nell went to the bank.” What is the accurate decision?",
+              options: [
+                { t: "It is the money-bank. That is the usual meaning.", ok: false, say: "Usual is not a clue inside this sentence. You would be right only by luck, and the reading would not show its work." },
+                { t: "It is the river. The earlier picnic used a river.", ok: false, say: "That clue was in a different sentence. It does not travel. Bringing it here is how a familiar word breaks a new line." },
+                { t: "The sense is not settled. You need another clue before you pick a definition.", ok: true, say: "This is the boundary. Context can decide, and context can be too thin to decide. Saying “I cannot tell yet” is more accurate than a confident guess." }
+              ]
+            },
+            {
+              kind: "choice",
+              label: "Add a clue",
+              prompt: "Which added sentence settles the sense?",
+              options: [
+                { t: "“Nell went to the bank and fed the ducks.”", ok: true, say: "Ducks settle it as the river edge. The method is the same. The difference is that a clue has finally arrived." },
+                { t: "“Nell went to the bank and thought about her day.”", ok: false, say: "Thinking can happen in either place. The sentence got longer and stayed unsettled. Length is not a clue." },
+                { t: "“Nell went to the bank, which is a word with two meanings.”", ok: false, say: "That sentence talks about the word. It does not show which sense Nell’s trip used." }
+              ]
+            }
+          ],
+          name: { title: "When context is not enough", body: "If the sentence allows more than one sense, you do not guess and call the guess knowledge. You mark the word unsettled and read on for a clue. A definition is earned by evidence in the passage. Familiarity, the last story, and “what it usually means” are not evidence." },
+          exit: "You can settle the words in one sentence, and you can tell when they are not settled. You still cannot explain why the next sentence is the one that had to follow."
+        }
+      ]
+    }
+  );
+})(typeof globalThis !== "undefined" ? globalThis : this);
