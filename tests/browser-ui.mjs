@@ -23,6 +23,8 @@ const { targetId } = await send("Target.createTarget", { url: "about:blank" });
 const { sessionId } = await send("Target.attachToTarget", { targetId, flatten: true });
 await send("Page.enable", {}, sessionId);
 await send("Runtime.enable", {}, sessionId);
+await send("Network.enable", {}, sessionId);
+await send("Network.setCacheDisabled", { cacheDisabled: true }, sessionId);
 await send("Emulation.setDeviceMetricsOverride", { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false }, sessionId);
 
 async function evalJs(expression) {
@@ -120,7 +122,129 @@ await jump(1, 2);
 check("fluency step names Chen not a smooth miss", await evalJs("document.body.innerText.includes('Only one of these is fluent') && document.body.innerText.includes('Chen')"));
 
 await jump(1, 5);
-check("oral reading is on the page", await evalJs("!!document.querySelector('[data-action=oral-start]') && document.body.innerText.includes('does not hear')"));
+check("microphone stays off until chosen", await evalJs(`(() => {
+  window.__micStarts = 0;
+  function Fake() { this.start = function () { window.__micStarts += 1; }; this.stop = function () {}; }
+  window.SpeechRecognition = Fake;
+  window.webkitSpeechRecognition = Fake;
+  return window.__micStarts === 0 && !document.body.innerText.includes("I understand");
+})()`));
+check("oral next is locked before any reading", await evalJs("document.querySelector('[data-action=finish], [data-action=next]').disabled === true"));
+
+async function readOnce() {
+  await evalJs("document.querySelector('[data-action=oral-start]').click()");
+  check("timer is running", await evalJs("document.querySelector('[data-action=oral-finish]').disabled === false"));
+  await new Promise((r) => setTimeout(r, 8300));
+  await evalJs("document.querySelector('[data-action=oral-finish]').click()");
+}
+async function markPass(pass) {
+  for (let i = 0; i < 6; i += 1) {
+    const left = await evalJs("!!document.querySelector(\"[data-action=oral-check][data-pass='" + pass + "'][data-value=yes]:not(.on)\")");
+    if (!left) break;
+    await evalJs("document.querySelector(\"[data-action=oral-check][data-pass='" + pass + "'][data-value=yes]:not(.on)\").click()");
+    await new Promise((r) => setTimeout(r, 40));
+  }
+}
+await readOnce();
+check("first reading ended", await evalJs("document.body.innerText.includes('PASS 1')"));
+await markPass(0);
+check("time alone does not finish the oral task", await evalJs("!document.querySelector('[data-log-field]') && document.querySelector('[data-action=finish], [data-action=next]').disabled === true"));
+await readOnce();
+check("second reading ended", await evalJs("document.body.innerText.includes('PASS 2')"));
+await markPass(1);
+check("readings do not finish the task before the questions", await evalJs("!document.querySelector('[data-log-field]')"));
+await evalJs(`(() => { [...document.querySelectorAll("[data-which=comp]")].find((b) => b.textContent.includes("it was her fault")).click(); })()`);
+check("comprehension alone does not finish oral reading", await evalJs("!document.querySelector('[data-log-field]')"));
+await evalJs(`(() => { [...document.querySelectorAll("[data-which=limit]")].find((b) => b.textContent.includes("Not my voice")).click(); })()`);
+check("oral task unlocks the silent log only after both questions", await evalJs("!!document.querySelector(\"[data-entry=story]\") && !!document.querySelector(\"[data-entry=explain]\")"));
+check("finish stays locked while the log is open", await evalJs("document.querySelector('[data-action=finish], [data-action=next]').disabled === true"));
+
+async function setLog(entry, seconds, errors) {
+  await evalJs(`(() => {
+    const sec = document.querySelector("[data-field=seconds][data-entry='${entry}']");
+    sec.value = ${JSON.stringify(seconds)};
+    sec.dispatchEvent(new Event("input", { bubbles: true }));
+  })()`);
+  await evalJs(`(() => {
+    const err = document.querySelector("[data-field=errors][data-entry='${entry}']");
+    err.value = ${JSON.stringify(errors)};
+    err.dispatchEvent(new Event("input", { bubbles: true }));
+  })()`);
+  await new Promise((r) => setTimeout(r, 40));
+}
+function answerEntry(entry, snippet) {
+  return evalJs(`(() => { const b = [...document.querySelectorAll("[data-entry='${entry}']")].find((n) => n.textContent && n.textContent.includes(${JSON.stringify(snippet)})); if (!b) return false; b.click(); return true; })()`);
+}
+await setLog("story", "50", "abc");
+await answerEntry("story", "cracked cup");
+await setLog("explain", "40", "0");
+await answerEntry("explain", "two leaves turn");
+check("a letter missed-word count does not pass", await evalJs("!document.body.innerText.includes('Cal wrote 30 seconds')"));
+await setLog("story", "50", "-1");
+check("a negative missed-word count does not pass", await evalJs("!document.body.innerText.includes('Cal wrote 30 seconds')"));
+await setLog("story", "50", "81");
+check("missed words above the passage do not pass", await evalJs("!document.body.innerText.includes('Cal wrote 30 seconds')"));
+await setLog("explain", "40", "1.5");
+check("a decimal missed-word count does not pass the other passage either", await evalJs("!document.body.innerText.includes('Cal wrote 30 seconds')"));
+await setLog("story", "50", "0");
+await setLog("explain", "40", "");
+check("one finished passage does not finish the other", await evalJs("!document.body.innerText.includes('Cal wrote 30 seconds')"));
+await setLog("explain", "40", "0");
+check("zero missed words can pass both silent records", await evalJs("document.body.innerText.includes('Cal wrote 30 seconds')"));
+await evalJs(`(() => { [...document.querySelectorAll(".choice")].find((b) => b.textContent.includes("no meaning check")).click(); })()`);
+check("the step unlocks only after the oral reading, both logs, and the last question", await evalJs("document.querySelector('[data-action=finish]').disabled === false"));
+
+await evalJs("location.reload()");
+await go("http://127.0.0.1:8765/?kept=1.5");
+check("refresh keeps the oral passes and the unlocked step", await evalJs("document.body.innerText.includes('PASS 1') && document.body.innerText.includes('PASS 2') && document.querySelector('[data-action=finish]').disabled === false"));
+
+await evalJs(`(() => {
+  window.__micStarts = 0;
+  function Fake() { this.start = function () { window.__micStarts += 1; }; this.stop = function () {}; }
+  window.SpeechRecognition = Fake;
+  window.webkitSpeechRecognition = Fake;
+  return true;
+})()`);
+await evalJs("document.querySelector(\"[data-action=mic][data-pass='0']\").click()");
+await new Promise((r) => setTimeout(r, 80));
+check("the privacy note appears before recognition starts", await evalJs("window.__micStarts === 0 && document.body.innerText.includes('cannot promise the sound stays only on this computer') && document.body.innerText.includes('not a score')"));
+
+await jump(20, 5);
+check("collaboration step is locked before it is answered", await evalJs("document.querySelector('[data-action=finish]').disabled === true"));
+await evalJs("document.querySelector(\"[data-item=hid][data-bin=nell]\").click()");
+await evalJs("document.querySelector(\"[data-item=room][data-bin=both]\").click()");
+await evalJs("document.querySelector(\"[data-item=blame][data-bin=cal]\").click()");
+await evalJs("document.querySelector(\"[data-action=check-classify]\").click()");
+await new Promise((r) => setTimeout(r, 80));
+await evalJs("document.querySelector(\"[data-action=pair-mode][data-mode=pair]\").click()");
+await evalJs(`(() => {
+  const a = document.querySelector("[data-who=a]");
+  a.value = "Both Nell and Cal end the scene standing beside the cup.";
+  a.dispatchEvent(new Event("input", { bubbles: true }));
+  const b = document.querySelector("[data-who=b]");
+  b.value = "Only Nell hid the cup, and Cal did not know about it.";
+  b.dispatchEvent(new Event("input", { bubbles: true }));
+})()`);
+check("the two readings are stored separately", await evalJs(`(() => {
+  const raw = JSON.parse(localStorage.getItem("ptw-v2"));
+  const pair = raw.pair["20.5.1"];
+  return pair && pair.a.includes("Both Nell") && pair.b.includes("Only Nell") && pair.a !== pair.b;
+})()`));
+check("two readings do not pass before the text question", await evalJs("document.querySelector('[data-action=finish]').disabled === true"));
+await evalJs(`(() => { [...document.querySelectorAll("[data-pair]")].find((b) => b.textContent.includes("A shared sentence")).click(); })()`);
+check("two-person path unlocks after both readings and the question", await evalJs("document.querySelector('[data-action=finish]').disabled === false"));
+
+await jump(20, 5);
+await evalJs("document.querySelector(\"[data-item=hid][data-bin=nell]\").click()");
+await evalJs("document.querySelector(\"[data-item=room][data-bin=both]\").click()");
+await evalJs("document.querySelector(\"[data-item=blame][data-bin=cal]\").click()");
+await evalJs("document.querySelector(\"[data-action=check-classify]\").click()");
+await new Promise((r) => setTimeout(r, 80));
+await evalJs("document.querySelector(\"[data-action=pair-mode][data-mode=solo]\").click()");
+await evalJs(`(() => { [...document.querySelectorAll("[data-pair]")].find((b) => b.textContent.includes("strongest point")).click(); })()`);
+check("solo answer waits for the alone acknowledgment", await evalJs("document.querySelector('[data-action=finish]').disabled === true"));
+await evalJs("document.querySelector('[data-action=pair-ack]').click()");
+check("solo adaptation still unlocks", await evalJs("document.body.innerText.includes('not collaborative learning') && document.querySelector('[data-action=finish]').disabled === false"));
 
 await jump(20, 2);
 check("picture renders", await evalJs("!!document.querySelector('.figure-card svg') && document.querySelectorAll('[data-choice]').length>=2"));

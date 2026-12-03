@@ -1,6 +1,8 @@
 const L = window.PTWLogic;
 const trails = window.PTWTrails || [];
 const app = document.querySelector("#app");
+let micAllowed = false;
+let micPrompt = null;
 
 let state = L.freshState();
 
@@ -185,7 +187,8 @@ function logEntryHtml(task, index, entry, row) {
     "<label>Seconds <input data-log-field=\"" + index + "\" data-entry=\"" + esc(entry.id) + "\" data-field=\"seconds\" inputmode=\"numeric\" value=\"" + esc(row.seconds || "") + "\" aria-label=\"Seconds for " + esc(entry.label || "passage") + "\"></label>" +
     "<label>Words missed <input data-log-field=\"" + index + "\" data-entry=\"" + esc(entry.id) + "\" data-field=\"errors\" value=\"" + esc(row.errors || "") + "\" aria-label=\"Words missed in " + esc(entry.label || "passage") + "\"></label>" +
     "</div>" +
-    (wpm !== null ? "<p class=\"muted\">About " + wpm + " words per minute on this entry. Keep it only beside the meaning check.</p>" : "") +
+    (wpm !== null ? "<p class=\"muted\">Passage rate: about " + wpm + " words per minute. This uses every word in the passage divided by the time. It does not subtract missed words, so it is not a correct-word rate.</p>" : "") +
+    (String(row.errors || "").trim() && !L.validMissedWords(row.errors, entry.wordCount) ? "<p class=\"feedback bad\">Missed words must be a whole number from 0 through " + entry.wordCount + ", the number of words in this passage.</p>" : "") +
     questions;
 }
 
@@ -215,9 +218,13 @@ function oralHtml(task, index) {
         "<button class=\"bin" + (value === false ? " on" : "") + "\" data-action=\"oral-check\" data-task=\"" + index + "\" data-pass=\"" + p + "\" data-check=\"" + esc(check.id) + "\" data-value=\"no\">No</button>" +
         "</span></div>";
     }).join("");
-    const heard = pass.transcript ? "<p class=\"muted\">Microphone mirror, not a score: " + esc(pass.transcript) + "</p>" : "";
-    return "<div class=\"passage\"><div class=\"task-label\">Pass " + (p + 1) + " · " + pass.seconds + " seconds</div>" + checks + heard +
-      "<button class=\"button secondary\" data-action=\"mic\" data-task=\"" + index + "\" data-pass=\"" + p + "\">Try the microphone</button></div>";
+    const heard = pass.transcript ? "<p class=\"muted\">Recognized text saved in this browser, not a score: " + esc(pass.transcript) + "</p>" : "";
+    const asking = micPrompt === index + ":" + p && !micAllowed;
+    const notice = asking
+      ? "<div class=\"limit-note\"><p>Speech recognition is optional. This page does not turn the microphone on by itself, and you can finish this reading without it.</p><p>If you continue, this browser’s speech recognition may send what you say to the browser maker or to the service that recognizes speech. This page cannot promise the sound stays only on this computer.</p><p>The recognized words are saved in this browser’s course progress as a rough mirror. They are not a score for accuracy, fluency, or expression.</p>" +
+        button("I understand — start recognition", "mic-go", { attrs: "data-task=\"" + index + "\" data-pass=\"" + p + "\"" }) + "</div>"
+      : "<button class=\"button secondary\" data-action=\"mic\" data-task=\"" + index + "\" data-pass=\"" + p + "\">Use speech recognition</button>";
+    return "<div class=\"passage\"><div class=\"task-label\">Pass " + (p + 1) + " · " + pass.seconds + " seconds</div>" + checks + heard + notice + "</div>";
   }).join("");
   function bank(which, spec) {
     const picked = oral[which];
@@ -490,7 +497,25 @@ document.addEventListener("click", function (event) {
     commit(L.setOralCheck(state, trails, Number(target.dataset.task), Number(target.dataset.pass), target.dataset.check, target.dataset.value === "yes"));
     return;
   }
-  if (action === "mic") { startMic(Number(target.dataset.task), Number(target.dataset.pass), target); return; }
+  if (action === "mic") {
+    if (!micAllowed) {
+      micPrompt = target.dataset.task + ":" + target.dataset.pass;
+      render();
+      return;
+    }
+    startMic(Number(target.dataset.task), Number(target.dataset.pass), target);
+    return;
+  }
+  if (action === "mic-go") {
+    const taskIndex = Number(target.dataset.task);
+    const passIndex = Number(target.dataset.pass);
+    micAllowed = true;
+    micPrompt = null;
+    render();
+    const btn = app.querySelector("[data-action=mic][data-task='" + taskIndex + "'][data-pass='" + passIndex + "']");
+    if (btn) startMic(taskIndex, passIndex, btn);
+    return;
+  }
   if (target.dataset.oral !== undefined) {
     commit(L.answerOral(state, trails, Number(target.dataset.oral), target.dataset.which, Number(target.dataset.opt)));
     return;
@@ -549,7 +574,7 @@ document.addEventListener("input", function (event) {
     const id = L.taskKey(state, index);
     const before = !!state.ok[id];
     state = L.setLogField(state, trails, index, target.dataset.field, target.value, target.dataset.entry);
-    if (!!state.ok[id] !== before) render();
+    if (target.dataset.field === "errors" || !!state.ok[id] !== before) render();
     else save();
   }
 });

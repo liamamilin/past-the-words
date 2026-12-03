@@ -324,6 +324,53 @@ test("classify, order, write, and log do not unlock early", () => {
   assert.equal(logic.isSolved(state, pair.idx), true);
 });
 
+test("missed-word counts are whole numbers inside the passage", () => {
+  const log = findTask("log");
+  const entry = log.task.entries[0];
+  const total = entry.wordCount;
+  assert.equal(logic.validMissedWords("", total), false);
+  assert.equal(logic.validMissedWords("0", total), true);
+  assert.equal(logic.validMissedWords("1", total), true);
+  assert.equal(logic.validMissedWords("4", total), true);
+  assert.equal(logic.validMissedWords("-1", total), false);
+  assert.equal(logic.validMissedWords("1.5", total), false);
+  assert.equal(logic.validMissedWords("abc", total), false);
+  assert.equal(logic.validMissedWords(String(total + 1), total), false);
+  assert.equal(logic.validMissedWords(String(total), total), true);
+  function withErrors(errors) {
+    let state = logic.freshState();
+    state.trail = log.ti;
+    state.step = log.si;
+    log.task.entries.forEach(function (item) {
+      item.questions.forEach(function (question, qi) {
+        state = logic.answerLog(state, trails, log.idx, qi, question.options.findIndex((o) => o.ok), item.id);
+      });
+      state = logic.setLogField(state, trails, log.idx, "seconds", "40", item.id);
+      state = logic.setLogField(state, trails, log.idx, "errors", item.id === entry.id ? errors : "0", item.id);
+    });
+    return logic.isSolved(state, log.idx);
+  }
+  assert.equal(withErrors(""), false);
+  assert.equal(withErrors("0"), true);
+  assert.equal(withErrors("1"), true);
+  assert.equal(withErrors("-1"), false);
+  assert.equal(withErrors("1.5"), false);
+  assert.equal(withErrors("abc"), false);
+  assert.equal(withErrors(String(total + 1)), false);
+  const rate = logic.wordsPerMinute(total, 60);
+  assert.equal(rate, total);
+});
+
+function findTask(kind) {
+  for (let ti = 0; ti < trails.length; ti += 1) {
+    for (let si = 0; si < trails[ti].steps.length; si += 1) {
+      const idx = trails[ti].steps[si].tasks.findIndex((t) => t.kind === kind);
+      if (idx !== -1) return { ti, si, idx, task: trails[ti].steps[si].tasks[idx] };
+    }
+  }
+  return null;
+}
+
 test("coverage table matches the first teaching step", () => {
   const doc = readFileSync(path.join(root, "docs/curriculum-coverage.md"), "utf8").split("## Every tracked objective")[1];
   const loc = {};

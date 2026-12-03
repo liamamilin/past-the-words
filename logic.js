@@ -456,10 +456,20 @@
     return next;
   }
 
+  function validMissedWords(value, wordTotal) {
+    const text = String(value == null ? "" : value).trim();
+    if (!/^(0|[1-9]\d*)$/.test(text)) return false;
+    const count = Number(text);
+    const total = Number(wordTotal);
+    if (!Number.isInteger(count) || count < 0) return false;
+    if (!Number.isInteger(total) || total < 0) return false;
+    return count <= total;
+  }
+
   function rowSolved(entry, row) {
     const seconds = Number(row && row.seconds);
     if (!seconds || seconds < 1 || seconds > 3600) return false;
-    if (!String((row && row.errors) || "").trim()) return false;
+    if (!validMissedWords(row && row.errors, entry.wordCount)) return false;
     return entry.questions.every(function (question, index) {
       const pick = row.picked ? row.picked[index] : undefined;
       return pick !== undefined && !!question.options[pick].ok;
@@ -635,7 +645,7 @@
   function wordsPerMinute(wordCountValue, seconds) {
     const s = Number(seconds);
     if (!s) return 0;
-    return Math.round(wordCountValue / (s / 60));
+    return Math.round(Number(wordCountValue) / (s / 60));
   }
 
   function sameList(a, b) {
@@ -691,6 +701,7 @@
     ackSolo: ackSolo,
     pairSolved: pairSolved,
     wordsPerMinute: wordsPerMinute,
+    validMissedWords: validMissedWords,
     draftReady: draftReady,
     sameList: sameList
   };
