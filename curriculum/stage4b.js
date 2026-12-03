@@ -11,8 +11,8 @@
       endTitle: "A person and a place earn their names by the work they do.",
       nextSeed: "You can name when and where, and say whether that setting changes the events. Which events organize the story, and which shape should you refuse to force?",
       findings: [
-        ["01", "Protagonist", "The protagonist is the central character whose want drives the plot. The main character is usually that person. Admirable is not the test."],
-        ["02", "Secondary", "A secondary character supplies pressure or help. Delete them and the turn can still belong to someone else."],
+        ["01", "Protagonist", "The protagonist is the central character, or one of them, around whom the main events are organized. They may drive events or be pushed by them. Admirable, successful, and loudest are not the test."],
+        ["02", "Secondary", "A secondary character can supply pressure, help, information, or contrast. The difference is structural position, not importance or moral worth."],
         ["03", "Dimensions", "One-dimensional is one trait doing a job. Multidimensional is more than one trait, and they can conflict. Neither is an insult by itself."],
         ["04", "Characterization", "You learn a person from acts, speech, thoughts, others’ reactions, and what the narrator states."],
         ["05", "Development", "Development is a change the events pay for. Layers without change are not development."],
@@ -26,8 +26,8 @@
           title: "The loudest person was not the one the turn belonged to",
           intro: "You can list every name and still not know whose story you are in.",
           bridgeTitle: "The neighbor fills the doorway, and the cost lands on Nell",
-          bridge: "The neighbor talks, blocks the door, and leaves. He has more lines than Cal. A reader names him the main character because he is noisy. The problem that drives the scene is Nell’s: she is deciding whether to tell the truth. The cost of telling or hiding lands on her. Protagonist names that central character. “Main character” in this grade usually names the same person. Neither name means “the one you like” or “the one who is loudest.”",
-          anchor: "Whose want drives the plot, and who pays?",
+          bridge: "The neighbor talks, blocks the door, and leaves. He has more lines than Cal. A reader names him the main character because he is noisy. In this scene the main events are organized around Nell: she is deciding whether to tell the truth, and the cost of telling or hiding lands on her. Her want does drive these events. That is how this story works, not a law that every protagonist must drive the plot. A protagonist can also be pushed into events and spend the story responding. “Main character” in most Grade 5 stories names the same role. Neither name means “the one you like,” “the one who wins,” or “the one who is loudest.”",
+          anchor: "Whose experience, choices, or actions stand at the center of the main events?",
           eyebrow: "PLAY 01 · THE COST",
           playTitle: "Who is the story following?",
           playLead: "Nell is deciding whether to confess. The neighbor blocks the door and talks about rain. Cal waits at the table.",
@@ -38,9 +38,9 @@
               kind: "choice",
               prompt: "Who is the protagonist of this scene?",
               options: [
-                { t: "The neighbor. He has the doorway and the most noise.", ok: false, say: "He applies pressure. Delete the decision and there is no story, and the decision is not his. Loud is not protagonist (主角)." },
-                { t: "Nell. Her want, to hide or to tell, drives the scene, and the cost lands on her.", ok: true, say: "The protagonist is the central character whose want drives the plot. Main character (主要人物) usually names that same person in a Grade 5 story. She does not have to be the kindest person in the room." },
-                { t: "Cal, because someone should be the hero, and he is quiet.", ok: false, say: "Quiet is not a crown. His want is not what moves this scene. You picked a person you preferred." }
+                { t: "The neighbor. He has the doorway and the most noise.", ok: false, say: "He applies pressure. The main events are Nell’s decision, not his noise. Loud is not protagonist (主角)." },
+                { t: "Nell. In this story the events are organized around her choice, and the cost lands on her.", ok: true, say: "In this story her want, to hide or to tell, does drive the scene, and she bears the cost. That is a clue here, not the definition. The protagonist is the central character around whom the main events are organized. Main character (主要人物) usually names that same role. She does not have to be the kindest person in the room." },
+                { t: "Cal, because someone should be the hero, and he is quiet.", ok: false, say: "Quiet is not a crown, and neither is being the hero you prefer. In this scene the events are organized around Nell’s decision, not around Cal." }
               ]
             },
             {
@@ -48,12 +48,22 @@
               label: "A story that does not admire her",
               prompt: "Nell lies for the whole story, gets what she wants, and never pays. Can she still be the protagonist?",
               options: [
-                { t: "No. A protagonist must be admirable.", ok: false, say: "Admirable is a judgment. The term is about whose want drives the plot. A selfish central character is still the protagonist. You may evaluate her later. Do not rename the role because you dislike her." },
-                { t: "Yes. The plot is still driven by her want, even if you think she is wrong.", ok: true, say: "Keep role and judgment apart. Protagonist is the structural place. Evaluation is what you think of the person who stands there." }
+                { t: "No. A protagonist must be admirable, or must fail and pay.", ok: false, say: "Admirable and successful are judgments. The protagonist is the person the main events are organized around. A selfish central character who gets away with it is still the protagonist." },
+                { t: "Yes. The events are still organized around her, even if you think she is wrong and she never pays.", ok: true, say: "Keep role and judgment apart. Protagonist is the structural place. In this version her want does drive the events. That clue is not a requirement that every protagonist succeed, suffer, or be good." }
+              ]
+            },
+            {
+              kind: "choice",
+              label: "Pushed into the events",
+              prompt: "A flood takes a boy’s boat. He did not choose the water. The story stays with what happens to him and how he responds. His sister on the bank has more lines and tells him what to do. Who is the protagonist?",
+              options: [
+                { t: "The sister. She talks more, and she is the one giving directions.", ok: false, say: "More lines and more instructions are pressure and information. They do not move the center. The main events are organized around the boy in the boat." },
+                { t: "The boy. The flood pushed him, and the story is organized around his experience and his response.", ok: true, say: "A protagonist may drive events through goals or choices, or be pushed into them by circumstances and respond. He had no want that started the flood. The center is still his. A want that drives the plot is a clue in some stories, including Nell’s. It is not a necessary condition." },
+                { t: "Nobody. Without a want that starts the trouble, there is no protagonist.", ok: false, say: "That rule would erase people the story follows because something happened to them. The structural place does not require them to have caused the events." }
               ]
             }
           ],
-          name: { title: "Protagonist (主角) and main character (主要人物)", body: "The protagonist is the central character whose want drives the plot, the person the main cost concerns. In most Grade 5 stories, “main character” names that same person. The protagonist is not always the most admirable, the loudest, or the one who wins. A story can also follow someone who is not a hero. Use the want and the cost, not your affection." },
+          name: { title: "Protagonist (主角) and main character (主要人物)", body: "The protagonist is the central character, or one of the central characters, around whom the main events are organized. They may drive events through their goals or choices, or be pushed into events by circumstances and respond to them. They do not have to be admirable, successful, or the loudest character. In most Grade 5 stories, “main character” names the same role. A want that drives the plot, and the cost a person bears, can be clues in a particular story. In Nell’s scene both clues point to her. They are not the definition. 主角是故事中占据中心位置的人物，主要事件围绕其经历、选择或行动组织起来。主角可以主动推动事件，也可以被事件推动，并对发生的事情作出回应。主角不一定是好人、不一定成功，也不一定是最活跃或话最多的人。" },
           exit: "You can find the center. Other people are in the room, and “not the protagonist” is not the same as “useless.”"
         },
         {
@@ -64,7 +74,7 @@
           intro: "A secondary character can matter and still not own the turn.",
           bridgeTitle: "The neighbor is the reason the confession is hard, and the confession is still hers",
           bridge: "If you delete the neighbor, Nell can still decide to tell Cal. The decision gets easier. If you delete Nell, there is no confession to make. The neighbor is secondary: he supplies pressure. Secondary does not mean “small” in the sense of badly written. It means the turn does not belong to them.",
-          anchor: "Delete them. If you lose pressure or help, they were working. If you lose the owner of the turn, you deleted the protagonist.",
+          anchor: "Delete them. If you lose pressure, help, information, or contrast, they were working. If you lose the person the events are organized around, you deleted the protagonist.",
           eyebrow: "PLAY 02 · PRESSURE",
           playTitle: "What does the neighbor supply?",
           playLead: "He blocks the door, talks, and leaves. Nell still has to face Cal.",
@@ -75,8 +85,8 @@
               kind: "choice",
               prompt: "What is the neighbor in this scene?",
               options: [
-                { t: "The protagonist, because the scene feels different while he is there.", ok: false, say: "Feeling different is the pressure. Pressure is what a secondary character can supply. The want that drives the confession is still Nell’s." },
-                { t: "A secondary character. He supplies pressure, and the turn still belongs to Nell.", ok: true, say: "Secondary character (次要人物) means a character who is not the center: they help, hinder, witness, or complicate. Delete them and the protagonist’s story can still be told, though it may get easier or thinner." },
+                { t: "The protagonist, because the scene feels different while he is there.", ok: false, say: "Feeling different is the pressure. Pressure is what a secondary character can supply. In this scene the main events are organized around Nell’s decision. His noise does not move that center." },
+                { t: "A secondary character. He supplies pressure, and the events are still organized around Nell.", ok: true, say: "Secondary character (次要人物) means a character who is not the structural center. They may supply pressure, help, information, or a contrast. Delete them and the protagonist’s story can still be told, though it may get easier or thinner. Memorable is not the same as central." },
                 { t: "Not a character, because he is not the main one.", ok: false, say: "He speaks and acts. He is a character. “Secondary” is a role, not a way of saying he does not exist." }
               ]
             },
@@ -85,13 +95,13 @@
               label: "A helper",
               prompt: "Priya slips Nell the forty cents for the library fine, then leaves the story. What is Priya?",
               options: [
-                { t: "The protagonist, because money solves things.", ok: false, say: "She helped. If the story is about Nell’s blocked card and Nell’s choice, Priya supplied a means. The want is still Nell’s." },
+                { t: "The protagonist, because money solves things.", ok: false, say: "She helped. The events are organized around Nell’s blocked card and Nell’s choice. Priya supplied a means. Help does not move the center, and neither does being useful." },
                 { t: "A secondary character who supplies help.", ok: true, say: "Help is as real a secondary job as pressure. The term is not an insult and not a prize. It locates the person relative to the turn." },
                 { t: "The setting, because she is only there for a moment.", ok: false, say: "Setting is time and place, not a person who acts. A brief person is still a character." }
               ]
             }
           ],
-          name: { title: "Secondary characters (次要人物)", body: "A secondary character is anyone in the story who is not the protagonist. They may supply pressure, help, information, or a contrast. They can be memorable. The test is whose want drives the plot and who pays the main cost. If deleting the person removes the owner of the turn, they were not secondary. If deleting them removes pressure or help and the turn still has an owner, they were." },
+          name: { title: "Secondary characters (次要人物)", body: "A secondary character is a character who is not the structural center. The main events are organized around someone else. They may supply pressure, help, information, or a contrast. They can be memorable, admirable, louder, or more active than the protagonist. None of that is the difference. The difference is position in the story, not importance and not moral worth. Deletion is a supporting check: if removing the person removes the one the events are organized around, they were not secondary. If removing them removes pressure, help, information, or contrast, and the center remains, they were. A want that drives events can be a clue in some stories. It is not the definition of either role." },
           exit: "You can place people around a center. One adjective is about to fail a person who does two things that will not share a label."
         },
         {
@@ -125,7 +135,7 @@
               options: [
                 { t: "Badly written, because every character must be multidimensional.", ok: false, say: "A story may use a one-dimensional character as pressure, a helper, or a type. The form is allowed. Not every person in a plot has to be a full portrait." },
                 { t: "One-dimensional on purpose: one trait, one job.", ok: true, say: "One-dimensional (单面) means built around a single trait or job. It is a description of the build, not an insult you are required to make. The protagonist in a fable is often one-dimensional. Nell, in the two-act scene, is not." },
-                { t: "The protagonist, because simple people are the real center.", ok: false, say: "Simplicity does not move the center. You already placed the center by want and cost." }
+                { t: "The protagonist, because simple people are the real center.", ok: false, say: "Simplicity does not move the center. The center is the person the main events are organized around. A one-dimensional neighbor can still be secondary." }
               ]
             }
           ],

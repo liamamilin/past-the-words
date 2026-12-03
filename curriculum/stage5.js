@@ -146,7 +146,7 @@
           title: "A new story, the same two questions",
           intro: "Definitions you can repeat are not analysis until you use them on a page that did not teach them.",
           bridgeTitle: "The library closes in an hour, and Priya will not say why she needs the book",
-          bridge: "This story is not the cup and not the bridge. Priya needs a book for a talk she has not told anyone about. The library closes in an hour. Her brother offers a ride and a string of questions. You already know the words protagonist, characterization, and setting. The work is to use them: who drives this, how you know what Priya wants, and what the closing time makes impossible.",
+          bridge: "This story is not the cup and not the bridge. Priya needs a book for a talk she has not told anyone about. The library closes in an hour. Her brother offers a ride and a string of questions. You already know the words protagonist, characterization, and setting. The work is to use them: who the events are organized around, how you know what Priya wants, and what the closing time makes impossible.",
           anchor: "Name the person, the methods, and the load-bearing place or time. Leave the old stories out of the evidence.",
           eyebrow: "PLAY 04 · A NEW PAGE",
           playTitle: "Who, how you know, and what the hour does",
@@ -159,8 +159,8 @@
               prompt: "Who is the protagonist, and what is the main method by which you know her want?",
               options: [
                 { t: "The brother, because he speaks more. You know him by his questions.", ok: false, say: "He supplies pressure. The want that moves the walk is hers, and you know it by what she does — she walks — and by what she withholds. Speech count is the old trap." },
-                { t: "Priya. Action and refusal to speak show the want. The brother is secondary pressure.", ok: true, say: "Analysis uses the tests on this page: want, cost, methods. You did not need the cup story’s facts. You needed the cup story’s tools." },
-                { t: "The library, because buildings are important.", ok: false, say: "The library is a place. It is not the person whose want drives the plot. You will deal with it as setting, not as protagonist." }
+                { t: "Priya. Action and refusal to speak show the want. The brother is secondary pressure.", ok: true, say: "In this story the events are organized around Priya. Her want and her walk are how you see that. A want that drives events is a clue here, not a requirement for every protagonist. The brother supplies pressure." },
+                { t: "The library, because buildings are important.", ok: false, say: "The library is a place. It is not a person the events are organized around. You will deal with it as setting, not as protagonist." }
               ]
             },
             {
@@ -174,7 +174,7 @@
               ]
             }
           ],
-          name: { title: "Character and setting analysis", body: "Analyzing character and setting means using the tests on a text, not reciting the definitions beside it. For character: who wants, who pays, which methods show it, whether they change. For setting: name when and where, then say what that time and place does. It may change the events, as the library’s hour does here, or it may locate the scene without driving them. The brother’s talk and the hour are the evidence in this story. The cup and the bridge are not. If your analysis would still be true if this page were blank, it is a definition, not a reading." },
+          name: { title: "Character and setting analysis", body: "Analyzing character and setting means using the tests on a text, not reciting the definitions beside it. For character: who the main events are organized around. In this story that is Priya, and her want is a clue, not the definition. Also which methods show her, and whether she changes. For setting: name when and where, then say what that time and place does. It may change the events, as the library’s hour does here, or it may locate the scene without driving them. The brother’s talk and the hour are the evidence in this story. The cup and the bridge are not. If your analysis would still be true if this page were blank, it is a definition, not a reading." },
           exit: "You can compare works and predict a turn with evidence. A description that never states its judgment, an argument that mixes fact and push, a picture, and a chart still have to be held to evidence."
         }
       ]
