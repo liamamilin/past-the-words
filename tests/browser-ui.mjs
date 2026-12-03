@@ -107,7 +107,7 @@ check("classify renders bins", await evalJs("document.querySelectorAll('.bin').l
 await jump(5, 3);
 const writeOff = await evalJs("document.querySelector('[data-action=reveal]').disabled");
 check("reference locked before a draft", writeOff === true);
-await evalJs(`(() => { const box=document.querySelector('.write-box'); box.value='Priya set thirty cents on the desk because the fine was forty cents, so she could not take the book home tonight.'; box.dispatchEvent(new Event('input',{bubbles:true})); })()`);
+await evalJs(`(() => { const box=document.querySelector('.write-box'); box.value='Priya set thirty cents on the desk because the fine was forty cents, so she could not take the book home tonight. She counted the coins again and still came up short. The card stayed blocked. She did not borrow the rest, and she did not invent a different errand. She left the desk with the book still on the shelf.'; box.dispatchEvent(new Event('input',{bubbles:true})); })()`);
 await new Promise((r) => setTimeout(r, 50));
 check("reference stays locked after word count", await evalJs("document.querySelector('[data-action=reveal]').disabled===true"));
 for (let i = 0; i < 6; i += 1) {

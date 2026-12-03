@@ -294,13 +294,16 @@
           anchor: "Ask which events the story is organized around. Deleting a side detail is one check, not the definition.",
           eyebrow: "PLAY 01 · NOT EQUAL",
           playTitle: "Which event is holding the plot?",
-          playLead: "Nell has let Cal think he cracked the cup. A dog barks. She tells him the truth. The lamp flickers.",
+          playLead: "Read the whole story first. The dog, the lamp, and the green rail are in it. So is the confession.",
           focus: "Plot is not “everything that is narrated.”",
           next: "Continue",
           tasks: [
             {
               kind: "choice",
-              prompt: "Which event is plot, not a side detail?",
+              prompt: "Read the story. Which event is part of the plot, not a side detail?",
+              passages: [
+                { h: "The Cup on the Table", t: "Wednesday evening, Nell stood in the cold hall with the cracked cup in her sleeve. She had knocked it off the shelf that morning. The crack ran from the rim to the foot. Cal had been in the kitchen, and he thought his elbow had done it.\n\nA dog barked once in the lane and went quiet. Nell did not go to the door. She watched the lamp flicker over the table, where Cal sat with his hands flat, waiting for her to say he could stop apologizing.\n\nThe west bridge was the long way home, and its rail was green, but Nell was already inside. The green paint had nothing to do with the cup. What held her was the lie she had not corrected. If she stayed quiet, Cal would keep a blame that was not his. If she spoke, she would have to hear it out loud.\n\nShe set the cup on the table. “It was me,” she said. The lamp flickered again, and neither of them looked at it. Cal’s hands opened. They washed the cup together at the sink. The crack was still there. The false blame was not." }
+              ],
               options: [
                 { t: "The dog barks.", ok: false, say: "Delete the dog and the false blame can still be corrected. It may set a mood. It is not holding the problem." },
                 { t: "She tells him the truth after letting him take the blame.", ok: true, say: "Plot (情节) organizes events around a core situation. Here that situation is the false blame, and the telling belongs to it. The lamp and the dog can be cut as side details. Cutting them is a check, not the definition, and a version that never answers the blame would still be a plot." },
@@ -315,6 +318,16 @@
                 { t: "Green rail, barking dog, flickering lamp.", ok: false, say: "Three details, with no core situation organizing them. A pile of images is not a plot. Order of mention is not yet plot organization." },
                 { t: "She hides the crack, he takes the blame, and the chapter ends with her still silent.", ok: true, say: "The events are organized around the false blame, and the blame is unresolved. Plot may be resolved, partly resolved, unresolved, or open. Solving the problem is not required. The order things happen is not the same question as how the plot organizes them." },
                 { t: "A definition of porcelain, then a definition of blame.", ok: false, say: "Those are explanations. They are informative sentences, not a chain of events." }
+              ]
+            },
+            {
+              kind: "choice",
+              label: "How it grows",
+              prompt: "In “The Cup on the Table,” how does the conflict develop?",
+              options: [
+                { t: "The dog starts it, and the green rail forces her to speak.", ok: false, say: "The bark and the rail are in the story, and the confession does not depend on them. Treating them as the cause invents a chain the paragraphs do not claim." },
+                { t: "She hides the crack, Cal carries the blame, and the pressure lasts until she says it was her. Washing the cup shows the result. It does not start the trouble.", ok: true, say: "The core situation is the false blame. Hiding creates it, the wait hardens it, and the spoken truth turns it. The ending answers that situation. A different story could stop before the answer and still have a plot." },
+                { t: "Nothing develops. A cracked cup is only a picture.", ok: false, say: "The cup is concrete, and the events around it change what Cal is blamed for. A picture of the cup would not need the confession." }
               ]
             }
           ],

@@ -489,6 +489,19 @@
                 { t: "It stays. Themes travel even when the turn reverses.", ok: false, say: "The turn that paid it never happens. A portable theme is a slogan. Rebuild the sentence or admit this ending does not support that one." },
                 { t: "It no longer holds. This ending does not end the false blame.", ok: true, say: "Theme is responsible to the turn. Moral is too. A moral about immediate confession also fails here, for a different reason: the story still does not test “always,” and now it does not even show a confession." }
               ]
+            },
+            {
+              kind: "choice",
+              label: "Another story",
+              prompt: "Read this story. Which sentence can its ending pay?",
+              passages: [
+                { h: "The Last Bus", t: "Rain had already filled the ditch beside the school shed when Jun heard the thin cry. His science-fair board was under his coat, and the last bus home left in ten minutes. If he missed it, he would have to walk the creek path in the dark, and the board would get wet.\n\nThe cry came from a crate under the shed steps. Mrs. Adey’s orange cat, Brick, was shut in, one paw caught in the slat. Jun knew the cat. Brick followed the lunch smells and got into places he could not get out of.\n\nJun looked at the bus stop. Two children were already there. He set the board on a dry step, worked the slat loose, and lifted Brick out. The cat bit his thumb and then went still against his jacket. The bus doors hissed shut before Jun reached them.\n\nHe walked Brick to Mrs. Adey’s porch. She was on the step with a towel, calling into the rain. When she saw the cat, she sat down hard and laughed once, the way people laugh when they have been afraid. Jun’s board was soft at one corner. The fair was in the morning. He did not feel like a hero. He felt like someone who had chosen the cat, lost the bus, and could still explain the soft corner." }
+              ],
+              options: [
+                { t: "Heroes. Jun is the topic, so the topic word is the theme.", ok: false, say: "A topic word does not say what the story claims. Jun is at the center, and “heroes” does not say what his choice supports." },
+                { t: "A person can choose a small duty and lose something they wanted, without becoming a hero.", ok: true, say: "The ending pays that sentence. He saves Brick, misses the bus, and refuses the hero feeling. Point at the shut doors, the soft board, and the last paragraph. A command such as “you should always miss your bus for an animal” is larger than this one evening." },
+                { t: "You should always miss the bus when an animal cries.", ok: false, say: "That is a moral. The story shows one choice. It does not test “always,” and it does not tell the reader what to do." }
+              ]
             }
           ],
           name: { title: "Moral (寓意) and theme (主题)", body: "A moral is a lesson, often a command about what a person should do. Fables often state one. A theme is an idea about life or people that the work supports. It is a sentence, not a topic word such as “honesty” or “courage.” The main idea is what this passage is about. The theme is the larger idea the passage suggests. Do not upgrade a topic word into a theme. Do not upgrade a theme into a moral by adding “you should” unless the text actually presses that command. Both have to be able to lose when the turn changes." },

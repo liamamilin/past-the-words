@@ -14,8 +14,8 @@ A term in source code is not treated as coverage. Locations are the step that fi
 
 | Requirement | Printed location | Status | Course evidence | Why |
 | --- | --- | --- | --- | --- |
-| Oral reading with comprehension | p.95, Reading Skills Development, first bullet | Adapted | t2 / t2s5 and t2 / t2s6 | The learner reads one short original passage aloud, twice, and answers a meaning question the page grades. The page does not score the voice. Choosing which fictional reader sounded better is no longer the only practice. |
-| Silent reading with comprehension | p.95, same bullet; p.96 Adventures in Nature timed selections | Adapted | t2 / t2s6 | Two original silent passages, a short story and a short explanation, each with time, misses, and a meaning question. This is not the commercial set of 25 timed selections. |
+| Oral reading with comprehension | p.95, Reading Skills Development, first bullet | Adapted | t2 / t2s5 and t2 / t2s6; a second oral reading of a complete story in t23 / t23s1 | The learner reads one short passage aloud twice, then later reads the complete story “The Cup on the Table” aloud twice, and answers a meaning question the page grades. The page does not score volume, poise, expression, or fluency. A person nearby can, and the page says so. |
+| Silent reading with comprehension | p.95, same bullet; p.96 Adventures in Nature timed selections | Adapted | t2 / t2s6 and t23 / t23s1 | Four original silent passages: a short story, a short explanation, the complete story “The Last Bus,” and the article “Why Leaves Change Color.” Each has time, misses, and a meaning question. Rate is not a prize. This is not the commercial set of 25 timed selections. |
 | Accuracy | p.95, strive for increasing accuracy | Direct | t1 / t1s2 | The learner has to keep or reject a skipped “not.” Accuracy is matching the page, separate from comprehension. |
 | Fluency | p.95, strive for increasing fluency | Adapted | t2 / t2s3 | Fluency is taught as accuracy + automaticity + prosody, following the EEF reading fluency glossary. A smooth misreading is not called fluent. The learner does not receive an external fluency score. |
 | Phrasing | p.95, phrasing | Direct | t1 / t1s3 | The learner chooses groupings that keep or break the meaning. |
@@ -32,7 +32,7 @@ A term in source code is not treated as coverage. Locations are the step that fi
 | Comparing works | p.95, comparing works of the same author and similar works by different authors | Direct | t20 / t20s1 and t20 / t20s2 | Original paired passages. No commercial author is imitated. |
 | Creative collaboration | p.95, creative collaboration activities | Adapted | t21 / t21s6 | The required path is labeled a solo adaptation and is not called real collaboration. An optional one-keyboard path requires two different sentences from two people. The page does not grade those sentences. |
 | Reading logs and timed reading | p.96, Adventures in Nature: quizzes, one reading record, best rate | Adapted | t2 / t2s6 | The log stores an aloud passage read twice and two silent passages of different kinds and lengths. That is not 25 timed selections. |
-| Creative writing transfer | p.95, prompts for creative writing and writing in named structures | Adapted | t6 / t6s4 and t22 | The learner writes, checks a rubric line by line, revises a line they mark unmet, and looks at a reference. The page states that this is a self-check, not an outside judgment of writing ability. |
+| Creative writing transfer | p.95, prompts for creative writing and writing in named structures | Adapted | t6 / t6s4 and t22 | Each writing task asks for one paragraph of at least five sentences. The learner checks a rubric line by line, revises a line they mark unmet, and looks at a reference. The page does not grade writing quality. Word count is only a check that a draft exists. |
 | Illustrations, charts, word webs, Venn diagrams | p.95, charting information; analyzing illustrations and photos | Direct | t21 | A drawing, a crop, a floor plan, a word web, and a Venn diagram each require a pointable claim. |
 
 No row above is Missing. Partial means the performance is not established. Excluded means it was left out on purpose.
@@ -176,3 +176,34 @@ No row above is Missing. Partial means the performance is not established. Exclu
 | Writing to inform from notes | Adapted | t22 / t22s6 |
 
 The five stages and 23 paths are unchanged. Step count is still 115. This round did not add a path.
+
+## Complete reading materials
+
+These are original. They sit inside existing steps. A term in a choice is not counted as a complete text.
+
+| Piece | Kind | Words | Step | What the learner does with it |
+| --- | --- | --- | --- | --- |
+| The Cup on the Table | Narrative | 194 | t11 / t11s1, and aloud in t23 / t23s1 | Separates core events from the dog, the lamp, and the green rail. Explains how the false blame develops. Reads it aloud twice and answers what remains after the washing. |
+| The Last Bus | Narrative | 223 | t8 / t8s5, and silently in t23 / t23s1 | Chooses a theme sentence the ending can pay, against a topic word and a moral. Silent log asks what Jun loses. |
+| Why Leaves Change Color | Informational | 193 | t4 / t4s4, and silently in t23 / t23s1 | Names the cause the article claims for gold leaves, and rejects cold paint and raking. Silent log asks the same explanation. |
+| How a Library Card Works | Informational | 192 | t5 / t5s2 | Says the job is explanation, and notices where the article limits a claim to “many libraries.” |
+| After Supper | Descriptive | 156 | t5 / t5s1 | Says the paragraph order guides the eye through one room, and that “then” would invent a plot. |
+| Keep the Creek Path Open | Persuasive letter | 155 | t21 / t21s2 | Separates the request, the checkable count, the labeled judgment, and the leap the letter itself refuses. |
+| Porch Light | Poem, three ABAB stanzas | 69 | t18 / t18s2 | Labels the end-rhyme pattern across the whole poem. |
+| his true name | Free-verse poem | short complete piece | t19 / t19s1 | Says what the break after “name” does inside the longer poem. |
+| Kitchen confession | One-scene play | 113 | t14 / t14s1 | Reads cast, dialogue, and directions, and does not speak the directions. |
+
+Facts in the leaf article follow the ordinary account: chlorophyll, carotenoids already in the leaf, red from autumn chemistry plus light and cool nights, cold alone not a dye, brown as breakdown. The library article says “many” and “usually” where local rules differ. It does not invent one town’s fee schedule.
+
+## Content completeness
+
+Not a claim that the course is finished at 100. The page still cannot hear a voice. Most early steps are still short on purpose.
+
+| Dimension | Score | Evidence |
+| --- | --- | --- |
+| Knowledge coverage | 25 / 30 | The tracked objectives are taught with a definition, a counterexample, and a task. Plot, theme, cause, description, information, persuasion, poetry, and drama now meet a complete text. Dialect, jargon, hyperbole, idiom, and some point-of-view work are still practiced on short examples. |
+| Reading materials | 20 / 25 | Nine original pieces cover the asked kinds: two stories, two articles, one description, one persuasive letter, two poems, one scene. They are complete short works, not chapters of a book. |
+| Reading practice | 16 / 20 | Those pieces are used for plot, conflict, theme, cause, description, informative purpose, persuasion, rhyme, line break, and drama. Oral reading has the short passage and the full cup story. Silent reading has four passages of two kinds, each with a meaning question. Meter, irony, and point of view are not reapplied to a long text. |
+| Writing | 11 / 15 | Narrative, description, comparison, problem and solution, cause and effect, sequence, chronology, and informative writing each ask for one paragraph of at least five sentences, a line-by-line check, and a revision when a line is unmet. The page does not judge the paragraph. These are not multi-paragraph essays. |
+| Course sequence | 8 / 10 | Still 5 stages, 23 paths, 115 steps, in the same order. New texts sit in the step that needs them. A full story is not in the first oral lesson. The full oral reading of that story is in the last trail. |
+| Total | 80 / 100 | Enough to start at lesson one and meet the core Grade 5 reading jobs on real, short, original texts. Not enough to call the course a full reader or a finished writing program. |

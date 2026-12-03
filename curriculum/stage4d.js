@@ -653,11 +653,26 @@
           tasks: [
             {
               kind: "choice",
-              lines: ["She waited half the day", "and kept the porch light.", "She did not know what to say.", "The cup was still in sight."],
-              prompt: "What is the rhyme scheme of the line-ends?",
+              lines: [
+                "She waited half the day",
+                "and kept the porch light.",
+                "She did not know what to say.",
+                "The cup was still in sight.",
+                "",
+                "The bus had shut its door.",
+                "The rain began to tick.",
+                "She could not ask for more",
+                "than one dry path of brick.",
+                "",
+                "A coat was on the chair.",
+                "Its sleeves were cold and wet.",
+                "The light stayed with her there",
+                "until the cat was let."
+              ],
+              prompt: "What is the rhyme scheme of the line-ends, stanza after stanza?",
               options: [
                 { t: "AABB. The first two lines rhyme, then the next two.", ok: false, say: "Day rhymes with say, not with light. Light rhymes with sight. The pairs are alternating. You labeled a couplet pattern the ends do not have." },
-                { t: "ABAB. Day/say, light/sight.", ok: true, say: "Rhyme scheme (韵式) is the pattern of end rhymes. Same ending sound, same letter, in order. This one alternates: A B A B. Exact rhyme means the ending sounds match, not merely that the lines are about one kitchen." },
+                { t: "ABAB. Day/say and light/sight, then door/more and tick/brick, then chair/there and wet/let.", ok: true, say: "Rhyme scheme (韵式) is the pattern of end rhymes. Same ending sound, same letter, in order. Each stanza alternates: A B A B. Exact rhyme means the ending sounds match. The poem is about waiting, and the topic is not what makes the pattern." },
                 { t: "No rhyme. The lines are about waiting, and topics are not sounds.", ok: false, say: "The topic is not the rhyme. The sounds at the ends match in pairs. You refused the ear." }
               ]
             },
@@ -824,8 +839,8 @@
           tasks: [
             {
               kind: "choice",
-              lines: ["his true name", "is refused"],
-              prompt: "The line breaks after “name,” so “refused” stands alone. What does that do?",
+              lines: ["his true name", "is refused", "", "not by a shout", "by the quiet", "after the gate", "clicks", "", "the key in his hand", "a cold fish", "", "he does not", "throw it"],
+              prompt: "The line breaks after “name,” so “refused” stands alone before the quiet. What does that do?",
               options: [
                 { t: "Nothing. It is the same sentence either way.", ok: false, say: "In a block, the refusal runs onward. The break makes you arrive on “refused” as its own beat of attention. The silence is the line’s job." },
                 { t: "A stop the sentence’s period had not spent. The refusal gets its own weight.", ok: true, say: "Free verse (自由诗) does not keep a set meter or a required rhyme scheme. It uses the line break as a chosen stop. Moving this break to the middle of “refused” would wreck the pressure. That is the test." },

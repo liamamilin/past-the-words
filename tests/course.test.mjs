@@ -265,7 +265,7 @@ test("classify, order, write, and log do not unlock early", () => {
   state = logic.setDraft(state, write.idx, "Too short.", write.task.minWords);
   state = logic.revealReference(state, trails, write.idx);
   assert.equal(state.revealed[logic.taskKey(state, write.idx)], undefined);
-  const longDraft = "Priya paid the forty-cent fine at the desk, and then she took the book home before the library closed for the night.";
+  const longDraft = "Priya paid the forty-cent fine at the desk, and then she took the book home before the library closed for the night. She had counted the coins twice on the walk. The card worked again only after the payment. She did not call the fine a lesson. She called it the reason the desk had stopped her, and the reason it then let her through.";
   state = logic.setDraft(state, write.idx, longDraft, write.task.minWords);
   state = logic.acceptDraft(state, trails, write.idx);
   assert.equal(logic.isSolved(state, write.idx), false, "word count alone must not pass a writing task");

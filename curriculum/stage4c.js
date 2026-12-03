@@ -497,7 +497,27 @@
           tasks: [
             {
               kind: "choice",
-              prompt: "What should an actor playing Nell say aloud?",
+              prompt: "Read the scene. What should an actor playing Nell say aloud from the confession moment?",
+              lines: [
+                "CAST",
+                "NELL",
+                "CAL",
+                "",
+                "The kitchen. Evening. A cracked cup is on the table. Rain at the window.",
+                "",
+                "NELL: I was going to leave it.",
+                "CAL: Leave what?",
+                "NELL: The blame. On you.",
+                "(She puts her hand on the cup. She does not pick it up.)",
+                "CAL: I said I was sorry.",
+                "NELL: You were sorry for a thing you did not do.",
+                "(A dog barks outside. Neither of them goes to the door.)",
+                "NELL: It was me.",
+                "(She sets the cup down. She does not look at him.)",
+                "CAL: Then I am not the one who cracked it.",
+                "NELL: No. You are not.",
+                "(They stand. The lamp flickers. Cal reaches for the towel.)"
+              ],
               options: [
                 { t: "“It was me. She sets the cup down. She does not look at him.”", ok: false, say: "The second half is a stage direction (舞台指示). It tells the action. It is not dialogue (对白). Saying it makes Nell narrate herself, which this script does not ask." },
                 { t: "“It was me.” The cup and the look are done, not said.", ok: true, say: "Dialogue is the spoken line. The direction is the action or the manner. Drama (戏剧) is written to be performed, so the page splits what is said from what is shown." },

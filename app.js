@@ -39,12 +39,18 @@ function load() {
   } catch (err) { /* ignore a bad save */ }
 }
 
+function proseHtml(text) {
+  return String(text || "").split(/\n\n+/).map(function (para) {
+    return "<p>" + esc(para).replace(/\n/g, "<br>") + "</p>";
+  }).join("");
+}
+
 function passagesHtml(task) {
   if (!task.passages && !task.lines && !task.quote) return "";
   let html = "";
   if (task.passages) {
     html += "<div class=\"passages\">" + task.passages.map(function (p) {
-      return "<div class=\"passage\"><div class=\"task-label\">" + esc(p.h) + "</div><p>" + esc(p.t) + "</p></div>";
+      return "<div class=\"passage\">" + (p.h ? "<div class=\"task-label\">" + esc(p.h) + "</div>" : "") + proseHtml(p.t) + "</div>";
     }).join("") + "</div>";
   }
   if (task.lines) html += "<pre class=\"poem\">" + task.lines.map(esc).join("\n") + "</pre>";
@@ -182,7 +188,7 @@ function logEntryHtml(task, index, entry, row) {
     }
     return "<div class=\"task-block inner\"><p class=\"task-prompt\">" + esc(question.prompt) + "</p><div class=\"choice-list\">" + options + "</div>" + feedbackHtml(feedback, bad) + "</div>";
   }).join("");
-  return "<div class=\"passage log-passage\"><div class=\"task-label\">" + esc(entry.label || "Passage") + "</div><p>" + esc(entry.passage) + "</p><p class=\"muted\">" + entry.wordCount + " words</p></div>" +
+  return "<div class=\"passage log-passage\"><div class=\"task-label\">" + esc(entry.label || "Passage") + "</div>" + proseHtml(entry.passage) + "<p class=\"muted\">" + entry.wordCount + " words</p></div>" +
     "<div class=\"log-grid\">" +
     "<label>Seconds <input data-log-field=\"" + index + "\" data-entry=\"" + esc(entry.id) + "\" data-field=\"seconds\" inputmode=\"numeric\" value=\"" + esc(row.seconds || "") + "\" aria-label=\"Seconds for " + esc(entry.label || "passage") + "\"></label>" +
     "<label>Words missed <input data-log-field=\"" + index + "\" data-entry=\"" + esc(entry.id) + "\" data-field=\"errors\" value=\"" + esc(row.errors || "") + "\" aria-label=\"Words missed in " + esc(entry.label || "passage") + "\"></label>" +
@@ -247,7 +253,7 @@ function oralHtml(task, index) {
     ? task.okSay
     : (state.choice["f" + id] || "The timer shows that time passed. Your yes/no marks are yours. Only the meaning question is graded.");
   return "<div class=\"task-block\"><div class=\"task-label\">" + esc(task.label || "Read aloud") + "</div><p class=\"task-prompt\">" + esc(task.prompt) + "</p>" +
-    "<div class=\"passage log-passage\"><p>" + esc(task.passage) + "</p></div>" +
+    "<div class=\"passage log-passage\">" + proseHtml(task.passage) + "</div>" +
     "<div class=\"hero-actions\">" +
     button(running ? "Timer running" : "Start reading aloud", "oral-start", { focus: "os" + index, attrs: "data-task=\"" + index + "\"", disabled: running }) +
     button("I finished this reading", "oral-finish", { cls: "button secondary", focus: "of" + index, attrs: "data-task=\"" + index + "\"", disabled: !running }) +

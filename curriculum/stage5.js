@@ -281,6 +281,19 @@
                 { t: "No. Money arguments never follow.", ok: false, say: "You refused the form instead of checking the fit. These premises do support “not tonight,” if the amounts are right. That is a conclusion that fits." },
                 { t: "Yes, if the amounts are right. This conclusion stays inside the evidence. It does not claim hatred.", ok: true, say: "You inferred and concluded from persuasive or practical text without swallowing a larger push. Fit is the test. A later evaluation may still say the policy is unkind. That evaluation is extra, and labeled." }
               ]
+            },
+            {
+              kind: "choice",
+              label: "A whole letter",
+              prompt: "Read Mara’s letter. Which reading of it is fair?",
+              passages: [
+                { h: "Keep the Creek Path Open", t: "To the town board:\n\nPlease keep the creek path open after school. Children use it to walk home when the bus is gone. Last October the path was the dry way around the flooded bend for three days. I counted twelve students on it in one afternoon. You can ask the school office about that same afternoon. The count is something a person can check.\n\nThe path is the route that stays when the road ditch fills. Closing it would push walkers onto the bend the town already blocks in high water.\n\nI think a closed path is unfair to anyone without a ride. That is my judgment. You may not share it. It does not, by itself, prove that the board dislikes children. A fair decision can look at the twelve walkers, the flood days, and the cost of a gate. Please do not close the path until those numbers are posted.\n\nMara Ell" }
+              ],
+              options: [
+                { t: "The letter proves the board dislikes children, because Mara feels the closing would be unfair.", ok: false, say: "Mara labels unfair as her judgment, and she says that feeling does not prove dislike. Treating her judgment as proof of hatred is the leap she already refused." },
+                { t: "She asks the board not to close the path yet. Her checkable support is the October count and the flooded bend. “Unfair” is her judgment, and she does not let it carry a claim about dislike.", ok: true, say: "That is persuasive reading on a complete letter. The claim asks for an action. The count and the flood are the support a reader can ask about. The judgment is marked as a judgment. The letter’s own limit is part of the evidence." },
+                { t: "It is only a story about twelve children, so it has no claim.", ok: false, say: "The twelve are evidence inside a request. The first sentence asks the board to keep the path open. A narrative can contain a count. This piece is organized to persuade." }
+              ]
             }
           ],
           name: { title: "Conclusions from persuasive text", body: "Persuasive text aims at a conclusion or an action. It may mix checkable claims and opinions. Reading it means separating fact, opinion, and the conclusion, then asking whether the conclusion follows from the support or leaps past it. A true fact can be recruited for a bad leap. A conclusion that stays inside the evidence can still be one you evaluate as unkind. Analysis first: what follows. Evaluation second: what you judge. Do not skip to agreement or outrage before the separation." },
@@ -509,13 +522,14 @@
             {
               kind: "write",
               label: "A short narrative",
-              minWords: 25,
-              prompt: "Write 3–5 sentences. Nell has cracked a cup. She delays. Then she tells Cal. Show the acts. Do not rely on the word brave.",
+              minWords: 40,
+              prompt: "Write one paragraph of at least five sentences. Nell has cracked a cup. She delays. Then she tells Cal. Show the acts. Do not rely on the word brave. If a check below is not met, change the paragraph and mark that line again.",
               rubric: [
                 "Something happens that a stranger could retell.",
                 "There is a delay and then a telling, so a turn exists.",
                 "You did not replace the acts with only “she was brave.”",
-                "The cup or the blame is specific enough to picture."
+                "The cup or the blame is specific enough to picture.",
+                "The sentences make one paragraph about this situation."
               ],
               reference: "Nell kept the cracked cup in her sleeve while Cal blamed himself. She stood in the doorway. Then she set the cup on the table and said, “It was me.”",
               okSay: "The draft has to carry acts. The reference shows one way to do the delay and the telling without handing the reader an adjective instead of a scene."
@@ -551,13 +565,14 @@
             {
               kind: "write",
               label: "The room",
-              minWords: 20,
-              prompt: "Write 2–4 sentences whose main job is to let a reader sense the kitchen or hall. You may include a movement or a change if it shows the place, such as steam rising or a lamp fading. Do not turn the paragraph into a confession.",
+              minWords: 40,
+              prompt: "Write one paragraph of at least five sentences whose main job is to let a reader sense the kitchen or hall. You may include a movement or a change if it shows the place, such as steam rising or a lamp fading. Do not turn the paragraph into a confession. If a check below is not met, change the paragraph and mark that line again.",
               rubric: [
                 "A reader can sense the place, person, or thing.",
                 "The organizing purpose is description, not a plot turn.",
                 "At least two senses appear, or one sense plus a concrete feature.",
-                "A small action or change may serve the picture. A confession sequence would make narrative the main job."
+                "A small action or change may serve the picture. A confession sequence would make narrative the main job.",
+                "The sentences make one paragraph about this place."
               ],
               reference: "The hall was cold. The lamp faded, and the coat on the chair still held the shape of her shoulders. Steam from the cracked cup’s rim thinned in the air.",
               okSay: "A description lets someone sense the room. The reference includes a fading lamp and thinning steam, and the main job stays the place. Yours can be another room. A confession sequence would be a different job."
@@ -594,13 +609,14 @@
             {
               kind: "write",
               label: "The pair",
-              minWords: 20,
-              prompt: "Write 2–4 sentences comparing oak and pine as door wood. Keep both names. State at least one difference.",
+              minWords: 40,
+              prompt: "Write one paragraph of at least five sentences comparing oak and pine as door wood. Keep both names. State at least one difference. If a check below is not met, change the paragraph and mark that line again.",
               rubric: [
                 "Oak and pine are both named.",
                 "A difference is stated, not left for the reader to invent.",
                 "You did not merge them into “wood is good” and stop.",
-                "Any likeness, if you included one, is actually shared."
+                "Any likeness, if you included one, is actually shared.",
+                "The sentences make one paragraph about these two woods."
               ],
               reference: "Oak and pine can both be made into doors. Oak keeps a room’s heat in longer. Pine lets air and heat pass more easily, so the room breathes and also chills.",
               okSay: "Both names and a difference are the slots. The reference fills them one way. Your sentences may use other true contrasts, and they still have to keep both woods."
@@ -637,13 +653,14 @@
             {
               kind: "write",
               label: "Cause only",
-              minWords: 18,
-              prompt: "Write 2–3 sentences that explain why Priya cannot take the book tonight. Do not describe her paying or borrowing the money.",
+              minWords: 40,
+              prompt: "Write one paragraph of at least five sentences that explain why Priya cannot take the book tonight. Do not describe her paying or borrowing the money. If a check below is not met, change the paragraph and mark that line again.",
               rubric: [
                 "A cause is stated: the fine, the block, or the missing money.",
                 "A result is stated: she does not get the book tonight.",
                 "No one solves it in this paragraph.",
-                "You did not switch into a story about a different errand."
+                "You did not switch into a story about a different errand.",
+                "The sentences make one paragraph about this cause."
               ],
               reference: "Priya’s card was blocked because she still owed a forty-cent fine. She had only thirty cents, so the desk would not check the book out tonight.",
               okSay: "Cause and result, no rescue. If your draft secretly paid the fine, it became the other structure. The reference keeps the block in place."
@@ -679,13 +696,14 @@
             {
               kind: "write",
               label: "One order",
-              minWords: 18,
-              prompt: "Write either a 3-step set of directions for baking apple slices, or a 3-event chronological account of a morning with apples. Do not mix commands with a diary.",
+              minWords: 40,
+              prompt: "Write one paragraph of at least five sentences. Make it either directions for baking apple slices or a chronological account of a morning with apples. Do not mix commands with a diary. If a check below is not met, change the paragraph and mark that line again.",
               rubric: [
                 "A stranger can tell whether to follow it or to remember it.",
                 "The order matters: swap two parts and something goes wrong or the clock lies.",
                 "You did not mix “then bake” commands with “at 9 the power failed.”",
-                "Apples are actually in the paragraph."
+                "Apples are actually in the paragraph.",
+                "The sentences make one paragraph in one order."
               ],
               reference: "Wash the apples. Slice them thin. Bake them until they are soft. — Directions. A diary would instead say: At 8 she washed apples. At 9 the power failed. At 10 she ate one raw.",
               okSay: "The reference shows both shapes so you can see which one you approached. Your draft was asked to be only one of them."
@@ -721,13 +739,14 @@
             {
               kind: "write",
               label: "From the notes",
-              minWords: 18,
-              prompt: "Write 2–4 sentences explaining what a hinge is and how it lets a door move. Use only the notes.",
+              minWords: 40,
+              prompt: "Write one paragraph of at least five sentences explaining what a hinge is and how it lets a door move. Use only the notes. If a check below is not met, change the paragraph and mark that line again.",
               rubric: [
                 "Both leaves and the pin appear.",
                 "A reader could explain why a door can swing.",
                 "You did not add a history, a bird, or a person the notes do not contain.",
-                "The sentences inform. They do not become a story about Nell."
+                "The sentences inform. They do not become a story about Nell.",
+                "The sentences make one paragraph from the notes."
               ],
               reference: "A hinge has two leaves joined by a pin. One leaf is fixed to the frame and the other to the door. The pin lets those leaves swing, so the door can open and close.",
               okSay: "The reference stays inside the notes. Your wording can differ. A singing hinge or a grandmother would be a new, unsupported claim."
@@ -796,6 +815,75 @@
               options: [
                 { t: "Inference: she will never read again. Main idea: people should abolish fines everywhere.", ok: false, say: "The inference leaps past one evening. The “main idea” is a rule for the world. Both are larger than this page can pay." },
                 { t: "Inference: thirty cents was not enough to clear the fine, if the card stayed blocked after she set the money down. Main idea: Priya challenges the fine and still leaves without the book.", ok: true, say: "The inference can lose if a later line says the card was blocked for a different reason. The main idea keeps the challenge and the result. It does not preach. That is the seed, answered on a new page: past the words, you match, infer carefully, and stop at the point the parts hold." }
+              ]
+            },
+            {
+              kind: "oral",
+              label: "Read a whole story aloud",
+              prompt: "Read “The Cup on the Table” aloud, twice. The timer only checks that you stayed with the words for at least fifty seconds. It does not grade volume, poise, expression, or fluency. If you can, also read it once to another person. Their ear is a check this page cannot do. A microphone, if you turn one on, is still only a rough mirror.",
+              passage: "Wednesday evening, Nell stood in the cold hall with the cracked cup in her sleeve. She had knocked it off the shelf that morning. The crack ran from the rim to the foot. Cal had been in the kitchen, and he thought his elbow had done it.\n\nA dog barked once in the lane and went quiet. Nell did not go to the door. She watched the lamp flicker over the table, where Cal sat with his hands flat, waiting for her to say he could stop apologizing.\n\nThe west bridge was the long way home, and its rail was green, but Nell was already inside. The green paint had nothing to do with the cup. What held her was the lie she had not corrected. If she stayed quiet, Cal would keep a blame that was not his. If she spoke, she would have to hear it out loud.\n\nShe set the cup on the table. “It was me,” she said. The lamp flickered again, and neither of them looked at it. Cal’s hands opened. They washed the cup together at the sink. The crack was still there. The false blame was not.",
+              minSeconds: 50,
+              repeats: 2,
+              checks: [
+                { id: "words", prompt: "I said the words on the page, including the crack and the false blame." },
+                { id: "pause", prompt: "I paused where the paragraphs and sentences end, not in the middle of a phrase." },
+                { id: "stress", prompt: "I used stress to mark a point a listener could hear, such as the blame or the words “It was me.” I did not give every word the same push." },
+                { id: "volume", prompt: "A person a few steps away could have heard me without shouting." }
+              ],
+              question: {
+                prompt: "Comprehension, graded from the words: what is still true after they wash the cup?",
+                options: [
+                  { t: "The crack is still in the cup, and the false blame is not.", ok: true, say: "The page can check this against the story. It still cannot hear whether your pauses or your volume worked. Those stay in your marks, or in another person’s ear." },
+                  { t: "The green rail caused the confession, so the rail is gone too.", ok: false, say: "The rail is mentioned, and it does not cause the confession. The last sentences are about the crack and the blame." },
+                  { t: "Cal had cracked the cup after all.", ok: false, say: "Nell says it was her. Washing the cup does not move the blame back onto Cal." }
+                ]
+              },
+              limit: {
+                prompt: "What has this page actually measured about this reading?",
+                options: [
+                  { t: "My expression, volume, and fluency, because the story was long.", ok: false, say: "Length does not give the page an ear. The boxes are your report. A microphone transcript, if you used one, is not a score." },
+                  { t: "Whether I answered from the story, and that I spent at least fifty seconds twice. Not my voice.", ok: true, say: "That is the limit. The two timings are a floor so the reading cannot be skipped. They are not a rate contest and not a fluency grade." }
+                ]
+              },
+              okSay: "You read the whole story twice and answered what the ending keeps. The page did not grade the sound."
+            },
+            {
+              kind: "log",
+              label: "Silent reading, two kinds",
+              prompt: "Read each passage silently. Record the seconds and the words you missed. Write 0 if you missed none. Then answer. The rate is information. It is not a prize, and it does not count if the meaning check fails. Two entries are not a whole year of timed reading.",
+              entries: [
+                {
+                  id: "jun",
+                  label: "A story",
+                  wordCount: 223,
+                  passage: "Rain had already filled the ditch beside the school shed when Jun heard the thin cry. His science-fair board was under his coat, and the last bus home left in ten minutes. If he missed it, he would have to walk the creek path in the dark, and the board would get wet.\n\nThe cry came from a crate under the shed steps. Mrs. Adey’s orange cat, Brick, was shut in, one paw caught in the slat. Jun knew the cat. Brick followed the lunch smells and got into places he could not get out of.\n\nJun looked at the bus stop. Two children were already there. He set the board on a dry step, worked the slat loose, and lifted Brick out. The cat bit his thumb and then went still against his jacket. The bus doors hissed shut before Jun reached them.\n\nHe walked Brick to Mrs. Adey’s porch. She was on the step with a towel, calling into the rain. When she saw the cat, she sat down hard and laughed once, the way people laugh when they have been afraid. Jun’s board was soft at one corner. The fair was in the morning. He did not feel like a hero. He felt like someone who had chosen the cat, lost the bus, and could still explain the soft corner.",
+                  questions: [
+                    {
+                      prompt: "What did Jun lose by freeing the cat?",
+                      options: [
+                        { t: "The last bus, and a dry corner of his board.", ok: true, say: "Both are in the story. The meaning check is about those results, not about how fast you read." },
+                        { t: "The cat, because Brick ran away at the porch.", ok: false, say: "Mrs. Adey sees the cat. Jun does not lose Brick. He loses the bus." },
+                        { t: "Nothing. He felt like a hero, so the bus did not matter.", ok: false, say: "The story says he did not feel like a hero, and the doors shut before he reached them." }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  id: "leaves",
+                  label: "An explanation",
+                  wordCount: 193,
+                  passage: "In summer a green leaf is busy. It makes food from sunlight, water, and air. The green comes from chlorophyll, the substance that catches the light. Other colors are in the leaf too, but the green covers them.\n\nWhen days grow shorter in autumn, the tree gets a signal that winter is coming. It stops replacing chlorophyll. The green fades. Yellow and orange colors that were already in the leaf, called carotenoids, can then be seen. That is why many leaves turn gold.\n\nRed is a little different. Some trees make a new red substance in autumn if the days are bright and the nights are cool. The red is not paint from the cold. Cold alone does not color a leaf. A leaf kept in a dark box will not turn red just because the air is chilly. Light, the loss of chlorophyll, and the tree’s own chemistry do the work.\n\nA brown leaf is usually a leaf that has dried. The bright colors have broken down, and what remains is waste. Raking those leaves does not cause the color change. The change happens on the tree, before the leaf lets go.",
+                  questions: [
+                    {
+                      prompt: "According to the article, why do many leaves look gold?",
+                      options: [
+                        { t: "Chlorophyll fades, and yellow and orange colors that were already in the leaf can be seen.", ok: true, say: "That is the explanation’s main cause and result. Your time is stored beside this answer. It does not replace it." },
+                        { t: "Cold paint covers the leaf, and raking finishes the color.", ok: false, say: "The article says cold alone does not color a leaf, and raking is not the cause." },
+                        { t: "The leaf turns gold because someone tells a story about it.", ok: false, say: "This passage explains a process. It does not depend on a character." }
+                      ]
+                    }
+                  ]
+                }
               ]
             }
           ],
