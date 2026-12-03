@@ -44,7 +44,8 @@ function indexOfConcept(id) {
 }
 
 test("course has a continuous seed chain and five stages", () => {
-  assert.ok(trails.length >= 8);
+  assert.equal(trails.length, 23);
+  assert.equal(trails.reduce(function (n, trail) { return n + trail.steps.length; }, 0), 115);
   const stages = new Set(trails.map((t) => t.stage));
   for (const n of [1, 2, 3, 4, 5]) assert.ok(stages.has(n), "missing stage " + n);
   assert.match(trails[0].seed, /recognize every word/i);
@@ -64,6 +65,13 @@ test("every step is teachable and capped at two new concepts", () => {
       assert.ok(step.tasks && step.tasks.length >= 2, step.id + " needs a transfer task");
       assert.ok(step.name && step.name.body && step.name.body.length > 40, step.id);
       assert.ok(step.exit && step.exit.length > 20, step.id);
+      if (index < trail.steps.length - 1) {
+        const nextStep = trail.steps[index + 1];
+        assert.notEqual(nextStep.bridge, step.exit, step.id + " next bridge copies the exit");
+        assert.notEqual(nextStep.bridgeTitle, step.bridgeTitle, step.id + " bridge title repeats");
+        assert.ok(nextStep.bridge.length > 40 && step.exit.length > 20, step.id + " exit and next bridge");
+        assert.equal(/^why this had to grow$/i.test(nextStep.bridgeTitle), false);
+      }
       const fresh = (step.concepts || []).filter((id) => !seen.has(id));
       assert.ok(fresh.length <= 2, step.id + " introduces " + fresh.join(", "));
       (step.concepts || []).forEach((id) => seen.add(id));
@@ -93,9 +101,16 @@ test("every step is teachable and capped at two new concepts", () => {
           assert.ok(task.minWords >= 12);
         }
         if (task.kind === "log") {
-          const words = logic.wordCount(task.passage);
-          assert.equal(words, task.wordCount, step.id + " word count " + words);
-          task.questions.forEach((q) => assert.ok(q.options.some((o) => o.ok) && q.options.some((o) => !o.ok)));
+          const entries = task.entries || [{ passage: task.passage, wordCount: task.wordCount, questions: task.questions }];
+          assert.ok(entries.length >= 1, step.id);
+          entries.forEach(function (entry) {
+            assert.equal(logic.wordCount(entry.passage), entry.wordCount, step.id + " " + (entry.id || "main"));
+            entry.questions.forEach((q) => assert.ok(q.options.some((o) => o.ok) && q.options.some((o) => !o.ok)));
+          });
+        }
+        if (task.kind === "oral") {
+          assert.ok(task.repeats >= 2 && task.minSeconds >= 8, step.id);
+          assert.ok(task.question.options.some((o) => o.ok) && task.limit.options.some((o) => !o.ok));
         }
       });
     });
@@ -137,6 +152,10 @@ test("known wrong definitions are not taught", () => {
   assert.match(blob, /AABBA/);
   assert.match(blob, /not free verse|not a free verse|does not keep a set meter/i);
   assert.match(blob, /iambic pentameter/);
+  assert.match(blob, /automaticity/i);
+  assert.match(blob, /prosody/i);
+  assert.equal(/Ada is fluent/i.test(blob), false);
+  assert.match(blob, /solo adaptation/i);
   assert.match(blob, /verbal irony/i);
   assert.match(blob, /situational irony/i);
   assert.match(blob, /dramatic irony/i);
@@ -242,24 +261,84 @@ test("classify, order, write, and log do not unlock early", () => {
   state = logic.setDraft(state, write.idx, "Too short.", write.task.minWords);
   state = logic.revealReference(state, trails, write.idx);
   assert.equal(state.revealed[logic.taskKey(state, write.idx)], undefined);
-  state = logic.setDraft(state, write.idx, "Priya paid the forty-cent fine at the desk, and then she took the book home before the library closed for the night.", write.task.minWords);
+  const longDraft = "Priya paid the forty-cent fine at the desk, and then she took the book home before the library closed for the night.";
+  state = logic.setDraft(state, write.idx, longDraft, write.task.minWords);
+  state = logic.acceptDraft(state, trails, write.idx);
+  assert.equal(logic.isSolved(state, write.idx), false, "word count alone must not pass a writing task");
+  state = logic.revealReference(state, trails, write.idx);
+  assert.equal(!!state.revealed[logic.taskKey(state, write.idx)], false);
+  write.task.rubric.forEach(function (_, n) {
+    state = logic.setRubric(state, trails, write.idx, n, "yes");
+  });
   state = logic.revealReference(state, trails, write.idx);
   state = logic.acceptDraft(state, trails, write.idx);
   assert.equal(logic.isSolved(state, write.idx), true);
+  state = logic.setRubric(state, trails, write.idx, 0, "no");
+  assert.equal(logic.isSolved(state, write.idx), false);
+  state = logic.setRubric(state, trails, write.idx, 0, "yes");
+  assert.equal(logic.isSolved(state, write.idx), false, "an unmet line cannot be marked met until the draft changes");
 
   const log = find("log");
   state = logic.freshState();
   state.trail = log.ti;
   state.step = log.si;
-  log.task.questions.forEach(function (question, qi) {
-    const right = question.options.findIndex((o) => o.ok);
-    state = logic.answerLog(state, trails, log.idx, qi, right);
+  assert.ok(log.task.entries && log.task.entries.length >= 2, "the log keeps more than one record");
+  log.task.entries.forEach(function (entry) {
+    assert.equal(logic.wordCount(entry.passage), entry.wordCount, entry.id);
+    entry.questions.forEach(function (question, qi) {
+      const right = question.options.findIndex((o) => o.ok);
+      state = logic.answerLog(state, trails, log.idx, qi, right, entry.id);
+    });
+    state = logic.setLogField(state, trails, log.idx, "seconds", "40", entry.id);
+    state = logic.setLogField(state, trails, log.idx, "errors", "0", entry.id);
   });
-  assert.equal(logic.isSolved(state, log.idx), false);
-  state = logic.setLogField(state, trails, log.idx, "seconds", "40");
-  state = logic.setLogField(state, trails, log.idx, "errors", "0");
   assert.equal(logic.isSolved(state, log.idx), true);
-  assert.equal(logic.wordsPerMinute(log.task.wordCount, 40) > 0, true);
+  const oral = find("oral");
+  state = logic.freshState();
+  state.trail = oral.ti;
+  state.step = oral.si;
+  state = logic.finishOral(state, trails, oral.idx, 3);
+  assert.equal(logic.isSolved(state, oral.idx), false);
+  state = logic.finishOral(state, trails, oral.idx, 12);
+  state = logic.finishOral(state, trails, oral.idx, 11);
+  oral.task.checks.forEach(function (check) {
+    state.oral[logic.taskKey(state, oral.idx)].passes.forEach(function (_, p) {
+      state = logic.setOralCheck(state, trails, oral.idx, p, check.id, true);
+    });
+  });
+  const comp = oral.task.question.options.findIndex((o) => o.ok);
+  const limit = oral.task.limit.options.findIndex((o) => o.ok);
+  state = logic.answerOral(state, trails, oral.idx, "comp", comp);
+  assert.equal(logic.isSolved(state, oral.idx), false);
+  state = logic.answerOral(state, trails, oral.idx, "limit", limit);
+  assert.equal(logic.isSolved(state, oral.idx), true);
+  const pair = find("pair");
+  state = logic.freshState();
+  state.trail = pair.ti;
+  state.step = pair.si;
+  state = logic.setPairMode(state, pair.idx, "solo");
+  const soloRight = pair.task.solo.options.findIndex((o) => o.ok);
+  state = logic.answerPair(state, trails, pair.idx, soloRight);
+  assert.equal(logic.isSolved(state, pair.idx), false);
+  state = logic.ackSolo(state, trails, pair.idx);
+  assert.equal(logic.isSolved(state, pair.idx), true);
+});
+
+test("coverage table matches the first teaching step", () => {
+  const doc = readFileSync(path.join(root, "docs/curriculum-coverage.md"), "utf8").split("## Every tracked objective")[1];
+  const loc = {};
+  trails.forEach(function (trail) {
+    trail.steps.forEach(function (step) {
+      (step.concepts || []).forEach(function (id) {
+        if (!loc[id]) loc[id] = trail.id + " / " + step.id;
+      });
+    });
+  });
+  objectives.forEach(function (objective) {
+    const row = doc.split("\n").find(function (line) { return line.indexOf("| " + objective.name + " |") === 0; });
+    assert.ok(row, "coverage row missing for " + objective.name);
+    assert.ok(row.indexOf(loc[objective.id]) !== -1, objective.id + " table should name " + loc[objective.id] + " in " + row);
+  });
 });
 
 test("a finished trail does not open a trail beyond the next question", () => {

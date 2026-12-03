@@ -137,33 +137,40 @@ function writeHtml(task, index) {
   const words = L.wordCount(draft);
   const ready = L.draftReady(state, task, id);
   const open = !!state.revealed[id];
-  const rubric = (task.rubric || []).map(function (line) { return "<li>" + esc(line) + "</li>"; }).join("");
+  const marks = state.rubric[id] || {};
+  const selfDone = L.rubricComplete(state, task, id);
+  const rubric = (task.rubric || []).map(function (line, n) {
+    const mark = marks[n];
+    return "<li class=\"rubric-line\"><span>" + esc(line) + "</span><span class=\"pair\">" +
+      "<button class=\"bin" + (mark === "yes" ? " on" : "") + "\" data-action=\"rubric\" data-task=\"" + index + "\" data-item=\"" + n + "\" data-value=\"yes\">This draft does this</button>" +
+      "<button class=\"bin" + (mark === "no" ? " on" : "") + "\" data-action=\"rubric\" data-task=\"" + index + "\" data-item=\"" + n + "\" data-value=\"no\">Not yet</button>" +
+      "</span></li>";
+  }).join("");
   const feedback = state.ok[id]
-    ? (task.okSay || "The draft stays yours. The reference shows one way the job can be done. Use the list on your own sentences.")
-    : (state.choice["f" + id] || "Write in your own words. The page will not pretend to grade the paragraph. It will ask you to compare it with a reference.");
+    ? "System check: a draft exists, every rubric line is marked met, and the reference was opened. Self-check: those marks are yours. This page has not graded the writing, and neither has another person."
+    : (state.choice["f" + id] || "Write the draft. Then check each rubric line. If a line is not met, revise and check it again. Word count only shows that a draft exists.");
   const bad = !state.ok[id] && !!state.choice["f" + id];
   return "<div class=\"task-block\"><div class=\"task-label\">" + esc(task.label || "Write") + "</div><p class=\"task-prompt\">" + esc(task.prompt) + "</p>" +
     passagesHtml(task) +
     "<textarea class=\"write-box\" data-draft=\"" + index + "\" data-min=\"" + (task.minWords || 12) + "\" rows=\"6\" aria-label=\"Your draft\">" + esc(draft) + "</textarea>" +
-    "<p class=\"muted\"><span data-count=\"" + index + "\">" + words + " words</span> · at least " + (task.minWords || 12) + ", and a finished sentence.</p>" +
+    "<p class=\"muted\"><span data-count=\"" + index + "\">" + words + " words</span> · at least " + (task.minWords || 12) + ", and a finished sentence. This number is not a writing grade.</p>" +
     "<ul class=\"rubric\">" + rubric + "</ul>" +
-    button(open ? "Reference open" : "Compare with the reference", "reveal", { cls: "button secondary", focus: "rv" + index, attrs: "data-task=\"" + index + "\"", disabled: open || !ready }) +
-    (open ? "<div class=\"reference\"><div class=\"task-label\">Reference · one possible answer</div><p>" + esc(task.reference) + "</p><p class=\"muted\">Yours does not have to match these words. It has to do this job.</p></div>" : "") +
-    button("Keep this draft", "accept-draft", { focus: "ad" + index, attrs: "data-task=\"" + index + "\"", disabled: !open || !ready || !!state.ok[id] }) +
+    "<p class=\"limit-note\">System check so far: " + (ready ? "a draft exists." : "no finished draft yet.") + " Self-check: " + (selfDone ? "every line is marked met." : "not finished.") + " Outside validation: none.</p>" +
+    button(open ? "Reference open" : "Compare with the reference", "reveal", { cls: "button secondary", focus: "rv" + index, attrs: "data-task=\"" + index + "\"", disabled: open || !selfDone }) +
+    (open ? "<div class=\"reference\"><div class=\"task-label\">Reference · one possible answer</div><p>" + esc(task.reference) + "</p><p class=\"muted\">Yours does not have to match these words. It has to do this job. Matching the sample is not an outside grade.</p></div>" : "") +
+    button("Keep this draft", "accept-draft", { focus: "ad" + index, attrs: "data-task=\"" + index + "\"", disabled: !open || !selfDone || !!state.ok[id] }) +
     feedbackHtml(feedback, bad) + "</div>";
 }
 
-function logHtml(task, index) {
-  const id = L.taskKey(state, index);
-  const log = state.log[id] || { seconds: "", errors: "", picked: {} };
-  const seconds = Number(log.seconds);
-  const wpm = seconds > 0 ? L.wordsPerMinute(task.wordCount, seconds) : null;
-  const questions = task.questions.map(function (question, q) {
-    const picked = log.picked ? log.picked[q] : undefined;
+function logEntryHtml(task, index, entry, row) {
+  const seconds = Number(row.seconds);
+  const wpm = seconds > 0 ? L.wordsPerMinute(entry.wordCount, seconds) : null;
+  const questions = (entry.questions || []).map(function (question, q) {
+    const picked = row.picked ? row.picked[q] : undefined;
     const options = question.options.map(function (opt, n) {
       let cls = "choice";
       if (picked === n) cls += opt.ok ? " is-correct" : " is-wrong";
-      return "<button class=\"" + cls + "\" data-log=\"" + index + "\" data-q=\"" + q + "\" data-opt=\"" + n + "\" data-focus=\"l" + index + "-" + q + "-" + n + "\">" + esc(opt.t) + "</button>";
+      return "<button class=\"" + cls + "\" data-log=\"" + index + "\" data-entry=\"" + esc(entry.id) + "\" data-q=\"" + q + "\" data-opt=\"" + n + "\">" + esc(opt.t) + "</button>";
     }).join("");
     let feedback = "Answer this about the passage, not about your speed.";
     let bad = false;
@@ -173,17 +180,113 @@ function logHtml(task, index) {
     }
     return "<div class=\"task-block inner\"><p class=\"task-prompt\">" + esc(question.prompt) + "</p><div class=\"choice-list\">" + options + "</div>" + feedbackHtml(feedback, bad) + "</div>";
   }).join("");
+  return "<div class=\"passage log-passage\"><div class=\"task-label\">" + esc(entry.label || "Passage") + "</div><p>" + esc(entry.passage) + "</p><p class=\"muted\">" + entry.wordCount + " words</p></div>" +
+    "<div class=\"log-grid\">" +
+    "<label>Seconds <input data-log-field=\"" + index + "\" data-entry=\"" + esc(entry.id) + "\" data-field=\"seconds\" inputmode=\"numeric\" value=\"" + esc(row.seconds || "") + "\" aria-label=\"Seconds for " + esc(entry.label || "passage") + "\"></label>" +
+    "<label>Words missed <input data-log-field=\"" + index + "\" data-entry=\"" + esc(entry.id) + "\" data-field=\"errors\" value=\"" + esc(row.errors || "") + "\" aria-label=\"Words missed in " + esc(entry.label || "passage") + "\"></label>" +
+    "</div>" +
+    (wpm !== null ? "<p class=\"muted\">About " + wpm + " words per minute on this entry. Keep it only beside the meaning check.</p>" : "") +
+    questions;
+}
+
+function logHtml(task, index) {
+  const id = L.taskKey(state, index);
+  const log = state.log[id] || {};
+  const entries = L.logEntries(task);
+  const blocks = entries.map(function (entry) {
+    const row = task.entries ? ((log.entries && log.entries[entry.id]) || { seconds: "", errors: "", picked: {} }) : (log.seconds !== undefined ? log : { seconds: "", errors: "", picked: {} });
+    return logEntryHtml(task, index, entry, row);
+  }).join("");
   const status = state.ok[id]
     ? task.okSay
-    : "Record the seconds and the words you missed (write 0 if you missed none). Then answer the questions. The words-per-minute number is information. It is not a score by itself.";
+    : "Record seconds and missed words for every passage (write 0 if you missed none). Then answer. The page stores the entries. It does not decide your best rate for the year.";
   return "<div class=\"task-block\"><div class=\"task-label\">" + esc(task.label || "Reading log") + "</div><p class=\"task-prompt\">" + esc(task.prompt) + "</p>" +
-    "<div class=\"passage log-passage\"><p>" + esc(task.passage) + "</p><p class=\"muted\">" + task.wordCount + " words</p></div>" +
-    "<div class=\"log-grid\">" +
-    "<label>Seconds <input data-log-field=\"" + index + "\" data-field=\"seconds\" inputmode=\"numeric\" value=\"" + esc(log.seconds || "") + "\" aria-label=\"Seconds spent reading\"></label>" +
-    "<label>Words missed <input data-log-field=\"" + index + "\" data-field=\"errors\" value=\"" + esc(log.errors || "") + "\" aria-label=\"Words you missed or were unsure about\"></label>" +
+    blocks + feedbackHtml(status, false) + "</div>";
+}
+
+function oralHtml(task, index) {
+  const id = L.taskKey(state, index);
+  const oral = state.oral[id] || { passes: [] };
+  const passes = (oral.passes || []).map(function (pass, p) {
+    const checks = (task.checks || []).map(function (check) {
+      const value = pass.checks ? pass.checks[check.id] : undefined;
+      return "<div class=\"rubric-line\"><span>" + esc(check.prompt) + "</span><span class=\"pair\">" +
+        "<button class=\"bin" + (value === true ? " on" : "") + "\" data-action=\"oral-check\" data-task=\"" + index + "\" data-pass=\"" + p + "\" data-check=\"" + esc(check.id) + "\" data-value=\"yes\">Yes</button>" +
+        "<button class=\"bin" + (value === false ? " on" : "") + "\" data-action=\"oral-check\" data-task=\"" + index + "\" data-pass=\"" + p + "\" data-check=\"" + esc(check.id) + "\" data-value=\"no\">No</button>" +
+        "</span></div>";
+    }).join("");
+    const heard = pass.transcript ? "<p class=\"muted\">Microphone mirror, not a score: " + esc(pass.transcript) + "</p>" : "";
+    return "<div class=\"passage\"><div class=\"task-label\">Pass " + (p + 1) + " · " + pass.seconds + " seconds</div>" + checks + heard +
+      "<button class=\"button secondary\" data-action=\"mic\" data-task=\"" + index + "\" data-pass=\"" + p + "\">Try the microphone</button></div>";
+  }).join("");
+  function bank(which, spec) {
+    const picked = oral[which];
+    const options = spec.options.map(function (opt, n) {
+      let cls = "choice";
+      if (picked === n) cls += opt.ok ? " is-correct" : " is-wrong";
+      return "<button class=\"" + cls + "\" data-oral=\"" + index + "\" data-which=\"" + which + "\" data-opt=\"" + n + "\">" + esc(opt.t) + "</button>";
+    }).join("");
+    let feedback = "This question is graded by the page.";
+    let bad = false;
+    if (picked !== undefined) {
+      feedback = spec.options[picked].say;
+      bad = !spec.options[picked].ok;
+    }
+    return "<div class=\"task-block inner\"><p class=\"task-prompt\">" + esc(spec.prompt) + "</p><div class=\"choice-list\">" + options + "</div>" + feedbackHtml(feedback, bad) + "</div>";
+  }
+  const running = !!oral.startedAt;
+  const status = state.ok[id]
+    ? task.okSay
+    : (state.choice["f" + id] || "The timer shows that time passed. Your yes/no marks are yours. Only the meaning question is graded.");
+  return "<div class=\"task-block\"><div class=\"task-label\">" + esc(task.label || "Read aloud") + "</div><p class=\"task-prompt\">" + esc(task.prompt) + "</p>" +
+    "<div class=\"passage log-passage\"><p>" + esc(task.passage) + "</p></div>" +
+    "<div class=\"hero-actions\">" +
+    button(running ? "Timer running" : "Start reading aloud", "oral-start", { focus: "os" + index, attrs: "data-task=\"" + index + "\"", disabled: running }) +
+    button("I finished this reading", "oral-finish", { cls: "button secondary", focus: "of" + index, attrs: "data-task=\"" + index + "\"", disabled: !running }) +
+    "</div><p class=\"limit-note\">Passes recorded: " + (oral.passes || []).length + " of " + (task.repeats || 2) + ". The page does not hear you. A microphone, if the browser has one, is a rough mirror.</p>" +
+    passes + bank("comp", task.question) + bank("limit", task.limit) + feedbackHtml(status, !state.ok[id] && !!state.choice["f" + id]) + "</div>";
+}
+
+function pairHtml(task, index) {
+  const id = L.taskKey(state, index);
+  const pair = state.pair[id] || { mode: "", a: "", b: "" };
+  const soloOpts = task.solo.options.map(function (opt, n) {
+    let cls = "choice";
+    if (pair.mode === "solo" && pair.solo === n) cls += opt.ok ? " is-correct" : " is-wrong";
+    return "<button class=\"" + cls + "\" data-pair=\"" + index + "\" data-opt=\"" + n + "\">" + esc(opt.t) + "</button>";
+  }).join("");
+  let soloFeedback = "This path is a solo adaptation. Say that you are alone, then answer from the text.";
+  let soloBad = false;
+  if (pair.mode === "solo" && pair.solo !== undefined) {
+    soloFeedback = task.solo.options[pair.solo].say;
+    soloBad = !task.solo.options[pair.solo].ok;
+  }
+  const pairOpts = task.pair.options.map(function (opt, n) {
+    let cls = "choice";
+    if (pair.mode === "pair" && pair.pick === n) cls += opt.ok ? " is-correct" : " is-wrong";
+    return "<button class=\"" + cls + "\" data-pair=\"" + index + "\" data-opt=\"" + n + "\">" + esc(opt.t) + "</button>";
+  }).join("");
+  let pairFeedback = "Each person writes. The two sentences have to be different. Then choose what the text allows.";
+  let pairBad = false;
+  if (pair.mode === "pair" && pair.pick !== undefined) {
+    pairFeedback = task.pair.options[pair.pick].say;
+    pairBad = !task.pair.options[pair.pick].ok;
+  }
+  const status = state.ok[id]
+    ? (pair.mode === "solo"
+      ? "Solo adaptation completed. This was not collaborative learning."
+      : "Two different readings are on the page. The page did not grade their quality.")
+    : (state.choice["f" + id] || "Pick a path. Alone is allowed, and it is labeled as an adaptation.");
+  return "<div class=\"task-block\"><div class=\"task-label\">" + esc(task.label || "Two readers") + "</div><p class=\"task-prompt\">" + esc(task.prompt) + "</p>" +
+    "<div class=\"hero-actions\">" +
+    button("I am alone", "pair-mode", { cls: "button secondary", attrs: "data-task=\"" + index + "\" data-mode=\"solo\"" }) +
+    button("Two of us are here", "pair-mode", { cls: "button secondary", attrs: "data-task=\"" + index + "\" data-mode=\"pair\"" }) +
     "</div>" +
-    (wpm !== null ? "<p class=\"muted\">About " + wpm + " words per minute. Keep this only if the meaning check holds.</p>" : "") +
-    questions + feedbackHtml(status, false) + "</div>";
+    (pair.mode === "solo" ? "<div class=\"task-block inner\"><p class=\"task-prompt\">" + esc(task.solo.prompt) + "</p><div class=\"choice-list\">" + soloOpts + "</div>" +
+      button(pair.ack ? "Marked: I am doing this alone" : "Mark: I am doing this alone", "pair-ack", { attrs: "data-task=\"" + index + "\"", disabled: !!pair.ack }) +
+      feedbackHtml(soloFeedback, soloBad) + "</div>" : "") +
+    (pair.mode === "pair" ? "<div class=\"task-block inner\"><label class=\"task-prompt\">" + esc(task.pair.promptA) + "</label><textarea class=\"write-box\" data-pair-draft=\"" + index + "\" data-who=\"a\" rows=\"3\">" + esc(pair.a || "") + "</textarea><label class=\"task-prompt\">" + esc(task.pair.promptB) + "</label><textarea class=\"write-box\" data-pair-draft=\"" + index + "\" data-who=\"b\" rows=\"3\">" + esc(pair.b || "") + "</textarea><div class=\"choice-list\">" + pairOpts + "</div>" + feedbackHtml(pairFeedback, pairBad) + "</div>" : "") +
+    feedbackHtml(status, false) + "</div>";
 }
 
 function pictureHtml(task, index) {
@@ -238,6 +341,8 @@ function taskHtml(task, index) {
   if (task.kind === "classify") return classifyHtml(task, index);
   if (task.kind === "write") return writeHtml(task, index);
   if (task.kind === "log") return logHtml(task, index);
+  if (task.kind === "oral") return oralHtml(task, index);
+  if (task.kind === "pair") return pairHtml(task, index);
   if (task.kind === "picture") return pictureHtml(task, index);
   return choiceHtml(task, index);
 }
@@ -375,8 +480,29 @@ document.addEventListener("click", function (event) {
   if (action === "check-classify") { commit(L.checkClassify(state, trails, Number(target.dataset.task))); return; }
   if (action === "reveal") { commit(L.revealReference(state, trails, Number(target.dataset.task))); return; }
   if (action === "accept-draft") { commit(L.acceptDraft(state, trails, Number(target.dataset.task))); return; }
+  if (action === "rubric") {
+    commit(L.setRubric(state, trails, Number(target.dataset.task), Number(target.dataset.item), target.dataset.value));
+    return;
+  }
+  if (action === "oral-start") { commit(L.startOral(state, Number(target.dataset.task))); return; }
+  if (action === "oral-finish") { commit(L.finishOral(state, trails, Number(target.dataset.task))); return; }
+  if (action === "oral-check") {
+    commit(L.setOralCheck(state, trails, Number(target.dataset.task), Number(target.dataset.pass), target.dataset.check, target.dataset.value === "yes"));
+    return;
+  }
+  if (action === "mic") { startMic(Number(target.dataset.task), Number(target.dataset.pass), target); return; }
+  if (target.dataset.oral !== undefined) {
+    commit(L.answerOral(state, trails, Number(target.dataset.oral), target.dataset.which, Number(target.dataset.opt)));
+    return;
+  }
+  if (action === "pair-mode") { commit(L.setPairMode(state, Number(target.dataset.task), target.dataset.mode)); return; }
+  if (action === "pair-ack") { commit(L.ackSolo(state, trails, Number(target.dataset.task))); return; }
+  if (target.dataset.pair !== undefined && target.dataset.opt !== undefined) {
+    commit(L.answerPair(state, trails, Number(target.dataset.pair), Number(target.dataset.opt)));
+    return;
+  }
   if (target.dataset.log !== undefined) {
-    commit(L.answerLog(state, trails, Number(target.dataset.log), Number(target.dataset.q), Number(target.dataset.opt)));
+    commit(L.answerLog(state, trails, Number(target.dataset.log), Number(target.dataset.q), Number(target.dataset.opt), target.dataset.entry));
     return;
   }
   if (action === "share") {
@@ -394,27 +520,55 @@ document.addEventListener("input", function (event) {
   if (target.dataset.draft !== undefined) {
     const index = Number(target.dataset.draft);
     const min = Number(target.dataset.min || 12);
+    const idBefore = L.taskKey(state, index);
+    const hadMarks = state.rubric[idBefore] && Object.keys(state.rubric[idBefore]).length;
     state = L.setDraft(state, index, target.value, min);
     save();
+    if (hadMarks) {
+      render();
+      const box = app.querySelector("[data-draft='" + index + "']");
+      if (box) { box.focus(); box.setSelectionRange(box.value.length, box.value.length); }
+      return;
+    }
     const count = app.querySelector("[data-count=\"" + index + "\"]");
     if (count) count.textContent = L.wordCount(target.value) + " words";
     const step = trails[state.trail].steps[state.step];
     const task = step.tasks[index];
     const id = L.taskKey(state, index);
-    const ready = L.draftReady(state, task, id);
     const reveal = app.querySelector("[data-action='reveal'][data-task='" + index + "']");
-    if (reveal && !state.revealed[id]) reveal.disabled = !ready;
+    if (reveal && !state.revealed[id]) reveal.disabled = !L.rubricComplete(state, task, id);
+    return;
+  }
+  if (target.dataset.pairDraft !== undefined) {
+    state = L.setPairDraft(state, Number(target.dataset.pairDraft), target.dataset.who, target.value);
+    save();
     return;
   }
   if (target.dataset.logField !== undefined) {
     const index = Number(target.dataset.logField);
     const id = L.taskKey(state, index);
     const before = !!state.ok[id];
-    state = L.setLogField(state, trails, index, target.dataset.field, target.value);
+    state = L.setLogField(state, trails, index, target.dataset.field, target.value, target.dataset.entry);
     if (!!state.ok[id] !== before) render();
     else save();
   }
 });
+
+function startMic(taskIndex, passIndex, buttonEl) {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) {
+    buttonEl.textContent = "No microphone scoring in this browser";
+    return;
+  }
+  const rec = new SR();
+  rec.lang = "en-US";
+  rec.onresult = function (event) {
+    const text = event.results && event.results[0] && event.results[0][0] ? event.results[0][0].transcript : "";
+    commit(L.setOralTranscript(state, taskIndex, passIndex, text));
+  };
+  rec.onerror = function () { buttonEl.textContent = "Microphone did not score this reading"; };
+  try { rec.start(); buttonEl.textContent = "Listening…"; } catch (err) { buttonEl.textContent = "Microphone did not start"; }
+}
 
 load();
 render();

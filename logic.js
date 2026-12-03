@@ -4,7 +4,7 @@
   root.PTWLogic = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
-  const VERSION = 2;
+  const VERSION = 3;
 
   function freshState() {
     return {
@@ -22,7 +22,11 @@
       drafts: {},
       log: {},
       revealed: {},
-      attempts: {}
+      attempts: {},
+      rubric: {},
+      rubricSnap: {},
+      oral: {},
+      pair: {}
     };
   }
 
@@ -61,7 +65,7 @@
   function clearTrail(state, index) {
     const next = clone(state);
     const prefix = index + ".";
-    ["choice", "marks", "order", "assign", "ok", "drafts", "log", "revealed", "attempts"].forEach(function (bucket) {
+    ["choice", "marks", "order", "assign", "ok", "drafts", "log", "revealed", "attempts", "rubric", "rubricSnap", "oral", "pair"].forEach(function (bucket) {
       Object.keys(next[bucket]).forEach(function (id) {
         if (id.startsWith(prefix) || id.startsWith("f" + prefix)) delete next[bucket][id];
       });
@@ -293,8 +297,16 @@
   function setDraft(state, taskIndex, value, minWords) {
     const next = clone(state);
     const id = taskKey(state, taskIndex);
+    const previous = next.drafts[id] || "";
     next.drafts[id] = String(value || "");
-    if (next.ok[id] && !draftReady(next, { minWords: minWords || 12 }, id)) next.ok[id] = false;
+    if (previous !== next.drafts[id]) {
+      const hadMarks = next.rubric[id] && Object.keys(next.rubric[id]).length;
+      if (hadMarks) {
+        next.rubric[id] = {};
+        next.revealed[id] = false;
+      }
+    }
+    if (next.ok[id] && !writingSolved(next, { minWords: minWords || 12, rubric: [] }, id)) next.ok[id] = false;
     return next;
   }
 
@@ -304,6 +316,47 @@
     return wordCount(text) >= min && /[.?!]/.test(text);
   }
 
+  function rubricComplete(state, task, id) {
+    if (!draftReady(state, task, id)) return false;
+    const marks = state.rubric[id] || {};
+    const snaps = state.rubricSnap[id] || {};
+    if (Object.keys(snaps).length) return false;
+    return (task.rubric || []).every(function (_, index) { return marks[index] === "yes"; });
+  }
+
+  function setRubric(state, trails, taskIndex, itemIndex, value) {
+    const task = currentStep(state, trails).tasks[taskIndex];
+    if (!task || task.kind !== "write") return clone(state);
+    const next = clone(state);
+    const id = taskKey(state, taskIndex);
+    if (!draftReady(next, task, id)) {
+      next.ok[id] = false;
+      next.choice["f" + id] = "Write the draft first. A word count is only the system check that a draft exists. It is not the rubric.";
+      return next;
+    }
+    const marks = Object.assign({}, next.rubric[id] || {});
+    const snaps = Object.assign({}, next.rubricSnap[id] || {});
+    const draft = next.drafts[id];
+    if (value === "no") {
+      snaps[itemIndex] = draft;
+      marks[itemIndex] = "no";
+      next.choice["f" + id] = "Not yet: " + task.rubric[itemIndex] + " Revise the draft, then check this line again.";
+    } else if (snaps[itemIndex] && snaps[itemIndex] === draft) {
+      next.choice["f" + id] = "This line was unmet. Change the draft before you mark it met. The old sentences are still on the page.";
+      next.ok[id] = false;
+      return next;
+    } else {
+      delete snaps[itemIndex];
+      marks[itemIndex] = "yes";
+      delete next.choice["f" + id];
+    }
+    next.rubric[id] = marks;
+    next.rubricSnap[id] = snaps;
+    next.revealed[id] = false;
+    next.ok[id] = false;
+    return next;
+  }
+
   function revealReference(state, trails, taskIndex) {
     const task = currentStep(state, trails).tasks[taskIndex];
     if (!task || task.kind !== "write") return clone(state);
@@ -311,7 +364,12 @@
     const id = taskKey(state, taskIndex);
     if (!draftReady(next, task, id)) {
       next.ok[id] = false;
-      next.choice["f" + id] = "Write at least " + (task.minWords || 12) + " words and finish a sentence before you open the reference. The reference is for comparison, not for copying in place of a draft.";
+      next.choice["f" + id] = "Write at least " + (task.minWords || 12) + " words and finish a sentence. That only shows a draft exists.";
+      return next;
+    }
+    if (!rubricComplete(next, task, id)) {
+      next.ok[id] = false;
+      next.choice["f" + id] = "Check each rubric line. If one is not met, revise and check it again. Opening the sample is not allowed until that self-check is done.";
       return next;
     }
     next.revealed[id] = true;
@@ -319,14 +377,18 @@
     return next;
   }
 
+  function writingSolved(state, task, id) {
+    return draftReady(state, task, id) && rubricComplete(state, task, id) && !!state.revealed[id];
+  }
+
   function acceptDraft(state, trails, taskIndex) {
     const task = currentStep(state, trails).tasks[taskIndex];
     if (!task || task.kind !== "write") return clone(state);
     const next = clone(state);
     const id = taskKey(state, taskIndex);
-    if (!draftReady(next, task, id) || !next.revealed[id]) {
+    if (!writingSolved(next, task, id)) {
       next.ok[id] = false;
-      next.choice["f" + id] = "Write your draft, then open the reference and check it against the list. The page does not grade the prose. It does require a real draft and a look at the reference.";
+      next.choice["f" + id] = "A long enough draft is a system check that something was written. It does not pass the writing. Finish the self-check, revise anything you marked unmet, and look at the reference.";
       return next;
     }
     next.ok[id] = true;
@@ -334,40 +396,240 @@
     return next;
   }
 
-  function setLogField(state, trails, taskIndex, field, value) {
+  function logEntries(task) {
+    if (task.entries && task.entries.length) return task.entries;
+    return [{ id: "main", label: "Passage", passage: task.passage, wordCount: task.wordCount, questions: task.questions || [] }];
+  }
+
+  function entryRow(log, entryId) {
+    if (entryId === "main" && log && log.seconds !== undefined && !log.entries) return log;
+    return (log && log.entries && log.entries[entryId]) || { seconds: "", errors: "", picked: {} };
+  }
+
+  function setLogField(state, trails, taskIndex, field, value, entryId) {
     const task = currentStep(state, trails).tasks[taskIndex];
     const next = clone(state);
     const id = taskKey(state, taskIndex);
-    const log = Object.assign({ seconds: "", errors: "", picked: {} }, next.log[id] || {});
-    log[field] = value;
+    const log = Object.assign({ entries: {} }, next.log[id] || {});
+    const key = entryId || "main";
+    if (!task || !task.entries) {
+      const single = Object.assign({ seconds: "", errors: "", picked: {} }, next.log[id] || {});
+      single[field] = value;
+      next.log[id] = single;
+      next.ok[id] = !!(task && task.kind === "log" && logSolved(task, single));
+      return next;
+    }
+    const row = Object.assign({ seconds: "", errors: "", picked: {} }, log.entries[key] || {});
+    row[field] = value;
+    log.entries[key] = row;
     next.log[id] = log;
     next.ok[id] = !!(task && task.kind === "log" && logSolved(task, log));
     return next;
   }
 
-  function answerLog(state, trails, taskIndex, questionIndex, optIndex) {
+  function answerLog(state, trails, taskIndex, questionIndex, optIndex, entryId) {
     const task = currentStep(state, trails).tasks[taskIndex];
     if (!task || task.kind !== "log") return clone(state);
-    const question = task.questions[questionIndex];
+    const entries = logEntries(task);
+    const key = entryId || entries[0].id;
+    const entry = entries.filter(function (item) { return item.id === key; })[0] || entries[0];
+    const question = entry.questions[questionIndex];
     if (!question || !question.options[optIndex]) return clone(state);
     const next = clone(state);
     const id = taskKey(state, taskIndex);
-    const log = Object.assign({ seconds: "", errors: "", picked: {} }, next.log[id] || {});
-    log.picked = Object.assign({}, log.picked);
-    log.picked[questionIndex] = optIndex;
+    if (!task.entries) {
+      const log = Object.assign({ seconds: "", errors: "", picked: {} }, next.log[id] || {});
+      log.picked = Object.assign({}, log.picked);
+      log.picked[questionIndex] = optIndex;
+      next.log[id] = log;
+      next.ok[id] = logSolved(task, log);
+      return next;
+    }
+    const log = Object.assign({ entries: {} }, next.log[id] || {});
+    log.entries = Object.assign({}, log.entries);
+    const row = Object.assign({ seconds: "", errors: "", picked: {} }, log.entries[key] || {});
+    row.picked = Object.assign({}, row.picked);
+    row.picked[questionIndex] = optIndex;
+    log.entries[key] = row;
     next.log[id] = log;
     next.ok[id] = logSolved(task, log);
     return next;
   }
 
-  function logSolved(task, log) {
-    const seconds = Number(log.seconds);
+  function rowSolved(entry, row) {
+    const seconds = Number(row && row.seconds);
     if (!seconds || seconds < 1 || seconds > 3600) return false;
-    if (!String(log.errors || "").trim()) return false;
-    return task.questions.every(function (question, index) {
-      const pick = log.picked[index];
+    if (!String((row && row.errors) || "").trim()) return false;
+    return entry.questions.every(function (question, index) {
+      const pick = row.picked ? row.picked[index] : undefined;
       return pick !== undefined && !!question.options[pick].ok;
     });
+  }
+
+  function logSolved(task, log) {
+    return logEntries(task).every(function (entry) {
+      return rowSolved(entry, entryRow(log || {}, task.entries ? entry.id : "main"));
+    });
+  }
+
+  function startOral(state, taskIndex) {
+    const next = clone(state);
+    const id = taskKey(state, taskIndex);
+    const oral = Object.assign({ passes: [], startedAt: null, comp: undefined, limit: undefined }, next.oral[id] || {});
+    oral.startedAt = Date.now();
+    next.oral[id] = oral;
+    next.ok[id] = false;
+    return next;
+  }
+
+  function finishOral(state, trails, taskIndex, secondsOverride) {
+    const task = currentStep(state, trails).tasks[taskIndex];
+    if (!task || task.kind !== "oral") return clone(state);
+    const next = clone(state);
+    const id = taskKey(state, taskIndex);
+    const oral = Object.assign({ passes: [], startedAt: null }, next.oral[id] || {});
+    let seconds = secondsOverride;
+    if (seconds == null) {
+      if (!oral.startedAt) {
+        next.choice["f" + id] = "Start the timer, read the passage aloud, then stop. The page cannot hear you.";
+        return next;
+      }
+      seconds = (Date.now() - oral.startedAt) / 1000;
+    }
+    const min = task.minSeconds || 8;
+    if (Number(seconds) < min) {
+      next.ok[id] = false;
+      next.choice["f" + id] = "That timing is shorter than reading this passage aloud. Read it through, then stop the timer.";
+      return next;
+    }
+    oral.passes = (oral.passes || []).concat([{ seconds: Math.round(Number(seconds)), checks: {}, transcript: "" }]);
+    oral.startedAt = null;
+    next.oral[id] = oral;
+    delete next.choice["f" + id];
+    next.ok[id] = oralSolved(task, oral);
+    return next;
+  }
+
+  function setOralCheck(state, trails, taskIndex, passIndex, checkId, value) {
+    const task = currentStep(state, trails).tasks[taskIndex];
+    if (!task || task.kind !== "oral") return clone(state);
+    const next = clone(state);
+    const id = taskKey(state, taskIndex);
+    const oral = Object.assign({ passes: [] }, next.oral[id] || {});
+    if (!oral.passes[passIndex]) return next;
+    oral.passes = oral.passes.slice();
+    const pass = Object.assign({}, oral.passes[passIndex]);
+    pass.checks = Object.assign({}, pass.checks);
+    pass.checks[checkId] = !!value;
+    oral.passes[passIndex] = pass;
+    next.oral[id] = oral;
+    next.ok[id] = oralSolved(task, oral);
+    return next;
+  }
+
+  function setOralTranscript(state, taskIndex, passIndex, text) {
+    const next = clone(state);
+    const id = taskKey(state, taskIndex);
+    const oral = Object.assign({ passes: [] }, next.oral[id] || {});
+    if (!oral.passes[passIndex]) return next;
+    oral.passes = oral.passes.slice();
+    const pass = Object.assign({}, oral.passes[passIndex]);
+    pass.transcript = String(text || "");
+    oral.passes[passIndex] = pass;
+    next.oral[id] = oral;
+    return next;
+  }
+
+  function answerOral(state, trails, taskIndex, which, optIndex) {
+    const task = currentStep(state, trails).tasks[taskIndex];
+    if (!task || task.kind !== "oral") return clone(state);
+    const bank = which === "limit" ? task.limit.options : task.question.options;
+    if (!bank[optIndex]) return clone(state);
+    const next = clone(state);
+    const id = taskKey(state, taskIndex);
+    const oral = Object.assign({ passes: [] }, next.oral[id] || {});
+    oral[which === "limit" ? "limit" : "comp"] = optIndex;
+    next.oral[id] = oral;
+    next.ok[id] = oralSolved(task, oral);
+    return next;
+  }
+
+  function oralSolved(task, oral) {
+    const need = task.repeats || 2;
+    const passes = (oral && oral.passes) || [];
+    if (passes.length < need) return false;
+    const min = task.minSeconds || 8;
+    const checksOk = passes.slice(0, need).every(function (pass) {
+      if (!(pass.seconds >= min)) return false;
+      return (task.checks || []).every(function (check) { return typeof pass.checks[check.id] === "boolean"; });
+    });
+    if (!checksOk) return false;
+    const comp = task.question.options[oral.comp];
+    const limit = task.limit.options[oral.limit];
+    return !!(comp && comp.ok && limit && limit.ok);
+  }
+
+  function setPairMode(state, taskIndex, mode) {
+    const next = clone(state);
+    const id = taskKey(state, taskIndex);
+    const pair = Object.assign({ mode: "", a: "", b: "", pick: undefined, solo: undefined }, next.pair[id] || {});
+    pair.mode = mode;
+    next.pair[id] = pair;
+    next.ok[id] = false;
+    return next;
+  }
+
+  function setPairDraft(state, taskIndex, who, value) {
+    const next = clone(state);
+    const id = taskKey(state, taskIndex);
+    const pair = Object.assign({ mode: "pair", a: "", b: "", pick: undefined }, next.pair[id] || {});
+    pair.mode = "pair";
+    pair[who] = String(value || "");
+    next.pair[id] = pair;
+    next.ok[id] = false;
+    return next;
+  }
+
+  function answerPair(state, trails, taskIndex, optIndex) {
+    const task = currentStep(state, trails).tasks[taskIndex];
+    if (!task || task.kind !== "pair") return clone(state);
+    const next = clone(state);
+    const id = taskKey(state, taskIndex);
+    const pair = Object.assign({ mode: "pair", a: "", b: "" }, next.pair[id] || {});
+    if (pair.mode === "solo") {
+      pair.solo = optIndex;
+      next.pair[id] = pair;
+      next.ok[id] = !!(task.solo.options[optIndex] && task.solo.options[optIndex].ok && pair.ack);
+      return next;
+    }
+    pair.mode = "pair";
+    pair.pick = optIndex;
+    next.pair[id] = pair;
+    next.ok[id] = pairSolved(task, pair);
+    return next;
+  }
+
+  function ackSolo(state, trails, taskIndex) {
+    const task = currentStep(state, trails).tasks[taskIndex];
+    if (!task || task.kind !== "pair") return clone(state);
+    const next = clone(state);
+    const id = taskKey(state, taskIndex);
+    const pair = Object.assign({ mode: "solo", ack: false }, next.pair[id] || {});
+    pair.mode = "solo";
+    pair.ack = true;
+    next.pair[id] = pair;
+    const opt = task.solo.options[pair.solo];
+    next.ok[id] = !!(opt && opt.ok);
+    return next;
+  }
+
+  function pairSolved(task, pair) {
+    if (!pair || pair.mode === "solo") return false;
+    const min = (task.pair && task.pair.minWords) || 8;
+    if (wordCount(pair.a) < min || wordCount(pair.b) < min) return false;
+    if (String(pair.a).trim().toLowerCase() === String(pair.b).trim().toLowerCase()) return false;
+    const opt = task.pair.options[pair.pick];
+    return !!(opt && opt.ok);
   }
 
   function wordsPerMinute(wordCountValue, seconds) {
@@ -410,9 +672,24 @@
     setDraft: setDraft,
     revealReference: revealReference,
     acceptDraft: acceptDraft,
+    setRubric: setRubric,
+    rubricComplete: rubricComplete,
+    writingSolved: writingSolved,
     setLogField: setLogField,
     answerLog: answerLog,
     logSolved: logSolved,
+    logEntries: logEntries,
+    startOral: startOral,
+    finishOral: finishOral,
+    setOralCheck: setOralCheck,
+    setOralTranscript: setOralTranscript,
+    answerOral: answerOral,
+    oralSolved: oralSolved,
+    setPairMode: setPairMode,
+    setPairDraft: setPairDraft,
+    answerPair: answerPair,
+    ackSolo: ackSolo,
+    pairSolved: pairSolved,
     wordsPerMinute: wordsPerMinute,
     draftReady: draftReady,
     sameList: sameList

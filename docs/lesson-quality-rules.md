@@ -6,7 +6,7 @@ These are the rules a step in Past the Words has to meet. They describe the cour
 
 The explanation has to be true of the thing it names. A simpler teaching aid is allowed only if the step says it is an aid. Examples: clapping beats is not the definition of meter; “keep matching or do not call it an allegory” is not the definition of allegory; the five-stage plot picture is a tool, not a law.
 
-Accuracy, fluency, and rate are different reports. Oral reading and silent reading are both supposed to include comprehension, and they are not scored by the same evidence. A fact is checkable. An opinion judges. An inference steps past the text and can lose. What a text states is not automatically a fact about the world. A main idea, a summary, a plot summary, a moral, and a theme are different sentences. The author, the narrator, and a character are different roles. Sequence is not cause. A simile, a metaphor, and personification are not one test. Verbal, situational, and dramatic irony are not one gap. Free verse is not “breaks wherever.” Blank verse keeps a meter and does not rhyme. A limerick is five lines, AABBA, beats 3-3-2-2-3, and a closing turn.
+Fluency is accuracy, automaticity, and prosody together. A smooth reading of the wrong words is not fluent. Rate and comprehension stay separate checks. Oral reading and silent reading are both supposed to include comprehension, and they are not scored by the same evidence. A fact is checkable. An opinion judges. An inference steps past the text and can lose. What a text states is not automatically a fact about the world. A main idea, a summary, a plot summary, a moral, and a theme are different sentences. The author, the narrator, and a character are different roles. Sequence is not cause. A simile, a metaphor, and personification are not one test. Verbal, situational, and dramatic irony are not one gap. Free verse is not “breaks wherever.” Blank verse keeps a meter and does not rhyme. A limerick is five lines, AABBA, beats 3-3-2-2-3, and a closing turn.
 
 ## The step itself
 
@@ -16,7 +16,7 @@ A step introduces at most two new ideas. A second task uses a new sentence, not 
 
 ## The action
 
-The action has to match the knowledge: choose a reading, mark a word, order events, sort claims, compare two texts, write, predict, or keep a reading log. Prose answers are not auto-graded. A writing task gives a rubric and a reference, and the page only checks that a draft exists and that the learner has looked at the reference. A reading log records time, misses, and a meaning check. Words per minute are information, not a prize.
+The action has to match the knowledge: choose a reading, mark a word, order events, sort claims, compare two texts, write, predict, or keep a reading log. Prose answers are not auto-graded. A writing task gives a rubric the learner marks line by line. An unmet line has to be revised before it can be marked met. The reference opens after that self-check. Word count, the self-check, and an outside judgment of writing ability are three different things. A reading log records time, misses, and a meaning check. Words per minute are information, not a prize.
 
 The next control stays locked until the current distinction holds. A wrong try can be replaced. Refresh keeps the place in this browser. The home page shows the current question, not a catalog of later trails.
 

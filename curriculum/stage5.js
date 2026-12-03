@@ -419,7 +419,7 @@
           title: "The overlap has to be pointable, and so does the other reader",
           intro: "A diagram and a disagreement are the same discipline: no item without a source.",
           bridgeTitle: "Nell and Cal both touch the cup. Only one of them hid it. A classmate says they are “basically the same.”",
-          bridge: "A Venn diagram has two circles. The overlap is likeness. The outer parts are difference. “Both are in the kitchen” can go in the overlap if the passage says so. “Both hid the cup” cannot. A second reader says Nell and Cal are basically the same because they both care. Caring may be true of one of them and unstated of the other. Working with that reader, even alone, means stating their strongest evidence and then showing what the text will not hold. You do not need a partner in the room to practice taking the other reading seriously.",
+          bridge: "A Venn diagram has two circles. The overlap is likeness. The outer parts are difference. “Both are in the kitchen” can go in the overlap if the passage says so. “Both hid the cup” cannot. A second reader says Nell and Cal are basically the same because they both care. If you are alone, you can still practice answering that reading. That solo path is an adaptation. It is not two people thinking together. If someone is with you, pass the keyboard. Each of you writes a reading. Then you judge whether the text can hold the other person’s sentence.",
           anchor: "Every region of the diagram needs a line. Every rival reading needs its best evidence before you answer it.",
           eyebrow: "PLAY 06 · TWO CIRCLES",
           playTitle: "Where does each fact sit?",
@@ -445,17 +445,31 @@
               hint: "Likeness in the middle. If only one person did it, it does not go in the middle."
             },
             {
-              kind: "choice",
-              label: "The other reader",
-              prompt: "A classmate says, “They are the same person, morally, because both care about cups.” How do you answer, using their best point and the text?",
-              options: [
-                { t: "They are wrong because I do not like their tone. No need to look.", ok: false, say: "Tone is not evidence. A collaborative reading, even done solo, states the other side’s strongest point before answering. You skipped that." },
-                { t: "Their strongest point is that both end beside the cup. The text still will not show that both hid it or both were ignorant. Sameness of moral identity is larger than the overlap.", ok: true, say: "You gave the other reading its best evidence, then showed the limit. That is the solo version of thinking with someone else. Agreement was not required. A serious answer was." },
-                { t: "Add “both are saints” to the overlap so the diagram matches their sentence.", ok: false, say: "The diagram does not expand to rescue a claim. Unsupported overlap is the error the diagram was built to catch." }
-              ]
+              kind: "pair",
+              label: "Solo adaptation, or two readers",
+              prompt: "Choose one path. Alone, say so, then answer. With another person, each of you writes a different reading, then judge the text.",
+              solo: {
+                label: "I am alone. This is not a live discussion.",
+                prompt: "A classmate says they are the same person, morally, because both care about cups. What is the careful answer?",
+                options: [
+                  { t: "They are wrong because I do not like their tone.", ok: false, say: "Tone is not evidence. Even on the solo path, you still use the text. And this path is an adaptation, not collaboration." },
+                  { t: "Their strongest point is that both end beside the cup. The text still will not show that both hid it or both were ignorant.", ok: true, say: "You used the text. You also marked that you are alone. That is a solo adaptation of a discussion. It is not collaborative learning, because nobody else responded." },
+                  { t: "Add “both are saints” to the overlap.", ok: false, say: "The diagram does not grow to rescue a claim. Unsupported overlap is still the error." }
+                ]
+              },
+              pair: {
+                label: "Two of us, one keyboard",
+                minWords: 8,
+                promptA: "Reader A: in one or two sentences, what do Nell and Cal share, using only this scene?",
+                promptB: "Reader B: in one or two sentences, where do they differ? Do not copy Reader A.",
+                options: [
+                  { t: "A shared sentence can go in the overlap only if the scene states it. A difference stays outside.", ok: true, say: "You each wrote, and the sentences were not the same. The page still does not grade those sentences. It checks that two people put different readings on the page, and that you know where a claim is allowed to sit." },
+                  { t: "If both people agree, every claim belongs in the overlap.", ok: false, say: "Agreement is not evidence. Two readers can share a mistake. The scene still decides the overlap." }
+                ]
+              }
             }
           ],
-          name: { title: "Venn diagrams and a second reader", body: "A Venn diagram charts likeness and difference: overlap for what is shared, outer parts for what is not. Only pointable items go in. It is a compare-and-contrast tool, not a decoration. Thinking with another reader works the same way. You do not need a live partner: write their strongest evidence, then say what the text will and will not hold. Loyalty, tone, and “basically” are not regions of the diagram. This is the critical-thinking practice of collaboration, done so one person can actually complete it." },
+          name: { title: "Venn diagrams and a second reader", body: "A Venn diagram charts likeness and difference. Only pointable items go in. The discussion task has two paths. The solo path is an adaptation: you answer another reading alone, and you say that you are alone. It is not collaborative learning. The two-reader path needs two different sentences from two people at one keyboard. The page checks that the sentences exist and differ, and that you know what the overlap is allowed to hold. It does not grade the quality of either sentence." },
           exit: "You can judge with a piece of the text, a picture, or a chart in your hand. The next work is to write so the structure you mean is the structure a reader can check."
         }
       ]

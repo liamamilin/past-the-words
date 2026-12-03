@@ -71,6 +71,10 @@ A headless Chrome pass against `python3 -m http.server` then did 21 checks, all 
 
 Not done: a human click-through of all 115 steps. The state machine is covered by the scripted solver; the browser covered each kind of control and the progress rules.
 
+## Second round
+
+A later pass, on a branch, corrected fluency and the way practice is counted. Fluency is accuracy, automaticity, and prosody together. Ada’s smooth misreading is not fluency. The learner now reads one passage aloud twice and keeps two silent log entries. Writing requires a line-by-line self-check and a revision if a line is unmet. Word count is not treated as mastery. Collaboration’s required path is labeled a solo adaptation. An optional two-person path needs two different sentences. Biblical worldview stays excluded. Details are in `docs/curriculum-coverage.md` and `docs/language-difficulty.md`.
+
 ## Pages
 
 `.github/workflows/pages.yml` is unchanged. It still publishes the repository root on a push to `main`.
