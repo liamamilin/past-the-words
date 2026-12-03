@@ -175,6 +175,28 @@ async function setLog(entry, seconds, errors) {
 function answerEntry(entry, snippet) {
   return evalJs(`(() => { const b = [...document.querySelectorAll("[data-entry='${entry}']")].find((n) => n.textContent && n.textContent.includes(${JSON.stringify(snippet)})); if (!b) return false; b.click(); return true; })()`);
 }
+async function typeMissed(entry, ch) {
+  return evalJs(`(() => {
+    const el = document.querySelector("[data-field=errors][data-entry='${entry}']");
+    el.focus();
+    const start = el.selectionStart == null ? el.value.length : el.selectionStart;
+    const end = el.selectionEnd == null ? start : el.selectionEnd;
+    el.value = el.value.slice(0, start) + ${JSON.stringify(ch)} + el.value.slice(end);
+    const pos = start + ${JSON.stringify(ch)}.length;
+    el.setSelectionRange(pos, pos);
+    el.dispatchEvent(new InputEvent("input", { bubbles: true, data: ${JSON.stringify(ch)}, inputType: "insertText" }));
+    const note = document.querySelector("[data-missed-msg='${entry}']");
+    return { active: document.activeElement === el, value: el.value, msg: note ? note.textContent : "", hidden: note ? note.hidden : null };
+  })()`);
+}
+const digit1 = await typeMissed("story", "1");
+check("first digit keeps focus", digit1.active === true && digit1.value === "1", JSON.stringify(digit1));
+const digit2 = await typeMissed("story", "2");
+check("second digit keeps focus and the value is 12", digit2.active === true && digit2.value === "12", JSON.stringify(digit2));
+await evalJs("(() => { const el = document.querySelector(\"[data-field=errors][data-entry=story]\"); el.focus(); el.setSelectionRange(0, el.value.length); return true; })()");
+const badDigit = await typeMissed("story", "a");
+check("invalid missed words show at once and stay focused", badDigit.active === true && badDigit.value === "a" && badDigit.hidden === false && badDigit.msg.includes("whole number"), JSON.stringify(badDigit));
+check("that invalid value does not unlock the log", await evalJs("!document.body.innerText.includes('Cal wrote 30 seconds')"));
 await setLog("story", "50", "abc");
 await answerEntry("story", "cracked cup");
 await setLog("explain", "40", "0");
@@ -200,14 +222,27 @@ check("refresh keeps the oral passes and the unlocked step", await evalJs("docum
 
 await evalJs(`(() => {
   window.__micStarts = 0;
-  function Fake() { this.start = function () { window.__micStarts += 1; }; this.stop = function () {}; }
+  function Fake() {
+    window.__lastRec = this;
+    this.start = function () { window.__micStarts += 1; };
+    this.stop = function () {};
+  }
   window.SpeechRecognition = Fake;
   window.webkitSpeechRecognition = Fake;
-  return true;
+  return window.__micStarts === 0;
 })()`);
+check("speech recognition has not started after load", await evalJs("window.__micStarts === 0"));
 await evalJs("document.querySelector(\"[data-action=mic][data-pass='0']\").click()");
 await new Promise((r) => setTimeout(r, 80));
 check("the privacy note appears before recognition starts", await evalJs("window.__micStarts === 0 && document.body.innerText.includes('cannot promise the sound stays only on this computer') && document.body.innerText.includes('not a score')"));
+await evalJs("document.querySelector('[data-action=mic-go]').click()");
+check("recognition starts once after confirmation", await evalJs("window.__micStarts === 1"));
+await evalJs("window.__lastRec.onresult({ results: [[{ transcript: 'winter window stuck' }]] })");
+await new Promise((r) => setTimeout(r, 80));
+check("the transcript is saved as a reference, not a score", await evalJs("document.body.innerText.includes('winter window stuck') && document.body.innerText.includes('not a score') && document.querySelector('[data-action=finish]').disabled === false"));
+await evalJs("location.reload()");
+await go("http://127.0.0.1:8765/?mic=1");
+check("the transcript is still there after refresh", await evalJs("document.body.innerText.includes('winter window stuck') && document.body.innerText.includes('not a score')"));
 
 await jump(20, 5);
 check("collaboration step is locked before it is answered", await evalJs("document.querySelector('[data-action=finish]').disabled === true"));

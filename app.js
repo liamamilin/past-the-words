@@ -188,7 +188,8 @@ function logEntryHtml(task, index, entry, row) {
     "<label>Words missed <input data-log-field=\"" + index + "\" data-entry=\"" + esc(entry.id) + "\" data-field=\"errors\" value=\"" + esc(row.errors || "") + "\" aria-label=\"Words missed in " + esc(entry.label || "passage") + "\"></label>" +
     "</div>" +
     (wpm !== null ? "<p class=\"muted\">Passage rate: about " + wpm + " words per minute. This uses every word in the passage divided by the time. It does not subtract missed words, so it is not a correct-word rate.</p>" : "") +
-    (String(row.errors || "").trim() && !L.validMissedWords(row.errors, entry.wordCount) ? "<p class=\"feedback bad\">Missed words must be a whole number from 0 through " + entry.wordCount + ", the number of words in this passage.</p>" : "") +
+    "<p class=\"feedback bad\" data-missed-msg=\"" + esc(entry.id) + "\"" + (String(row.errors || "").trim() && !L.validMissedWords(row.errors, entry.wordCount) ? "" : " hidden") + ">" +
+    (String(row.errors || "").trim() && !L.validMissedWords(row.errors, entry.wordCount) ? "Missed words must be a whole number from 0 through " + entry.wordCount + ", the number of words in this passage." : "") + "</p>" +
     questions;
 }
 
@@ -573,16 +574,38 @@ document.addEventListener("input", function (event) {
     const index = Number(target.dataset.logField);
     const id = L.taskKey(state, index);
     const before = !!state.ok[id];
+    const caret = target.selectionStart;
     state = L.setLogField(state, trails, index, target.dataset.field, target.value, target.dataset.entry);
-    if (target.dataset.field === "errors" || !!state.ok[id] !== before) render();
-    else save();
+    const flipped = !!state.ok[id] !== before;
+    if (target.dataset.field === "errors") syncMissedNote(index, target.dataset.entry, target.value);
+    if (flipped) {
+      render();
+      const again = app.querySelector("[data-log-field='" + index + "'][data-entry='" + target.dataset.entry + "'][data-field='" + target.dataset.field + "']");
+      if (again) {
+        again.focus();
+        const pos = Math.min(caret == null ? again.value.length : caret, again.value.length);
+        again.setSelectionRange(pos, pos);
+      }
+    } else save();
   }
 });
+
+function syncMissedNote(taskIndex, entryId, value) {
+  const step = trails[state.trail].steps[state.step];
+  const task = step.tasks[taskIndex];
+  const entries = L.logEntries(task);
+  const entry = entries.filter(function (item) { return item.id === entryId; })[0] || entries[0];
+  const note = app.querySelector("[data-missed-msg='" + entryId + "']");
+  if (!note || !entry) return;
+  const bad = String(value || "").trim() && !L.validMissedWords(value, entry.wordCount);
+  note.hidden = !bad;
+  note.textContent = bad ? "Missed words must be a whole number from 0 through " + entry.wordCount + ", the number of words in this passage." : "";
+}
 
 function startMic(taskIndex, passIndex, buttonEl) {
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!SR) {
-    buttonEl.textContent = "No microphone scoring in this browser";
+    buttonEl.textContent = "Speech recognition unavailable";
     return;
   }
   const rec = new SR();
@@ -591,8 +614,8 @@ function startMic(taskIndex, passIndex, buttonEl) {
     const text = event.results && event.results[0] && event.results[0][0] ? event.results[0][0].transcript : "";
     commit(L.setOralTranscript(state, taskIndex, passIndex, text));
   };
-  rec.onerror = function () { buttonEl.textContent = "Microphone did not score this reading"; };
-  try { rec.start(); buttonEl.textContent = "Listening…"; } catch (err) { buttonEl.textContent = "Microphone did not start"; }
+  rec.onerror = function () { buttonEl.textContent = "Recognition failed"; };
+  try { rec.start(); buttonEl.textContent = "Listening…"; } catch (err) { buttonEl.textContent = "Recognition failed"; }
 }
 
 load();

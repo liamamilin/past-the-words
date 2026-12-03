@@ -12,8 +12,6 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: "pages"
@@ -34,6 +32,10 @@ jobs:
 
   deploy:
     needs: test
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     # Live Pages only from main, and only after tests pass.
     # A pull request runs tests and skips deploy.
     # workflow_dispatch deploys only when the selected branch is main.
