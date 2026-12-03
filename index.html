@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Past the Words — 「读过字以后」</title>
+  <meta name="description" content="You already recognize every word. Why might the meaning still not have been read?">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://liamamilin.github.io/past-the-words/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,520;0,9..144,600;1,9..144,520&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to the question</a>
+  <main class="wrap" id="content">
+    <p class="kicker">Past the Words</p>
+    <h1>Past the Words</h1>
+    <p class="subtitle" lang="zh">「读过字以后」</p>
+
+    <p class="seed-line">You already recognize every word. Why might the meaning still not have been read?</p>
+    <p class="seed-zh" lang="zh">「字都认得了，意思为什么还可能没读到」</p>
+
+    <p class="method">This site does not open a menu of skills. It opens one question. Another page appears only when this one fails on a case you can point at, and you do not need that later page to finish this one. The task comes before the definition.</p>
+
+    <h2>The belief that stops working</h2>
+    <p>It is reasonable to think that meaning is what you get once you know the words. For a long time that was the hard part, and it was enough to call it reading. It stops being enough on a note you could have read years ago.</p>
+    <blockquote class="line">The milk is in the fridge.</blockquote>
+    <p>Every word is known. Nothing on the note is difficult. And the note does not yet have one meaning.</p>
+    <p>If you had just asked whether there was any milk, the note answers the question. Yes. It is here.</p>
+    <p>If you had just accused your brother of finishing it, and he wrote this and left, the note is not a helpful location. It is a defense. I did not drink it. Look.</p>
+    <p>If you woke to an empty apartment, and the person who feeds you had already gone to work, the note is neither an answer nor a defense. Someone thought of your breakfast before leaving.</p>
+    <p>Same words. Three moves. The dictionary did not decide among them. The problem the note is answering did.</p>
+    <p>You already know how to ask this in ordinary talk. Who is speaking. To whom. What problem they are answering. A word list answers none of the three. A message is a move someone made, and the move is fixed by the problem it steps into.</p>
+    <p>The words still matter. They draw a boundary. “The milk is in the fridge” can answer, defend, or look after a morning. It cannot mean “you were adopted,” however loaded the kitchen feels. The situation chooses among moves the words can bear. It does not let you bring a subject in from outside.</p>
+
+    <h2>Try it</h2>
+    <p>This is the whole page, in a task. No later idea is hiding in it.</p>
+
+    <section class="bench" data-toy="note" aria-label="Same words, different move">
+      <div class="slip">The milk is in the fridge.</div>
+      <p>The words stay fixed. Assign the move each kitchen forces.</p>
+
+      <div class="situation" data-situation="asked" data-answer="locate">
+        <p>You asked, out loud, “Is there any milk?”</p>
+        <div class="stack">
+          <button type="button" data-move="locate">Yes. It is here.</button>
+          <button type="button" data-move="defense">I did not drink it. Check.</button>
+          <button type="button" data-move="care">I thought of your breakfast before I left.</button>
+        </div>
+      </div>
+      <div class="situation" data-situation="fight" data-answer="defense">
+        <p>You accused your brother of finishing it. He wrote the note and walked out.</p>
+        <div class="stack">
+          <button type="button" data-move="locate">Yes. It is here.</button>
+          <button type="button" data-move="defense">I did not drink it. Check.</button>
+          <button type="button" data-move="care">I thought of your breakfast before I left.</button>
+        </div>
+      </div>
+      <div class="situation" data-situation="morning" data-answer="care">
+        <p>You woke up alone. The person who feeds you had already gone to work.</p>
+        <div class="stack">
+          <button type="button" data-move="locate">Yes. It is here.</button>
+          <button type="button" data-move="defense">I did not drink it. Check.</button>
+          <button type="button" data-move="care">I thought of your breakfast before I left.</button>
+        </div>
+      </div>
+      <div class="actions">
+        <button type="button" data-check-situations>Check the three kitchens</button>
+      </div>
+      <p class="feedback" data-feedback aria-live="polite"></p>
+
+      <div data-next hidden>
+        <h3>The words stay. The problem changes.</h3>
+        <p class="sentence">I already ate.</p>
+        <div data-group="plate">
+          <p>A friend is holding a plate out toward you. What move is the line making?</p>
+          <div class="stack">
+            <button type="button" data-value="refuse">No thank you. The offer is declined.</button>
+            <button type="button" data-value="broke">A promise to wait has already been broken.</button>
+            <button type="button" data-value="plain">A flat answer to “did lunch ever happen?”</button>
+          </div>
+        </div>
+        <div data-group="wait">
+          <p>Same line. They look up from an empty plate and say, “You said you would wait.” What move is it now?</p>
+          <div class="stack">
+            <button type="button" data-value="refuse">No thank you. The offer is declined.</button>
+            <button type="button" data-value="broke">A promise to wait has already been broken.</button>
+            <button type="button" data-value="plain">A flat answer to “did lunch ever happen?”</button>
+          </div>
+        </div>
+        <div data-group="bound">
+          <p>Back to the milk. Can that note mean “you were adopted,” if the kitchen feels complicated enough?</p>
+          <div class="stack">
+            <button type="button" data-value="no">No. The situation only chooses among moves these words can carry.</button>
+            <button type="button" data-value="yes">Yes. A strong enough feeling can make any words mean anything.</button>
+          </div>
+        </div>
+        <div class="actions">
+          <button type="button" data-check-next>Check the new line</button>
+        </div>
+        <p class="feedback" data-feedback-next aria-live="polite"></p>
+      </div>
+    </section>
+    <noscript><p>The task needs JavaScript. The explanation does not.</p></noscript>
+
+    <h2>A name, now that it earns its place</h2>
+    <p>There is a name for finishing the words, and a name for the job that can still be open afterward. Knowing which word you are looking at is decoding <span lang="zh">(认读)</span>. Recovering the move is comprehension <span lang="zh">(理解)</span>. The names add no new trick. They keep the two jobs from collapsing back into one.</p>
+    <p>You can stop on this page and use it. Take any easy sentence that still feels slippery. Name the problem it is answering, and refuse any move the words cannot carry.</p>
+
+    <div class="limit">
+      <p>Where this page stops</p>
+      <p>You could do all of that because the kitchen was still available. A brother, a morning, a question in the air. A page is often just the line. The people have gone. If the only way you can find a move is to imagine a situation until the line feels meaningful, you have not read it. You have decorated it. Two readers will decorate it in two ways, and both will be sure.</p>
+      <p>The next thing worth having is a way to rebuild the move from the way the words hold each other, when there is no kitchen to look at.</p>
+      <p><a class="door" href="stage-2.html">The kitchen is gone →</a></p>
+      <p class="door-note">Only because this page cannot rebuild a move from a bare line.</p>
+    </div>
+
+    <footer class="site-foot">
+      <p>Past the Words · <span lang="zh">「读过字以后」</span></p>
+    </footer>
+  </main>
+  <script src="js/toy-note.js"></script>
+</body>
+</html>
