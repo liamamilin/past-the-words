@@ -36,6 +36,17 @@ Counts at `c79995a`: 23 trails, 115 steps. About 199 of about 230 tasks were cho
 
 Unfinished items that were already true then, and are still true unless Round 2 says otherwise: choice is the main gesture; there is no geography unit; meter is a beat count, not a full scansion course; biblical material was not copied in.
 
+## Content corrections on this branch
+
+These sit on top of Round 2. They correct definitions that had turned a useful check into a rule.
+
+- Expression, `t2s1`: sentence stress follows new information, contrast, or intent. Lexical stress is separate. A function word can be the stressed word. The oral self-check no longer requires two named words.
+- Plot, `t11s1`, with the climax and plot-summary wording kept consistent: plot organizes events and need not solve a problem.
+- Foreshadowing, `t11s6`: an earlier hint. Deletion is a supporting check.
+- Setting, `t10s6`: time and place, whether or not it drives the plot. Deletion judges structural role only.
+- Symbolism, `t16s6`: textual evidence of meaning beyond the literal thing. Repetition is evidence, not a requirement.
+- Descriptive writing, `t22s2`, and the description definition in `t5s1`: purpose and sensory experience. Movement is allowed. The “then” test is a check.
+
 ## Round 2 — current branch `cursor/reading-quality-409e`
 
 Teaching commit `5e2f6f9`, then the engineering commit on the same branch. `main` is still `c79995a`. The live site is unchanged until this branch is merged by a person.

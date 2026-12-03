@@ -241,7 +241,7 @@
       endTitle: "A paragraph has a job, and “then” cannot do all of them.",
       nextSeed: "You can name the job a paragraph is doing. What changes when the same facts are built in a different shape?",
       findings: [
-        ["01", "Description", "Description hangs qualities together. If “then” is a lie, it is not a sequence of events."],
+        ["01", "Description", "Description presents features and sensory experience. The “then” test can catch an invented clock. It does not ban movement, and a mixed passage is named by its main job."],
         ["02", "Informative", "Informative nonfiction explains a subject. The name is the job, not a promise that every sentence is true."],
         ["03", "Compare and contrast", "Two subjects stay visible, joined by one likeness or difference."],
         ["04", "Problem and solution", "A trouble, and what meets it. A failed response can still be the structure."],
@@ -283,7 +283,7 @@
               ]
             }
           ],
-          name: { title: "Descriptive structure (描写)", body: "Description organizes details, often sensory ones, so the reader can picture or sense something. The “then” test helps: if adding “then” between the details invents time, you are not looking at a chronology. Description is not “has adjectives.” An event can carry adjectives and still be an event. The test is whether the passage is organized to show qualities rather than to order actions." },
+          name: { title: "Descriptive structure (描写)", body: "Description organizes features and sensory details so the reader can picture or sense a person, place, or thing. Action, time order, and change are not banned. A lamp fading or steam thinning can still serve a picture. The “then” test is a supporting check: if adding “then” invents a clock the passage never claimed, you are not looking at a chronology. It is not the definition, and it is not a ban on movement. Description is not “has adjectives.” A passage may be description-led, narrative-led, or mixed. Name the main job, and say when a part is doing the other one. An event can carry adjectives and still be an event." },
           exit: "You can hang qualities on a thing. You can still meet a paragraph with no scene at all, whose job is to say what a thing is."
         },
         {

@@ -169,12 +169,12 @@
               prompt: "Delete “closes in an hour.” She can go tomorrow. What did that detail do?",
               options: [
                 { t: "Nothing. Time of day is always paint.", ok: false, say: "This time limit is why she starts walking now. Delete it and the urgency breaks. That is load-bearing setting, not paint." },
-                { t: "It is setting doing plot work: the deadline makes waiting a real cost.", ok: true, say: "Character and setting analysis together: her withholding is the character evidence, and the hour is the setting evidence. A reading that mentions only her personality misses why she moves now." },
+                { t: "It is setting doing plot work: the deadline makes waiting a real cost.", ok: true, say: "Character and setting analysis together: her withholding is the character evidence, and the hour is the setting evidence. Deletion here shows a structural role. A place or a time that the events could survive would still be the setting. A reading that mentions only her personality misses why she moves now." },
                 { t: "It is the climax. Clocks are always climaxes.", ok: false, say: "The climax would be the turn, which has not happened. A deadline can build rising action. It is not automatically the pivot." }
               ]
             }
           ],
-          name: { title: "Character and setting analysis", body: "Analyzing character and setting means using the tests on a text, not reciting the definitions beside it. For character: who wants, who pays, which methods show it, whether they change. For setting: which time and place change what can happen. The brother’s talk and the library’s hour are the evidence in this story. The cup and the bridge are not. If your analysis would still be true if this page were blank, it is a definition, not a reading." },
+          name: { title: "Character and setting analysis", body: "Analyzing character and setting means using the tests on a text, not reciting the definitions beside it. For character: who wants, who pays, which methods show it, whether they change. For setting: name when and where, then say what that time and place does. It may change the events, as the library’s hour does here, or it may locate the scene without driving them. The brother’s talk and the hour are the evidence in this story. The cup and the bridge are not. If your analysis would still be true if this page were blank, it is a definition, not a reading." },
           exit: "You can compare works and predict a turn with evidence. A description that never states its judgment, an argument that mixes fact and push, a picture, and a chart still have to be held to evidence."
         }
       ]
@@ -479,12 +479,12 @@
       stage: 5,
       seed: "You can judge with a piece of the text in your hand. How do you write so the reading you just did stays in the structure of the piece?",
       seedGloss: "依据已经能拿在手里了。怎样写，才能让你刚读懂的那种结构真的留在文章里？",
-      chips: ["Show the act.", "Qualities, not a fake then.", "Steps are not a diary."],
+      chips: ["Show the act.", "A picture can move.", "Steps are not a diary."],
       endTitle: "The paragraph contains the slots the structure promised.",
       nextSeed: "You can build a short piece in the structure you mean. Here is a passage whose words you already know. What will you do past the words?",
       findings: [
         ["01", "Narrative craft", "A narrative shows an act and a turn. Naming a trait is not a substitute for the act."],
-        ["02", "Description", "A descriptive paragraph can fail the “then” test and still let a reader sense the place."],
+        ["02", "Description", "Descriptive writing presents features and sensory experience. Movement can serve that picture. The “then” test is a check, not a ban."],
         ["03", "Compare", "Both subjects stay. The likeness or difference is stated."],
         ["04", "Cause, then response", "A cause paragraph explains why. Add a response and the structure becomes problem and solution."],
         ["05", "Steps and time", "The same apples can be directions or a diary. The shape is the difference."],
@@ -531,49 +531,50 @@
             }
           ],
           name: { title: "Writing a narrative", body: "A short narrative contains events, a problem, and a turn a reader can retell. Techniques that serve that job: show the act instead of only naming a trait, choose verbs with the right force, and do not wander into a different day. This is not a full composition course. It is the transfer from reading narrative structure to writing a piece whose structure a reader can check. If the draft can be summarized only as “she was good,” it is not finished." },
-          exit: "You can put a turn on the page. A paragraph of qualities has to survive the opposite test: “then” should be a lie."
+          exit: "You can put a turn on the page. A picture of a place can include a movement and still not be that kind of turn."
         },
         {
           id: "t22s2",
           concepts: ["write-descriptive"],
           tag: "GROWTH · 02",
-          title: "If “then” works, you slipped into a story",
-          intro: "Description was a reading test. It is now a writing constraint.",
-          bridgeTitle: "The hall is cold, the lamp is out, the coat holds a shape — and nobody may act yet",
-          bridge: "The moment you write “then she opened the door,” you have started a narrative. A descriptive paragraph for this step stays inside qualities a reader can sense. No plot turn. The old “then” test is the self-check. Specific sensory detail is the technique. “It was nice” fails it.",
-          anchor: "Read your draft with “then” between the sentences. If “then” is honest, you wrote time, not a picture.",
-          eyebrow: "PLAY 02 · NO THEN",
-          playTitle: "Write the room, not the plot",
-          playLead: "Cold, dark, a coat, a cup. No one confesses in this paragraph.",
-          focus: "Sensory and still. That is the whole assignment.",
+          title: "A moving picture is not yet a confession",
+          intro: "Description’s job is what a reader can sense. Movement does not, by itself, cancel that job.",
+          bridgeTitle: "The lamp can fade, and the paragraph can still be a picture of the hall",
+          bridge: "“The hall was cold. The lamp faded. Steam thinned over the cup.” A reader can stand in that room. The fading and the thinning are changes, and the main job is still the place. “Then she confessed. Then Cal smiled” is a different job: events organized as a narrative, with one descriptive sentence at the front. Descriptive writing presents features and sensory experience of people, places, or things. It may include action, time, and change. The “then” test is a supporting check for a clock you did not mean, not a ban on those words. “It was nice” still fails, because the reader cannot sense the place.",
+          anchor: "Judge the purpose, the organization, and what the reader can sense. A confession sequence is narrative-led. A fading lamp can stay description-led.",
+          eyebrow: "PLAY 02 · THE PICTURE",
+          playTitle: "Write the room, not the confession",
+          playLead: "Cold, a fading lamp, a coat, steam. A small movement may show the room. Nobody confesses in this paragraph.",
+          focus: "Purpose first. The “then” test is a check you can use, not the assignment.",
           next: "Continue",
           tasks: [
             {
               kind: "write",
               label: "The room",
               minWords: 20,
-              prompt: "Write 2–4 sentences describing the kitchen or hall. Include at least two senses. Do not make anyone act in a sequence.",
+              prompt: "Write 2–4 sentences whose main job is to let a reader sense the kitchen or hall. You may include a movement or a change if it shows the place, such as steam rising or a lamp fading. Do not turn the paragraph into a confession.",
               rubric: [
-                "A reader can sense the place.",
-                "At least two senses appear, such as sight and smell or touch.",
-                "Adding “then” between the sentences would invent time the draft does not need.",
-                "No confession and no plot turn."
+                "A reader can sense the place, person, or thing.",
+                "The organizing purpose is description, not a plot turn.",
+                "At least two senses appear, or one sense plus a concrete feature.",
+                "A small action or change may serve the picture. A confession sequence would make narrative the main job."
               ],
-              reference: "The hall was cold. The lamp was out, and the coat on the chair still held the shape of her shoulders. The air smelled faintly of the cracked cup’s metal rim.",
-              okSay: "A description lets someone stand in the room. The reference is one picture. Yours can be another room, as long as “then” would be a lie."
+              reference: "The hall was cold. The lamp faded, and the coat on the chair still held the shape of her shoulders. Steam from the cracked cup’s rim thinned in the air.",
+              okSay: "A description lets someone sense the room. The reference includes a fading lamp and thinning steam, and the main job stays the place. Yours can be another room. A confession sequence would be a different job."
             },
             {
               kind: "choice",
-              label: "A slip",
-              prompt: "“The hall was cold. Then she confessed. Then Cal smiled.” Is the middle of this a descriptive paragraph?",
+              label: "A mix",
+              prompt: "“The hall was cold. Then she confessed. Then Cal smiled.” What is this draft?",
               options: [
-                { t: "Yes. Cold is an adjective, so the whole thing is description.", ok: false, say: "The first sentence is descriptive. The next two are events in order. The dominant job became narrative. One adjective does not name the whole draft." },
-                { t: "No. “Then” is honest, and a turn happens. The description did not stay a description.", ok: true, say: "You used the reading test as a writing check. That is the transfer. Fixing it means taking the events out, not adding the word “vivid.”" }
+                { t: "Description from start to finish, because it contains the word cold.", ok: false, say: "The first sentence describes. One sensory word does not name the whole draft. The next two sentences are events." },
+                { t: "Mixed, and narrative-led. The opening describes the hall. The confession and the smile are the main job.", ok: true, say: "Description and narrative can sit in one draft. Judge the purpose and the organization. Here the reader mainly gets a turn, not a picture of the hall. Fixing it means deciding which job you meant, not banning the word “then.”" },
+                { t: "Not description in any part, because an action or the word “then” is forbidden in description.", ok: false, say: "Action, change, and time order are allowed inside description when they serve the picture. This draft’s problem is the main job, not the presence of a verb." }
               ]
             }
           ],
-          name: { title: "Writing a description", body: "A descriptive paragraph organizes sensory details so a reader can picture a place, person, or thing. It does not rely on a clock. The check is the “then” test: if “then” between your sentences invents time, you have left description. Use specific sensory words rather than “nice” or “bad.” You may write this kind of paragraph as its own piece or, later, as a sentence inside a narrative. For this step the whole paragraph has to remain a picture." },
-          exit: "You can hold a picture still. Two subjects will collapse if the draft names only one of them."
+          name: { title: "Writing a description", body: "Descriptive writing presents the features and sensory experience of a person, place, or thing. Action, time order, and change are not forbidden. A passage may be description-led, narrative-led, or mixed. The “then” test is a supporting check: if “then” invents a sequence you did not mean, look again at the purpose. It is not the definition. Judge a draft mainly by its purpose, its organization, and the experience the reader gets. Specific sensory detail does more than “nice” or “bad.” You may write this kind of paragraph as its own piece or as a part inside a narrative." },
+          exit: "You can write a picture, including one that moves, and still keep description as the main job. Two subjects will collapse if the draft names only one of them."
         },
         {
           id: "t22s3",

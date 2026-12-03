@@ -92,7 +92,7 @@ await jump(1, 0);
 check("mark step renders", await evalJs("!!document.querySelector('[data-mark]') && !!document.querySelector('[data-action=check-mark]')"));
 const miss = await evalJs(`(() => { document.querySelector("[data-action=check-mark]").click(); return document.querySelector(".feedback.bad").textContent; })()`);
 check("mark miss explains", miss.includes("Nothing") || miss.length > 20, miss);
-await evalJs(`(() => { document.querySelector("[data-mark='0'][data-i='0']").click(); document.querySelector("[data-action=check-mark]").click(); })()`);
+await evalJs(`(() => { document.querySelector("[data-mark='0'][data-i='2']").click(); document.querySelector("[data-action=check-mark]").click(); })()`);
 await new Promise((r) => setTimeout(r, 80));
 check("mark correct unlocks task", await evalJs("document.querySelectorAll('.task-block').length>=2 && document.body.innerText.includes('Shut')"));
 

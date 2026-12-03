@@ -146,7 +146,11 @@ test("known wrong definitions are not taught", () => {
     "same score",
     "same mechanism",
     "Five names, one machine",
-    "lists sometimes file that case as personification"
+    "lists sometimes file that case as personification",
+    "A function word cannot carry the act",
+    "creates a problem and answers it",
+    "One mention is not a symbol",
+    "you have left description"
   ];
   for (const phrase of banned) assert.equal(blob.includes(phrase), false, phrase);
   assert.match(blob, /AABBA/);

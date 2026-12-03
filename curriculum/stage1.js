@@ -185,11 +185,11 @@
       stage: 1,
       seed: "You can match the page, group the words, and obey the marks. What is a listener actually grading when you read aloud, and what is a timer not allowed to decide alone?",
       seedGloss: "字已经读对了，别人听的时候到底在评什么？计时器又不能单独做主什么？",
-      chips: ["Stress the word that works.", "Clear is not shouting.", "Fast and lost is not a better rate."],
+      chips: ["Stress follows the point.", "Clear is not shouting.", "Fast and lost is not a better rate."],
       endTitle: "The voice, the timer, and the meaning are three scores.",
       nextSeed: "You can read a line accurately, at a pace that still holds the meaning, aloud or silently. Why can a word you already recognize still break the sentence?",
       findings: [
-        ["01", "Expression", "Expression (重读与语气) puts weight on the word that does the work."],
+        ["01", "Expression", "Expression (重读与语气) uses sentence stress for new information, contrast, or intent. No one word is the stress in every context. Lexical stress is the strong syllable inside a word."],
         ["02", "Volume and poise", "Volume (音量) is clear enough to hear. Poise (镇定) is steady. Neither one is accuracy."],
         ["03", "Fluency", "Fluency (流畅) is accuracy, automaticity, and prosody together. A smooth reading of the wrong words is not fluency."],
         ["04", "Rate", "Rate (语速) is a speed. A higher number that drops the words or the meaning is not progress."],
@@ -203,37 +203,47 @@
           tag: "THE SEED · 01",
           title: "Every word got the same weight",
           intro: "A listener can hear a list even when you caught the words.",
-          bridgeTitle: "The command disappeared because “the” was as loud as “shut”",
-          bridge: "You can read “Shut the window on the rain” accurately, in phrases, and still give every word the same push. Out loud, the act disappears. The listener hears words. The listener does not hear a command.",
-          anchor: "Stress the word that does the work. A function word cannot carry the act.",
+          bridgeTitle: "Equal weight hid the point, and the point was not glued to one word",
+          bridge: "You can read “Shut the window on the rain” accurately and still give every word the same push. A listener then hears words and no point. The point is not always the verb. If someone is about to open the window, “SHUT” carries the contrast. If someone is about to shut the door, “WINDOW” carries it. “Shut THE window, not a window” puts the weight on a function word. Lexical stress is a different fact: in “window,” the first syllable is the strong one no matter which contrast you mean.",
+          anchor: "Lexical stress sits inside the word. Sentence stress sits on the point: new information, contrast, or intent.",
           eyebrow: "PLAY 01 · THE WEIGHT",
           playTitle: "Where does the voice lean?",
-          playLead: "The words can stay. The act can vanish.",
-          focus: "Equal weight is a way of stressing nothing.",
+          playLead: "The words can stay. The point still has to be chosen.",
+          focus: "Equal weight stresses nothing. One required word teaches the wrong lesson.",
           next: "Continue",
           tasks: [
             {
               kind: "mark",
-              label: "The command",
-              prompt: "In “Shut the window on the rain,” mark the one word that has to take the weight or the command disappears.",
+              label: "This contrast",
+              prompt: "The listener already knows the action is to shut something. The news is which thing, not the door. In “Shut the window on the rain,” mark the word that carries that news.",
               words: ["Shut", "the", "window", "on", "the", "rain"],
-              expect: [0],
-              okSay: "“Shut” is the act. Hit that, and a listener can hear the job. The rain is what the window is shut against. It is not the command.",
-              hint: "A little word like “the” or “on” cannot carry the act. The thing you act on is not the act itself."
+              expect: [2],
+              okSay: "In this context “window” is the news. “Shut” would take the weight if the contrast were shut, not open. Sentence stress follows the point. It is not a fixed word.",
+              hint: "Lexical stress is the strong syllable inside a word, such as WIN-dow, and it stays put. Sentence stress is the word this context is pointing at. Here the context already gave you the action."
             },
             {
               kind: "choice",
-              label: "A contrast",
-              prompt: "The line is “I wanted the small key, not the new one.” Which stress keeps the contrast?",
+              label: "A function word",
+              prompt: "The line is “Shut the window, not a window.” Which stress keeps this contrast?",
               options: [
-                { t: "Lean on “wanted.” The feeling is the point.", ok: false, say: "The sentence is contrasting two keys. Stressing the wanting hides which key is which." },
-                { t: "Lean on “small” and “new.” Those are the two sides.", ok: true, say: "Expression (重读与语气) shows the move. Here the move is a contrast. The voice has to mark the two keys, or the “not” has nothing to push against." },
-                { t: "Lean on both “the”s, so the phrase sounds even.", ok: false, say: "Even stress sounds neat and erases the contrast. Expression is not a flat polish." }
+                { t: "Lean on “Shut.” A command always stresses the verb, and a little word cannot carry the point.", ok: false, say: "“Shut” would fit a different contrast, such as shut rather than open. This line contrasts “the” with “a.” A function word can take sentence stress when it is the point." },
+                { t: "Lean on “the.” The contrast is which window is meant.", ok: true, say: "Expression (重读与语气) is the voice showing the move. Here the move is a contrast, and the contrasted word is a function word. Sentence stress marks new information, contrast, or intent." },
+                { t: "Give every word the same push, so the line sounds even.", ok: false, say: "Even stress hides this contrast. That is one way to be accurate and still inexpressive. It is not a rule that “the” is never allowed to be loud." }
+              ]
+            },
+            {
+              kind: "choice",
+              label: "Another contrast",
+              prompt: "The line is “I wanted the small key, not the new one.” Which stress keeps this contrast?",
+              options: [
+                { t: "Lean on “wanted.” The feeling is always the point of a want.", ok: false, say: "This sentence is contrasting two keys. Stressing the wanting hides which key is which. A different sentence could make the wanting the news." },
+                { t: "Lean on “small” and “new.” Those are the two sides of this contrast.", ok: true, say: "In this line the move is a contrast between keys. The voice marks those two words. A different contrast could move the stress, including onto a function word." },
+                { t: "Lean on both “the”s, because function words are never the point, so an even phrase is safer.", ok: false, say: "These two “the”s are not the contrast, so stressing them hides “small” and “new.” In “the window, not a window,” “the” would be the point. Function words are not banned from stress." }
               ]
             }
           ],
-          name: { title: "Expression (重读与语气)", body: "Expression is how the voice shows the move: stress, pause, and tone that match the meaning. It is not volume. It is not a performance added after the meaning is lost. If you stress words that do no work, the listener hears a sentence with no point. You can be accurate and still be inexpressive." },
-          exit: "The weight can sit on the right word and still fail to reach the room, or reach it in a rush that will not hold still."
+          name: { title: "Expression (重读与语气)", body: "Expression is how the voice shows the move: sentence stress, pause, and tone that match the meaning. Sentence stress highlights new information, a contrast, or the speaker’s intent. It is not a fixed list of which word must be loud. Lexical stress is the strong syllable inside a word, such as WIN-dow, and it does not change with the point of the sentence. A function word can take sentence stress when the contrast is there. Flat, equal weight hides the point. Expression is not volume, and it is not a performance added after the meaning is lost. You can be accurate and still be inexpressive." },
+          exit: "The stress can match the point and still fail to reach the room, or reach it in a rush that will not hold still."
         },
         {
           id: "t2s2",
@@ -416,7 +426,7 @@
               checks: [
                 { id: "words", prompt: "I said the words on the page, including did not." },
                 { id: "pause", prompt: "I paused at the periods." },
-                { id: "stress", prompt: "I let stuck and fault take the weight." },
+                { id: "stress", prompt: "I used stress to mark a point a listener could hear, such as what stuck, what she did not do, or whose fault it was. I did not give every word the same push." },
                 { id: "volume", prompt: "A person a few steps away could have heard me without shouting." }
               ],
               question: {

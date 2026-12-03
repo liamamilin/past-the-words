@@ -329,10 +329,10 @@
           concepts: ["plot-summary"],
           tag: "GROWTH · 02",
           title: "The summary forgot the turn",
-          intro: "Plot is the chain that creates a problem and answers it. A plot summary has to carry that chain.",
+          intro: "A plot summary has to carry the chain the story organizes, including an open ending if that is how the story stops.",
           bridgeTitle: "“A girl stood in a hall” never reaches the confession",
-          bridge: "You can summarize in general. “Nell stood in a cold hall” is short and adds nothing, and it drops the cracked cup and the telling. Those are the events that make this a plot rather than a picture. A plot summary tells the events that carry the story, in order, including the turn. It still is not a speech about how people should live.",
-          anchor: "If the problem and the turn are missing, you summarized the setting, not the plot.",
+          bridge: "You can summarize in general. “Nell stood in a cold hall” is short and adds nothing, and it drops the cracked cup and the false blame. Those events organize this story. A plot summary tells that organizing chain. If the story resolves, the summary includes the resolution. If it stays open, the summary says so. It still is not a speech about how people should live.",
+          anchor: "If the organizing events are missing, you summarized the setting, not the plot. A missing resolution is not automatically a missing plot.",
           eyebrow: "PLAY 02 · THE TURN STAYS",
           playTitle: "Which note is a plot summary?",
           playLead: "Nell cracked the cup and hid it. Cal blamed himself. Nell told him the truth. They washed it together, and the blame ended.",
@@ -344,7 +344,7 @@
               prompt: "Which is the plot summary?",
               options: [
                 { t: "A girl once stood in a hall.", ok: false, say: "The place without the problem is not the plot. Nothing turns." },
-                { t: "Nell let Cal take the blame for the cup she cracked, then told him, and the blame ended.", ok: true, say: "Plot summary (情节概要) keeps the problem, the important action, and the turn, in order. It is still a summary: shorter than the story, and not a moral." },
+                { t: "Nell let Cal take the blame for the cup she cracked, then told him, and the blame ended.", ok: true, say: "Plot summary (情节概要) keeps the events that organize the story. This one includes the resolution because the story has one. An open ending would be summarized as open. It is still a summary: shorter than the story, and not a moral." },
                 { t: "Honesty makes kitchens peaceful.", ok: false, say: "That may become a theme or a moral. It does not tell the plot. A reader who only had this sentence would not know what happened." }
               ]
             },
@@ -369,7 +369,7 @@
               hint: "The turn is the telling. What has to be true before she needs to tell?"
             }
           ],
-          name: { title: "Plot summary (情节概要)", body: "A plot summary is a summary of the plot: the events that create the problem and answer it, in the order that makes the turn understandable. It includes the turn. It leaves out paint that does not change the chain. It is not the theme, not the moral, and not a list of every sentence. If the problem or the turn is missing, you have summarized something smaller than the plot." },
+          name: { title: "Plot summary (情节概要)", body: "A plot summary tells the events organized around the story’s core situation, in an order that makes that organization clear. If the story resolves, include the resolution. If it stays open, say so. Leave out paint that does not belong to the chain. A plot summary is not the theme, not the moral, and not a list of every sentence. If you drop the organizing events, you have summarized something smaller than the plot. A missing resolution is not, by itself, a missing plot." },
           exit: "You can tell the plot short. You can still miss the one claim the parts are holding up."
         },
         {
@@ -380,7 +380,7 @@
           intro: "Main idea is narrower than a summary of every part, and it is not a rule for living.",
           bridgeTitle: "“They washed a cup” is too small, and “always tell the truth” is too big",
           bridge: "You can walk the whole plot. Ask what the passage is mainly about, and repeating all the events only proves you remember them. “The hall was cold” is a detail. “People should always tell the truth” is a rule the passage did not have to settle. The main idea is the central point this passage’s parts support.",
-          anchor: "Too small is a detail. Too large is a sermon. The main idea needs the turn and does not preach.",
+          anchor: "Too small is a detail. Too large is a sermon. The main idea is the point this passage’s parts support.",
           eyebrow: "PLAY 03 · THE HELD POINT",
           playTitle: "Which sentence is the main idea?",
           playLead: "Nell lets Cal think he cracked the cup, then tells him the truth, and the false blame ends.",
@@ -407,7 +407,7 @@
               ]
             }
           ],
-          name: { title: "Main idea (主旨)", body: "The main idea is the central point of the passage, the claim or situation the important parts support. In a story it is what the story is mainly about, including the problem and the turn, said more tightly than a full plot summary. In an explanation it is the point the details support. A detail is too small. A rule for all of life is too big. The main idea is not the theme. Theme is the larger idea about life, and it is still waiting." },
+          name: { title: "Main idea (主旨)", body: "The main idea is the central point of the passage, the claim or situation the important parts support. In a story it is what the story is mainly about, said more tightly than a full plot summary. If the story has a turn, the main idea does not drop it. An open story’s main idea can be the unresolved situation. In an explanation it is the point the details support. A detail is too small. A rule for all of life is too big. The main idea is not the theme. Theme is the larger idea about life, and it is still waiting." },
           exit: "You can say what this passage is mainly about. You cannot yet say what job the author built it to do, or the narrower effect the choices aim at."
         },
         {

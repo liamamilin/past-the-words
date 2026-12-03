@@ -53,7 +53,7 @@
               ]
             }
           ],
-          name: { title: "Mood (情绪基调) and atmosphere (氛围)", body: "Atmosphere is built from setting and sensory details: light, sound, smell, weather, the state of a room. Mood is the feeling that atmosphere invites in the reader — uneasy, warm, tense, playful. You can change atmosphere and shift mood while the plot facts stay. Do not call a fact a mood. Do not promote a mood into a theme until a turn spends it as an idea. Paint that does not change the pressure is neither. It is leftover detail." },
+          name: { title: "Mood (情绪基调) and atmosphere (氛围)", body: "Atmosphere is built from setting and sensory details: light, sound, smell, weather, the state of a room. Mood is the feeling that atmosphere invites in the reader — uneasy, warm, tense, playful. You can change atmosphere and shift mood while the plot facts stay. Do not call a fact a mood. Do not promote a mood into a theme until a turn spends it as an idea. Paint that does not change the pressure is not atmosphere and not mood. It can still be a setting detail." },
           exit: "You can say what the room is doing to the feeling. A door that speaks, and a neighbor who thanks it, is not a mood. It is a rule of the world."
         },
         {
