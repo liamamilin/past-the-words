@@ -1,6 +1,5 @@
 # Official static starter: actions/starter-workflows pages/static.yml
 # This repository's Pages source is already GitHub Actions (build_type: workflow).
-# The workflow only publishes the site. It does not change that source.
 
 name: Deploy static content to Pages
 
@@ -28,7 +27,7 @@ jobs:
         with:
           node-version: "22"
       - name: Course tests
-        run: node --test tests/course.test.mjs
+        run: node tests/course.test.mjs
 
   deploy:
     needs: test
@@ -36,9 +35,6 @@ jobs:
       contents: read
       pages: write
       id-token: write
-    # Live Pages only from main, and only after tests pass.
-    # A pull request runs tests and skips deploy.
-    # workflow_dispatch deploys only when the selected branch is main.
     if: >-
       (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
       (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
@@ -51,10 +47,15 @@ jobs:
         uses: actions/checkout@v4
       - name: Setup Pages
         uses: actions/configure-pages@v5
+      - name: Collect static site
+        run: |
+          mkdir -p _site
+          cp index.html favicon.svg .nojekyll _site/
+          cp -r css js _site/
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: "."
+          path: _site
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@v4

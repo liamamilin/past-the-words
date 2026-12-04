@@ -3,43 +3,62 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f4f1ea">
-  <meta name="description" content="Past the Words: you already recognize every word. Play the difference between knowing the words and recovering the meaning.">
-  <title>Past the Words — 「读过字以后」</title>
+  <meta name="description" content="Past the Words — Cognitive-first Grade 5 Reading & Literature interactive book and lab.">
+  <title>Past the Words · Grade 5 Reading Lab</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css">
-  <script src="./logic.js" defer></script>
-  <script src="./curriculum/objectives.js" defer></script>
-  <script src="./curriculum/stage1.js" defer></script>
-  <script src="./curriculum/stage2.js" defer></script>
-  <script src="./curriculum/stage3.js" defer></script>
-  <script src="./curriculum/stage4a.js" defer></script>
-  <script src="./curriculum/stage4b.js" defer></script>
-  <script src="./curriculum/stage4c.js" defer></script>
-  <script src="./curriculum/stage4d.js" defer></script>
-  <script src="./curriculum/stage5.js" defer></script>
-  <script src="./app.js" defer></script>
+  <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
-  <div class="site-shell">
-    <header class="site-header">
-      <a class="brand" href="./" data-go="home" aria-label="Past the Words home">
-        <span class="brand-mark" aria-hidden="true"></span>
-        <span class="brand-name">past the <span>words</span></span>
-      </a>
-      <div class="header-note"><span class="status-dot"></span> A READING WORKBENCH</div>
-      <p class="header-link" lang="zh">「读过字以后」</p>
-    </header>
-    <main id="app" class="main-content" aria-live="polite">
-      <div class="loading-state">Setting the page…</div>
-    </main>
-    <footer class="site-footer">
-      <div class="footer-brand">PAST THE WORDS <span>·</span> 「读过字以后」</div>
-      <p>Original practice lines. The work is to act on a sentence, see what that action did, and only then take the name. Not a guide to any commercial reader.</p>
-    </footer>
+  <div class="shell" id="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Reading map">
+      <div class="sidebar-head">
+        <a href="#/home" class="brand" data-nav>
+          <span class="brand-mark" aria-hidden="true">P</span>
+          <span class="brand-text">
+            <strong>Past the Words</strong>
+            <small>Grade 5 Reading Lab</small>
+          </span>
+        </a>
+        <button type="button" class="icon-btn mobile-only" id="close-sidebar" aria-label="Close navigation">✕</button>
+      </div>
+
+      <div class="sidebar-progress" id="sidebar-progress"></div>
+
+      <nav class="sidebar-nav" id="sidebar-nav"></nav>
+
+      <div class="sidebar-tools">
+        <a href="#/memory" class="tool-link" data-nav>
+          <span class="tool-icon" aria-hidden="true">⚡</span>
+          <span>Memory Deck</span>
+          <span class="tool-badge" id="memory-due-badge"></span>
+        </a>
+        <a href="#/diagnostic" class="tool-link" data-nav>
+          <span class="tool-icon" aria-hidden="true">🔎</span>
+          <span>Reading Checkup</span>
+        </a>
+        <a href="#/glossary" class="tool-link" data-nav>
+          <span class="tool-icon" aria-hidden="true">📖</span>
+          <span>Term Index <span class="zh-mini">术语表</span></span>
+        </a>
+      </div>
+    </aside>
+
+    <div class="backdrop" id="backdrop"></div>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <button type="button" class="icon-btn mobile-only" id="open-sidebar" aria-label="Open navigation">☰</button>
+        <div class="crumb" id="topbar-crumb">Past the Words</div>
+        <div class="topbar-actions">
+          <a href="#/memory" class="pill-btn" data-nav>⚡ Recall</a>
+          <a href="#/diagnostic" class="pill-btn" data-nav>🔎 Checkup</a>
+        </div>
+      </header>
+
+      <main class="canvas" id="main" tabindex="-1"></main>
+    </div>
   </div>
+
+  <script type="module" src="js/app.js"></script>
 </body>
 </html>
