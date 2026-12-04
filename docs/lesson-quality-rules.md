@@ -24,7 +24,7 @@ The next control stays locked until the current distinction holds. A wrong try c
 
 ## Language
 
-The course is in clear English. A short Chinese gloss may sit next to a hard term or under the current question. The gloss does not replace the English. Passages, poems, and names are original. Commercial readers are not quoted, and their characters are not reused.
+The course is in clear English. A short Chinese gloss may sit next to a hard term or under the current question. The gloss does not replace the English. Course-written passages, poems, and names are original. Public-domain works may be included when the author and source are named and the provenance is accurate. A retelling must be labeled as a retelling; a course-created tale must not be presented as a story collected from a real community. Commercial readers are not quoted, and their characters are not reused.
 
 ## What is not a lesson
 

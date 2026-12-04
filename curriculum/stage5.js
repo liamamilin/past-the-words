@@ -24,7 +24,7 @@
           title: "The plot changed. The hand did not.",
           intro: "One passage can show a habit. Two passages can show it is a habit.",
           bridgeTitle: "L. Ortega will not name a feeling in the gate story or in the cup story",
-          bridge: "You can describe style inside one paragraph. A single paragraph might be a mood of that day. A second story by the same writer, with a different plot, is the test. L. Ortega’s gate story: “He gave the name. The gate opened. His hand stayed on the iron.” Her cup story: “Nell set the cup down. Her hand stayed flat. Cal looked.” Short sentences. Hands, not feeling-words. The plots do not match. The cluster does. That is what comparing works of the same author can show.",
+          bridge: "To compare two works by the same author, first understand each work on its own. Then put them side by side and look for choices that repeat even though the plots are different. Notice sentence length, favorite kinds of detail, repeated images, and whether the writer names feelings or lets actions show them. In the gate story and the cup story, the plots differ, but both use short sentences and hands instead of direct feeling words. One repeated detail is not enough to prove a style. Look for a pattern across both works, and be ready to change your claim if another work does not fit.",
           anchor: "List choices that survive the change of plot. If a choice appears only once, do not call it the author’s habit yet.",
           eyebrow: "PLAY 01 · TWO BY ONE",
           playTitle: "What is the fingerprint?",
@@ -54,7 +54,45 @@
                 { t: "Narrow the claim. The cluster fits the two short scenes and does not describe this third piece.", ok: true, say: "Comparing works includes the one that does not match. You do not protect a fingerprint by hiding a counterexample. Maybe the third is a different mode. Say so." },
                 { t: "Decide the third is by someone else, because it feels different.", ok: false, say: "The signature is the evidence you were given. Disliking the break is not a reason to reassign the author." }
               ]
+            },
+            {
+              "kind": "log",
+              "label": "Timed reading · Narrative · Two Visits to the Pond",
+              "prompt": "Read the passage silently. Record the seconds you used and the words you missed; enter 0 if you missed none. Then answer the comprehension question. Your rate is information, not a prize.",
+              "entries": [
+                {
+                  "id": "timed-two-pond-visits",
+                  "label": "Narrative · Two Visits to the Pond",
+                  "type": "narrative",
+                  "passage": "On the first visit, Mara reached the pond before sunrise. Mist covered the water, and a single duck crossed the pale surface. She sat on the wooden step and listened until the town began to wake.\n\nThree weeks later, she returned at noon. The water was clear, the reeds moved in a warm wind, and children were throwing small stones near the bank. Mara sat on the same step. This time she opened her notebook and drew the line where the reeds met the water.\n\nShe wrote two sentences beneath the drawings: \"The pond keeps its own time.\" The place had not changed its name, but the light and the people made it feel different. Mara kept both visits in the same notebook.",
+                  "wordCount": 123,
+                  "questions": [
+                    {
+                      "prompt": "Which detail is repeated to connect the two visits?",
+                      "options": [
+                        {
+                          "t": "Mara sits on the same wooden step beside the pond",
+                          "ok": true,
+                          "say": "The repeated place links the scenes while the time, light, and activity change."
+                        },
+                        {
+                          "t": "A duck crosses the water on both visits",
+                          "ok": false,
+                          "say": "The duck appears only in the first visit."
+                        },
+                        {
+                          "t": "Children throw stones during both visits",
+                          "ok": false,
+                          "say": "The children appear only in the second visit."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "okSay": "You completed one timed reading and checked its meaning. The record is useful only beside accuracy and comprehension."
             }
+
           ],
           name: { title: "Works by the same author", body: "Comparing works by one author means looking for choices that hold when the plot changes, and for choices that do not. A repeated cluster — sentence length, what gets named, what never gets named — is evidence of style. A repeated topic is evidence of interest, not automatically of style. Two works are a start, not a law. A later work can limit the claim. You describe the cluster. You do not grade the author." },
           exit: "You can see a hand across plots. Two writers can attempt the same kind of job and still not share that hand."
@@ -66,7 +104,7 @@
           title: "The form is shared. The hand is not.",
           intro: "Similar works are the fair comparison. A fable and a recipe are not similar works.",
           bridgeTitle: "Two fables about flattery, two last lines, two different snaps",
-          bridge: "Ortega’s habit will not help you read M. Chen. Chen writes a fable: a crow drops a cheese, and the last line is a long sigh about “the tragedy of wanting to be heard.” A second writer, R. Adey, writes the same plot in three hard sentences and ends, “Praise that is bait is not praise.” The form is shared: short animal tale, one fault, a moral. The style and even the moral’s tone are not. Comparing similar works by different authors shows what the form required and what each writer chose.",
+          bridge: "Now keep the kind of work the same and change the author. Two fables may both use animals, a simple problem, and a lesson. Those are features of the form. One writer may end with a gentle warning; another may use a sharp joke. One may tell the events slowly; another may use three short sentences. To compare them fairly, name what the shared form requires first. Then name the choices each writer made differently. Do not call the form itself a writer's personal style. The form gives the frame; the writer makes choices inside it.",
           anchor: "First say what the kind requires. Then say what each writer added.",
           eyebrow: "PLAY 02 · SAME JOB",
           playTitle: "What was required, and what was chosen?",
@@ -107,7 +145,7 @@
           title: "From the middle, the next event is not a wish",
           intro: "You predicted a cup once. Now the prediction is about a plot’s development, and then the story continues.",
           bridgeTitle: "Nell is on the wrong side of the closed bridge, with the confession unsaid",
-          bridge: "The chapter ends before the climax. She is on the near side. The bridge is closed. Cal is waiting, and he still thinks the crack was his. You do not get to skip to a theme. You have to say what could happen next, from this evidence, and what would kill that guess. When the continuation arrives, you update. Predicting plot development is this cycle, not a contest to be exciting.",
+          bridge: "A prediction about the next event should grow from what the story has already shown. Look at three things: what the character wants, what is stopping them, and what question remains unanswered. Nell is on one side of a closed bridge; Cal is waiting on the other side and still believes the crack was his fault. A reasonable prediction might explain how she could get the truth to him. It should also say what new detail would make you change your mind. A prediction is not a wish for an exciting ending. It is a claim you are willing to test when the next part arrives.",
           anchor: "Evidence now. A possible next event. The line that would defeat it.",
           eyebrow: "PLAY 03 · THE UNWRITTEN NEXT",
           playTitle: "What can the next chapter do?",
@@ -143,38 +181,95 @@
           concepts: ["character-setting-analysis"],
           reviewOf: ["characterization", "setting", "protagonist"],
           tag: "GROWTH · 04",
-          title: "A new story, the same two questions",
+          title: "A longer story, the same two questions",
           intro: "Definitions you can repeat are not analysis until you use them on a page that did not teach them.",
-          bridgeTitle: "The library closes in an hour, and Priya will not say why she needs the book",
-          bridge: "This story is not the cup and not the bridge. Priya needs a book for a talk she has not told anyone about. The library closes in an hour. Her brother offers a ride and a string of questions. You already know the words protagonist, characterization, and setting. The work is to use them: who the events are organized around, how you know what Priya wants, and what the closing time makes impossible.",
-          anchor: "Name the person, the methods, and the load-bearing place or time. Leave the old stories out of the evidence.",
-          eyebrow: "PLAY 04 · A NEW PAGE",
-          playTitle: "Who, how you know, and what the hour does",
-          playLead: "Priya will not say why she needs the book. Her brother asks. The sign says the library closes in an hour. She starts walking.",
-          focus: "The brother’s questions are pressure. The hour is the setting’s work.",
+          bridgeTitle: "The marks on the bench have more than one story, and not every story is known",
+          bridge: "This is a longer story, so do not try to hold all twelve chapters in your head at once. Follow one question as you read: how does Niko's understanding of the marks on the bench change? At first he wants to sand them away and finish quickly. Later, people offer memories and a photograph, but none of them explains every mark. Watch how Niko learns to separate what is known, what is possible, and what remains unknown. Also notice how the bus stop, the detour, the weather, and the town's repair plan change what the characters can do. When you write about the story, use moments from different chapters rather than relying on the first scene alone.",
+          anchor: "Track what Niko wants, what each new piece of evidence changes, and what the bus stop makes possible.",
+          eyebrow: "PLAY 04 · A LONGER STORY",
+          playTitle: "How does Niko change, and what does the place make possible?",
+          playLead: "Niko begins by wanting to sand the bench smooth. As he hears memories and sees old photographs, he learns that some marks can be explained and others must remain unknown.",
+          focus: "Do not turn a memory into proof or an unknown mark into a made-up story.",
           next: "Finish this trail",
           tasks: [
             {
               kind: "choice",
-              prompt: "Who is the protagonist, and what is the main method by which you know her want?",
+              prompt: "Who is the protagonist of The Bench at Maple Stop, and what makes that clear?",
               options: [
-                { t: "The brother, because he speaks more. You know him by his questions.", ok: false, say: "He supplies pressure. The want that moves the walk is hers, and you know it by what she does — she walks — and by what she withholds. Speech count is the old trap." },
-                { t: "Priya. Action and refusal to speak show the want. The brother is secondary pressure.", ok: true, say: "In this story the events are organized around Priya. Her want and her walk are how you see that. A want that drives events is a clue here, not a requirement for every protagonist. The brother supplies pressure." },
-                { t: "The library, because buildings are important.", ok: false, say: "The library is a place. It is not a person the events are organized around. You will deal with it as setting, not as protagonist." }
+                { t: "Niko, because the story follows how his choices and understanding change.", ok: true, say: "The story begins with Niko's goal, follows what he learns, and ends with the way he responds to another child. The other characters contribute memories and pressure, but the main change is his." },
+                { t: "Mrs. Bell, because she knows the history of some marks.", ok: false, say: "Mrs. Bell supplies an important memory, but the story does not follow her choices and change across the chapters. Her account helps Niko understand the bench." },
+                { t: "Uncle Tomas, because he brings the tools to repair the bench.", ok: false, say: "Tomas helps with the work and guides Niko, but the central learning and decisions belong to Niko." }
               ]
             },
             {
               kind: "choice",
-              label: "The hour",
-              prompt: "Delete “closes in an hour.” She can go tomorrow. What did that detail do?",
+              label: "What the setting does",
+              prompt: "How does Maple Stop and the surrounding town affect the events?",
               options: [
-                { t: "Nothing. Time of day is always paint.", ok: false, say: "This time limit is why she starts walking now. Delete it and the urgency breaks. That is load-bearing setting, not paint." },
-                { t: "It is setting doing plot work: the deadline makes waiting a real cost.", ok: true, say: "Character and setting analysis together: her withholding is the character evidence, and the hour is the setting evidence. Deletion here shows a structural role. A place or a time that the events could survive would still be the setting. A reading that mentions only her personality misses why she moves now." },
-                { t: "It is the climax. Clocks are always climaxes.", ok: false, say: "The climax would be the turn, which has not happened. A deadline can build rising action. It is not automatically the pivot." }
+                { t: "It is only a background. The same events would happen anywhere.", ok: false, say: "The buses bring people to the bench, the timetable gives the place a rhythm, and road work moves the stop. The place changes who meets and what they can do." },
+                { t: "Waiting, bus arrivals, road work, and weather bring people together and change what Niko can do.", ok: true, say: "That is setting doing work. The stop is where memories are shared; the detour changes where people wait; the storm delays the repair. These details shape the events." },
+                { t: "The setting proves that every mark belongs to Mrs. Bell's family.", ok: false, say: "The story says the opposite: some marks are known, some are possible, and some remain unknown. A place can hold many people's histories." }
               ]
+            },
+            {
+              kind: "write",
+              label: "A twelve-chapter story and book response",
+              minWords: 150,
+              prompt: "Read all twelve chapters. Write a short book response with a brief plot summary, an analysis of how Niko changes, and an explanation of how the bus stop and its users shape the events. Use evidence from at least three different chapters. Separate what the story confirms from what remains unknown. The page cannot grade this. Check each line, revise any unmet line, then look at one possible answer.",
+              passages: [
+                { h: "The Bench at Maple Stop — Chapter One: Sandpaper", t: "On Saturday morning, Niko carried a tin of green paint to Maple Stop. His uncle Tomas carried brushes, a scraper, and a roll of masking tape. The old bench stood under a shelter with a cracked plastic roof. Rain had left dark stripes on the boards. The neighborhood group had asked them to repaint it before the first winter storms.\n\nNiko wanted to finish by lunch. His friends were meeting at the basketball court, and he had promised to arrive before the teams were picked. He began sanding the backrest. Under the loose paint, thin lines appeared: names, dates, and marks like the ones a family makes on a doorframe to measure a child's height.\n\n“Those are scratches,” Niko said. “I'll make the board smooth.”\n\n“Maybe,” Uncle Tomas said. “But don't take them off until we know what they are.”\n\n“It's a bus bench.”\n\n“It's also where people wait.”\n\nNiko looked at the timetable. The number 6 came every twenty minutes. He could not see what waiting had to do with scratches. He pressed the sandpaper harder. A pale line vanished. Beside it, a small set of letters stayed: L.B. Under the letters was a date, but the last number had worn away." },
+                { h: "Chapter Two: The Rain", t: "By noon, clouds covered the rooftops. Niko and Tomas moved the paint tin to the dry end of the shelter. Mrs. Bell arrived carrying a paper bag. She looked at the backrest and stopped.\n\n“You found the marks,” she said.\n\n“Do you know who made them?” Niko asked.\n\n“Some of them.” She touched L.B. “My brother Luis and I waited here when we were children. Our mother worked at the hospital. We took the number 6 to meet her after her shift. Luis marked our heights while we waited.”\n\nShe pointed to a line beside L.B. “That one might be mine. I remember standing on tiptoe, but I can't tell which mark is which.”\n\n“Did you make all of these?” Niko asked.\n\nMrs. Bell shook her head. “No. I don't know these names. A bench collects more than one family's time.”\n\nA bus pulled in. The doors folded open, and a man stepped down with a small girl. The girl ran her finger along the lowest mark.\n\n“That's my name,” she said. The letters were MIA, written in blue pen, not cut into the wood.\n\nHer father laughed. “You wrote it last week.”\n\n“It still counts,” she said.\n\nWhen the bus left, Mrs. Bell took her paper bag and crossed the street. Niko looked at the marks again. Some had a story. Some did not." },
+                { h: "Chapter Three: The Strip", t: "After the rain, Niko and Tomas finished the seat and legs. They scraped the loose paint but did not sand the backrest flat. Tomas brushed clear sealant over the old lines so the wood would not split. The marks looked smaller under the shine, but they were still there.\n\nNiko made a paper label for the shelter: “Some marks are known. Some are not. Please do not cut new ones into the bench.” He placed it beside the timetable, where the rain could not reach.\n\nOn Monday, the first bus arrived late. Niko was waiting with his school bag. Mrs. Bell sat at one end of the bench. A boy he had never seen stood beside her and watched the bus turn the corner.\n\n“Is that a height mark?” the boy asked, pointing to the backrest.\n\n“I don't know,” Niko said. “Some of them are older than us.”\n\nThe boy looked at the line, then at his own shoes. He did not touch it.\n\nThe bus stopped. Mrs. Bell climbed aboard. Niko let the boy go first. When he sat down, the fresh green paint on the legs was still bright. The old marks stayed in the wood, uneven and hard to read. Niko had not finished making the bench new. He had made it ready for another day." },
+                {
+                  "h": "Chapter Four: The Notice",
+                  "t": "On Tuesday, a notice appeared beside the timetable. The number 6 would use a temporary stop while workers repaired the road. The shelter at Maple Stop would be removed for two weeks. A second line said the old bench might be replaced because one leg had begun to split.\n\nNiko read the notice twice. He had thought the bench would stay where it was after the paint dried. Now he imagined the backrest going into a truck and the marks disappearing under new boards.\n\nAt home, he told Uncle Tomas. Tomas did not promise that the town would keep it. He asked Niko what he knew. Niko named the marks Mrs. Bell remembered, the blue letters Mia had written, and the lines nobody could explain.\n\n\"Those are three different kinds of information,\" Tomas said. \"Put them in three different places before you ask anyone to decide.\""
+                },
+                {
+                  "h": "Chapter Five: The Photograph",
+                  "t": "Niko went to the public library after school. The local history shelf held folders of photographs donated by people who had lived near the creek. A librarian named Ms. Ortiz helped him search the labels.\n\nOne photograph showed Maple Stop before the road was widened. The shelter looked different, but the bench had the same curved backrest and a pale knot near its left end. The date on the folder was 1987.\n\n\"That tells us the bench was here then,\" Niko said.\n\n\"It tells us a bench like this was here,\" Ms. Ortiz replied. \"We should not claim more than the photograph shows.\"\n\nNiko copied the date and the folder number. He did not write that every mark was from 1987. The photograph could not tell him who had made them. It gave him one firm piece of history, not every answer he wanted."
+                },
+                {
+                  "h": "Chapter Six: Three Columns",
+                  "t": "Mrs. Bell met Niko at the library on Saturday. She brought a small envelope of family photographs. In one picture, she and her brother Luis stood beside a bus shelter. The backrest was partly hidden by a coat, so the marks could not be seen.\n\nMrs. Bell recognized the shelter roof, but she could not prove that the bench in the picture was the same one. Niko wrote that down. Then they made three columns on a sheet of paper: Known, Possible, and Unknown.\n\nL.B. belonged in Known as a mark Mrs. Bell connected to her family, though she could not identify every line beside it. The old photograph belonged in Known as evidence that a similar bench stood there in 1987. The other names stayed in Unknown.\n\nNiko wanted the columns to fill quickly. Instead, the empty spaces made the record more honest."
+                },
+                {
+                  "h": "Chapter Seven: The Detour",
+                  "t": "During the road work, the number 6 stopped two streets away. The temporary stop stood beside a grocery store, where there was no bench. People waited with bags in their hands. Some leaned against the wall; others stood under the narrow shop awning when rain began.\n\nNiko went there with Mrs. Bell. A man named Mr. Alvarez remembered waiting at Maple Stop after his evening shift. He said his daughter used to count the boards on the bench while they waited. He did not know whether she had made any of the marks.\n\nA woman remembered the shelter but not the bench. A boy had never used the old stop at all. Their memories did not fit into one story, and Niko did not force them together.\n\nWhen the bus arrived, the line moved forward. The empty place where a bench should have been was easy to notice."
+                },
+                {
+                  "h": "Chapter Eight: The Record",
+                  "t": "Ms. Ortiz helped Niko make a record that could travel with the bench. They listed the photograph's date and folder number. They wrote Mrs. Bell's account of L.B., using the words \"she remembers\" rather than \"the mark proves.\" They added Mr. Alvarez's memory of waiting with his daughter, but did not connect it to a particular scratch.\n\nNiko drew a simple outline of the backrest. He marked the places they could describe and left question marks beside the marks no one could identify. The drawing was not a map of every person's life. It was a record of what the group had actually seen and heard.\n\nAt first Niko disliked the question marks. They looked like unfinished work. Ms. Ortiz said a question mark could be useful when an answer was not known. It kept a guess from pretending to be a fact."
+                },
+                {
+                  "h": "Chapter Nine: The Meeting",
+                  "t": "The neighborhood group met in the school library. Some people wanted a new bench because the old one had a split leg. Others wanted to keep the backrest because it carried memories. The town worker explained that the bench could not be used until it was safe.\n\nNiko stood beside the paper record. His hands shook, so he held the top corners. He showed the photograph, Mrs. Bell's account, and the list of marks that remained unknown. He did not say that every scratch was important. He said the group had enough evidence to know that the bench had been used by different people for many years.\n\nA neighbor asked whether the old marks could be copied onto a new bench. Niko said a copy would not be the same wood. He could not tell the group what to choose. He could show them what would be lost if the backrest disappeared."
+                },
+                {
+                  "h": "Chapter Ten: The Repair Plan",
+                  "t": "The town worker brought a plan the following week. The split leg would be replaced, and the loose boards under the seat would be repaired. The backrest could stay if the crew cleaned it gently and checked that the wood was sound. The shelter roof would be fixed at the same time.\n\nThe plan did not promise that every mark would survive. Some lines were already too faint to read. The worker said sanding the whole backrest would make the surface smooth but erase the remaining marks. The group chose careful cleaning instead.\n\nNiko watched Tomas read the plan. Tomas pointed to the note about the backrest. \"This is a decision based on what we know,\" he said. \"It is not a promise about what we cannot know.\"\n\nNiko put the plan beside the record. For once, the next step was clear even though some questions remained."
+                },
+                {
+                  "h": "Chapter Eleven: The Storm",
+                  "t": "A hard storm arrived before the repair crew finished. Rain pushed through a gap in the temporary covering, and water reached the end of the backrest. The workers moved the bench into the storage room and set it on blocks so air could move around the wood.\n\nNiko arrived after school. He saw the wet floor and the paper record in a plastic folder. For a moment he thought the marks had been ruined. The worker showed him that the water had reached only the end board. The old lines were still visible.\n\nThey waited until the wood had dried enough for the repair to continue. Niko helped carry the folder to a higher shelf, away from the damp wall. He could not stop the storm or hurry the wood. He could protect the record and wait for the right time to work."
+                },
+                {
+                  "h": "Chapter Twelve: Another Day",
+                  "t": "When Maple Stop reopened, the bench stood under a repaired roof. One leg was new, and the seat boards had been secured. The backrest was not smooth. Its old lines remained uneven, some clear and some almost gone.\n\nThe paper record rested in a weatherproof case beside the timetable. It listed what was known, what people remembered, and what remained unknown. A new note asked visitors not to cut fresh names into the wood.\n\nOn the first afternoon, a child pointed to a short line near the end. \"Is that my height?\" she asked.\n\nNiko looked carefully. He did not recognize the mark. \"I don't know,\" he said. \"We can ask, but we shouldn't pretend.\"\n\nThe child nodded and sat beside him. A bus came around the corner. Niko moved his bag so she could have room. The bench was ready for another person, and the record was ready for another question."
+                }
+              ],
+              rubric: [
+                "You summarize the main event chain without retelling every chapter.",
+                "You explain Niko's change from wanting to sand the bench smooth to protecting evidence he cannot fully identify.",
+                "You use evidence from at least three different chapters.",
+                "You explain how waiting, buses, road work, and weather shape the events.",
+                "You distinguish confirmed facts, a person's memory, and details that remain unknown.",
+                "Your response has a clear order and more than one paragraph."
+              ],
+              reference: "Niko begins by wanting to finish the bench quickly and sand away the marks. Mrs. Bell's memory and the old photograph show that the bench has a history, but neither source identifies every mark. During the road work, Niko hears different accounts and learns to record them without turning guesses into facts. At the meeting, he presents what is known, possible, and unknown. The town repairs the bench and keeps the backrest because the evidence supports preserving it. Niko changes from treating the marks as scratches to treating them as traces that deserve careful questions. The bus stop shapes the story because waiting, arrivals, detours, and weather bring people and decisions together.",
+              okSay: "The twelve chapters show Niko learning to protect evidence without inventing answers. The response is book-report practice; the page did not grade its quality."
             }
           ],
-          name: { title: "Character and setting analysis", body: "Analyzing character and setting means using the tests on a text, not reciting the definitions beside it. For character: who the main events are organized around. In this story that is Priya, and her want is a clue, not the definition. Also which methods show her, and whether she changes. For setting: name when and where, then say what that time and place does. It may change the events, as the library’s hour does here, or it may locate the scene without driving them. The brother’s talk and the hour are the evidence in this story. The cup and the bridge are not. If your analysis would still be true if this page were blank, it is a definition, not a reading." },
+          name: { title: "Character and setting analysis", body: "Analyzing character and setting means using evidence from the story, not reciting definitions. In The Bench at Maple Stop, Niko first wants to finish before lunch. His actions—sanding the marks, listening to Mrs. Bell, and choosing to protect marks he cannot identify—show how his understanding changes. The bus stop is more than a backdrop: waiting, arrivals, and the timetable bring different people into the story. Do not claim the marks all belong to one family; the story explicitly leaves some unknown. Name what is stated, infer only what the evidence supports, and explain what the setting contributes." },
           exit: "You can compare works and predict a turn with evidence. A description that never states its judgment, an argument that mixes fact and push, a picture, and a chart still have to be held to evidence."
         }
       ]
@@ -203,7 +298,7 @@
           title: "The paragraph never says “lonely”",
           intro: "Descriptive writing can lead you to a conclusion it does not state. You still have to mark the step.",
           bridgeTitle: "Cold tea, one chair, a lamp she does not turn on",
-          bridge: "“The tea skinned over. One chair was pulled out. She did not turn the lamp on.” The paragraph does not say she is lonely, and it does not say the writer approves. A reader infers loneliness from the details. Another evaluates: “This is a cruel way to show her.” The inference and the evaluation are different sentences. Descriptive text often works by implication. Treating the implication as a stated fact is the miss.",
+          bridge: "A description gives details about a person, place, or thing. Those details may lead you to an inference, but the inference is not the same as a stated fact. Read: “The tea skinned over. One chair was pulled out. She did not turn the lamp on.” The text states those details. You may infer that the person is alone or sad, but the text has not used those words. If you then say, “The writer is cruel,” you have made an evaluation of the writing. Keep the steps visible: what is stated, what you infer from it, and what you judge. Do not make the last two sound like quotations.",
           anchor: "What is stated? What is a fair inference? What is your judgment of the writing or the person?",
           eyebrow: "PLAY 01 · UNSTATED",
           playTitle: "How far does the description actually go?",
@@ -236,7 +331,45 @@
                 { t: "Yes. One chair proves a friendless life.", ok: false, say: "One chair supports a guess about this moment. A whole city’s worth of friends is not on the page. The conclusion outruns the evidence." },
                 { t: "No. You can infer a lonely moment. You cannot inventory her life from a chair.", ok: true, say: "Drawing a conclusion from description means stopping where the details stop. A wider conclusion needs wider evidence. This is the same “able to lose” rule, applied to a picture of a room." }
               ]
+            },
+            {
+              "kind": "log",
+              "label": "Timed reading · Informational · The Dry Creek Bed",
+              "prompt": "Read the passage silently. Record the seconds you used and the words you missed; enter 0 if you missed none. Then answer the comprehension question. Your rate is information, not a prize.",
+              "entries": [
+                {
+                  "id": "timed-dry-creek",
+                  "label": "Informational · The Dry Creek Bed",
+                  "type": "informational",
+                  "passage": "A dry creek bed may look like an empty strip of stones, but it still has a job. During a storm, water can move through the channel and away from nearby paths. When the weather is dry, the stones and sand remain visible, and small plants may grow between them.\n\nThe banks are often higher than the center. That shape helps guide water through the channel instead of across the surrounding ground. After heavy rain, a person may see fresh leaves caught between stones or a new line of mud along the bank.\n\nThe creek bed is not broken because it is dry today. Its shape shows where water can travel when rain returns.",
+                  "wordCount": 114,
+                  "questions": [
+                    {
+                      "prompt": "What can a reader infer from the mud line along the bank after rain?",
+                      "options": [
+                        {
+                          "t": "Water recently moved through the creek bed",
+                          "ok": true,
+                          "say": "The mud line is evidence left by moving water."
+                        },
+                        {
+                          "t": "The creek bed has been paved",
+                          "ok": false,
+                          "say": "The passage describes stones, sand, and plants, not pavement."
+                        },
+                        {
+                          "t": "The plants have stopped growing forever",
+                          "ok": false,
+                          "say": "The text says small plants may grow there during dry weather."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "okSay": "You completed one timed reading and checked its meaning. The record is useful only beside accuracy and comprehension."
             }
+
           ],
           name: { title: "Conclusions from description", body: "Descriptive text often implies what it does not state. An inference draws that implication from sensory evidence. An evaluation judges the person or the writing. A conclusion is warranted only as far as the details reach. “The lamp stays off” can support a reading of this moment. It cannot, alone, support a biography. Say which drawer you are in. Do not write “the text says she is lonely” when the text says the lamp stayed off." },
           exit: "You can stop a descriptive conclusion where the details stop. An argument is built to push a conclusion, and it will mix checkable claims with judgments on purpose."
@@ -248,7 +381,7 @@
           title: "The fine is checkable. “Unfair” is doing the pushing.",
           intro: "Persuasive text wants a conclusion. Your job is to see the push without obeying it automatically.",
           bridgeTitle: "Forty cents is a fact-shaped claim. “The library hates children” is not.",
-          bridge: "“The fine is forty cents. Forty cents is unfair. Therefore the library hates children and should erase all fines.” You can check a fee schedule for the forty cents. You cannot check “unfair” the same way; that is an opinion. The conclusion about hate is larger than both. Persuasive writing may use facts, opinions, and a push toward action. Reading it is separating those, then deciding whether the conclusion follows. Agreeing is not the same as analyzing. Disagreeing without looking at the checkable part is not analysis either.",
+          bridge: "Persuasive writing tries to move the reader toward a belief or action. It may use facts, opinions, and conclusions together. Start by finding the main claim: what does the writer want the reader to believe or do? Then separate the checkable facts from judgments. A fee of forty cents can be checked against a fee schedule. Calling it unfair is an opinion that needs reasons. Saying the library hates children is a much larger conclusion and does not follow from the fee alone. A careful reader does not agree just because a fact is true, or reject everything because one opinion seems unfair. First examine the support; then decide whether the conclusion is reasonable.",
           anchor: "Mark the checkable claim, the judgment, and the conclusion. Ask whether the conclusion is bigger than its support.",
           eyebrow: "PLAY 02 · THE PUSH",
           playTitle: "What is holding up the last sentence?",
@@ -306,7 +439,7 @@
           title: "The caption says empty. The drawing does not.",
           intro: "An illustration is evidence. It is not automatically a fact about the world, and it is not decoration you skip.",
           bridgeTitle: "Someone captioned the kitchen “empty” and left the cups in the drawing",
-          bridge: "Words and pictures can disagree. The caption says the room was empty. The drawing shows a lamp, two cups, a coat, and a door. If you only read the caption, you miss the contradiction. If you treat the drawing as a photograph of Nell’s real kitchen, you miss the kind of promise: this picture is a made illustration. A photograph claims that a camera faced something. A drawing claims that someone composed a picture. Both can add information. Both can be cropped or captioned to push.",
+          bridge: "When a passage includes a picture, read the picture as well as the words. Ask what objects are shown, where they are placed, and what the artist or photographer has chosen to include. Then compare the image with its caption. A caption that says “empty room” conflicts with a drawing that shows cups and a coat. A drawing is an illustration made by someone; a photograph records a view through a camera, but it can still be staged, cropped, or paired with a misleading caption. Look at the frame and ask what may have been left outside it. An image adds evidence, but it does not answer every question by itself.",
           anchor: "Say what the picture adds, what the words say, and what kind of promise the image makes.",
           eyebrow: "PLAY 03 · LOOK",
           playTitle: "What does the picture show that the caption leaves out?",
@@ -347,7 +480,7 @@
           title: "The plan already has the only door",
           intro: "A simple floor plan is a text. Reading it is not the same as wishing a shortcut.",
           bridgeTitle: "Nell starts in the hall. The yard door is on the kitchen’s far wall. There is no third exit.",
-          bridge: "Words said she could not cross the bridge. A plan says something else, at a smaller scale: to leave for the yard she must cross the hall into the kitchen and use the door marked on the far wall. A classmate draws a door on the hall’s outer wall because it would be faster. The plan does not have that door. Reading a figure means the marks outrank the shortcut. This is the same evidence rule, applied to a diagram rather than to a sentence.",
+          bridge: "A plan or simple map is a text made from labels, lines, and symbols. Begin with the title or key so you know what the marks represent. Find the starting point. Then trace the route exactly as it is drawn, following the connections and labels. Do not add a door, road, or shortcut just because it would make the journey easier. If the written directions say one thing and the plan shows another, notice the conflict instead of silently fixing it. You are not being asked to guess what the designer meant. You are being asked to read the information that is actually present.",
           anchor: "Trace only the openings the figure gives. Then say the order of the rooms.",
           eyebrow: "PLAY 04 · THE PLAN",
           playTitle: "Which route is on the figure?",
@@ -387,7 +520,7 @@
           title: "A branch with no line under it is not in the web",
           intro: "A word web organizes what the passage supports around one word. It is not a cloud of associations.",
           bridgeTitle: "“Bridge” in the middle. “Helicopter” wants a branch. The passage never earned it.",
-          bridge: "You predicted a helicopter once and refused it. A web makes the same refusal visible. Put “bridge” in the center. Branches that the chapter supports: closed, creek over it, Nell on the near side, Cal on the far side. A branch labeled “made of gold” or “helicopter pad” is association, not reading. Charting is useful because a false branch is easy to see and easy to delete.",
+          bridge: "A word web helps organize information around one central subject. Put the subject in the middle, then add branches for details the passage supports. If the chapter says the bridge is closed, the creek has risen, and Nell is on the near side, those can become branches. “The bridge is made of gold” cannot, because the passage gives no evidence for it. For every branch, ask: Which sentence supports this? A word web is a way to arrange what you have read, not a place to add facts from memory or imagination. When a branch has no supporting line, remove it or label it as a question.",
           anchor: "Every branch must point at a line. If it cannot, it leaves the web.",
           eyebrow: "PLAY 05 · THE WEB",
           playTitle: "Which branches earn a place?",
@@ -432,7 +565,7 @@
           title: "The overlap has to be pointable, and so does the other reader",
           intro: "A diagram and a disagreement are the same discipline: no item without a source.",
           bridgeTitle: "Nell and Cal both touch the cup. Only one of them hid it. A classmate says they are “basically the same.”",
-          bridge: "A Venn diagram has two circles. The overlap is likeness. The outer parts are difference. “Both are in the kitchen” can go in the overlap if the passage says so. “Both hid the cup” cannot. A second reader says Nell and Cal are basically the same because they both care. If you are alone, you can still practice answering that reading. That solo path is an adaptation. It is not two people thinking together. If someone is with you, pass the keyboard. Each of you writes a reading. Then you judge whether the text can hold the other person’s sentence.",
+          bridge: "A Venn diagram compares two subjects. Write one subject above each circle. Put a detail in the overlap only when it is true of both; put a difference in the outer part of the circle it belongs to. For example, if both Nell and Cal are in the kitchen, that can be a shared detail. If only Nell hides the cup, that belongs on her side. Before comparing, make sure the details come from the text. If another reader offers a different comparison, ask them to point to their evidence. The purpose is not to win an argument; it is to see which claims the text can support.",
           anchor: "Every region of the diagram needs a line. Every rival reading needs its best evidence before you answer it.",
           eyebrow: "PLAY 06 · TWO CIRCLES",
           playTitle: "Where does each fact sit?",
@@ -511,7 +644,7 @@
           title: "“She was brave” did not show the turn",
           intro: "You can name narrative structure. A draft that only names a trait has not written it.",
           bridgeTitle: "The reader cannot see a confession that never appears as an act",
-          bridge: "A classmate writes: “Nell was brave and honest and good.” No cup, no delay, no sentence spoken. The trait-words are trying to do the plot’s work. A narrative needs an act and a turn. One usable technique is to show the act rather than stick the adjective on. Another is to use a specific verb, which you already tested as usage. The draft has to contain the event a stranger could retell.",
+          bridge: "A narrative lets a reader follow events. When you write one, give the reader a person to follow, a situation or problem, actions that change the situation, and a turn or ending. Do not rely only on trait words such as brave, kind, or honest. Show the character doing something that lets the reader judge. Compare “Nell was brave” with “Nell put the cup on the table and told Cal, ‘It was me.’” The second version gives the reader an event. Choose verbs that match the action, keep the events in an order the reader can follow, and make sure the ending grows from what happened.",
           anchor: "If a stranger cannot retell what happened, you have not written a narrative yet.",
           eyebrow: "PLAY 01 · SHOW THE TURN",
           playTitle: "Write the act, not only the medal",
@@ -569,7 +702,7 @@
           title: "A moving picture is not yet a confession",
           intro: "Description’s job is what a reader can sense. Movement does not, by itself, cancel that job.",
           bridgeTitle: "The lamp can fade, and the paragraph can still be a picture of the hall",
-          bridge: "“The hall was cold. The lamp faded. Steam thinned over the cup.” A reader can stand in that room. The fading and the thinning are changes, and the main job is still the place. “Then she confessed. Then Cal smiled” is a different job: events organized as a narrative, with one descriptive sentence at the front. Descriptive writing presents features and sensory experience of people, places, or things. It may include action, time, and change. The “then” test is a supporting check for a clock you did not mean, not a ban on those words. “It was nice” still fails, because the reader cannot sense the place.",
+          bridge: "A description helps the reader picture a person, place, or thing. Choose what the reader should notice, then select details that appeal to the senses: what can be seen, heard, touched, smelled, or tasted? Put the details in an order that helps the reader imagine the scene, such as moving from the doorway across the room. A description can include movement or change; it does not have to freeze everything. But its main job is to present the features of the subject. “The room was nice” gives almost no picture. “Cold air slipped under the door; the lamp made a yellow circle on the table” gives the reader something to experience.",
           anchor: "Judge the purpose, the organization, and what the reader can sense. A confession sequence is narrative-led. A fading lamp can stay description-led.",
           eyebrow: "PLAY 02 · THE PICTURE",
           playTitle: "Write the room, not the confession",
@@ -613,7 +746,7 @@
           title: "Name both, or you wrote a different structure",
           intro: "Compare-and-contrast writing keeps two subjects and a hinge.",
           bridgeTitle: "A paragraph about “wood” deleted the pine on purpose, and that is the failure",
-          bridge: "You know oak keeps heat and pine lets air through. A draft that says only “oak is useful in houses” is informative about one subject. It is not the comparison. The writing has to keep both names and say likeness, difference, or both. A Venn diagram is a legal planning tool. The paragraph still has to say the hinge in sentences.",
+          bridge: "A comparison paragraph must keep both subjects visible. First decide what you are comparing: size, use, cost, appearance, or another feature. Then collect details about each subject using the same basis. For example, if you compare oak and pine as doors, do not describe only oak. Explain what oak does, what pine does, and how they are alike or different. Words such as both, while, unlike, and however can help the reader follow the relationship. A Venn diagram can help you plan, but the paragraph itself must state the comparison in complete sentences. Do not merge two different subjects into a vague statement such as “wood is useful.”",
           anchor: "Both subjects. One stated hinge. No silent deletion.",
           eyebrow: "PLAY 03 · BOTH NAMES",
           playTitle: "Write the split",
@@ -657,7 +790,7 @@
           title: "Why is not the same sentence as what she did about it",
           intro: "You have written a response before. Now you have to write the cause and know which one you wrote.",
           bridgeTitle: "“The card is blocked because of the fine” still leaves Priya outside the library",
-          bridge: "A cause-and-effect paragraph answers why or what followed. A problem-and-solution paragraph also puts a response on the page. Writers mix them up by ending on “therefore it is sad.” Sadness is not a response. For this step, write the cause version on purpose: the fine, the block, the missed book. Do not rescue Priya yet. Then you will look at a response version and say what was added.",
+          bridge: "Cause-and-effect writing explains why something happened or what followed from it. Problem-and-solution writing adds a response to a difficulty. Start with the cause version: “Priya's card was blocked because she owed a fine, so she could not borrow the book.” That explains the problem and its result. To make it problem and solution, add what someone does about it: “She paid the fine, and the librarian restored the card.” The response does not have to succeed, but it must be an action meant to address the problem. “It was sad” is a judgment, not a solution. Make the added response easy to point to.",
           anchor: "If nobody acts on the trouble, you have not written a solution. If no cause is claimed, you have not written cause and effect.",
           eyebrow: "PLAY 04 · WHY, NOT YET THE FIX",
           playTitle: "Write the cause. Then recognize the response.",
@@ -700,7 +833,7 @@
           title: "The apples become directions, or they become a morning",
           intro: "You sorted these as a reader. The draft has to choose one and stay there.",
           bridgeTitle: "“Wash, slice, bake” is not “at 8 she washed, at 9 the power died”",
-          bridge: "Same apples. A sequential paragraph tells someone what to do next. A chronological paragraph tells what happened when. Mixing them — a command, then a power failure, then a command — makes a reader unsure whether to follow or to remember. Write one. The check is whether a stranger would use it as directions or as a diary.",
+          bridge: "Sequential writing tells the reader what to do and in what order. It often uses commands: wash, slice, bake. Chronological writing tells what happened and when. It often uses time clues: at eight, later, the next morning. The same subject can support both forms. “Wash the apples, slice them, and bake them” is a set of directions. “At eight Nell washed the apples; at nine the power failed” is a record of events. Before you write, decide whether the reader should follow your steps or understand when events happened. Keep that promise throughout the paragraph.",
           anchor: "Commands in working order, or time marks of events. Do not do half of each.",
           eyebrow: "PLAY 05 · PICK AN ORDER",
           playTitle: "Write one order, and name it",
@@ -743,7 +876,7 @@
           title: "The notes do not mention a bird",
           intro: "Informative writing explains. It also stays inside the evidence you were given.",
           bridgeTitle: "A hinge has two leaves and a pin. It does not sing.",
-          bridge: "Source notes: a hinge has two leaves; one leaf attaches to the frame and one to the door; a pin lets the leaves swing. A lively draft adds that hinges sing at dawn and were invented by Nell’s grandmother. The liveliness invented facts. Informative writing can be clear and specific. It does not get to decorate the subject with ungiven claims and still call itself an explanation of the notes. If a fact is not in the notes, leave it out or mark it as your guess.",
+          bridge: "Informative writing explains a subject so the reader learns something accurate. Begin with the notes or sources you have. Sort the information into a useful order: what the thing is, what its parts do, how it works, or what happens first and next. Use clear, specific sentences. Do not invent a history, number, or character to make the explanation more interesting. If the notes say a hinge has two leaves and a pin, explain those parts and what they do. If you add something that is not in the notes, either verify it with a source or clearly mark it as your own idea. The reader should be able to trust the limits of your explanation.",
           anchor: "Every claim in the paragraph should be traceable to the notes. A guess must wear a label.",
           eyebrow: "PLAY 06 · ONLY THE NOTES",
           playTitle: "Explain the hinge without adopting a bird",
@@ -803,7 +936,7 @@
           title: "You know every word. The reading is still unfinished.",
           intro: "This is the seed, on a page that did not appear in the early lessons.",
           bridgeTitle: "Skipping “not,” calling the whole thing a recipe, and treating “coward” as a fact are three different failures",
-          bridge: "The early note asked why familiar words might not be understanding. You now have moves: match the words, name the dominant structure with evidence, separate what is stated from what you infer and from what is judged, and say a main idea that is not a sermon. This passage is new. The moves are the ones you have been practicing. None of them is “I recognized the vocabulary.”",
+          bridge: "This new passage is a chance to use the reading skills together. Read it once to understand the situation. On a second pass, check that you have read every word, including small words such as not. Ask what kind of passage it is and point to the details that show its main structure. Separate what the passage states from what you infer and what you judge. Then write the main idea as one clear sentence supported by the important parts. Do not begin with a lesson about life and force the passage to fit it. Let the words, structure, and evidence lead you to the point.",
           anchor: "Do the moves. Do not recap the course.",
           eyebrow: "PLAY 01 · A NEW PAGE",
           playTitle: "What will you do past these words?",
@@ -913,7 +1046,7 @@
           title: "The line break is not a typo, and the fish is not dinner",
           intro: "You do not need a new poetry unit. You need the tests on a short piece.",
           bridgeTitle: "If you pull “refused” up into the first line, the silence moves",
-          bridge: "This is the same poem from the free-verse lesson, not a revision. his true name / is refused / not by a shout / by the quiet / after the gate / clicks / the key in his hand / a cold fish / he does not / throw it. You know these devices. The question is whether you use the ones this poem actually has. Is the break doing work? Is “cold fish” literal? Does the image return, or only appear once? A limerick test would be the wrong tool. A five-stage plot would be the wrong tool.",
+          bridge: "Read a poem more than once. The first reading helps you hear its overall movement. The next reading lets you notice the poet's choices: where the lines stop, whether the ends rhyme, whether a steady beat returns, and which images or repeated sounds matter. Do not force every poem into a form it does not use. Free verse may rely on line breaks rather than a regular meter. A poem may use imagery without a simile, or repeat a word without using end rhyme. Name only the devices you can point to, and explain what each choice makes the reader notice.",
           anchor: "Name the device you can test. Refuse the device that does not fit.",
           eyebrow: "PLAY 02 · THE SAME POEM",
           playTitle: "What is this poem using?",
@@ -952,7 +1085,7 @@
           title: "The audience never heard “brave,” and the theme still has to be paid",
           intro: "Last page. The seed, in a form that will not narrate for you.",
           bridgeTitle: "If you add a narrator’s sentence, you are no longer reading the script",
-          bridge: "Nell. It was me. She sets the cup down. She does not look up. Cal. Then I am not the one who cracked it. The script does not say the theme. It does not say she is brave. You may infer a relief in his line, because the blame shifts. You may offer a theme sentence only if this turn pays it. You may not read the stage direction aloud as her speech. The course ends on that discipline: the text in front of you, the move that fits it, and a claim that can lose.",
+          bridge: "A play gives you a different kind of evidence. Read the character names, dialogue, and stage directions separately. The audience hears the spoken lines and sees the actions the script provides; it does not automatically hear a character's private thoughts. In this scene, Nell says, “It was me,” sets the cup down, and does not look up. Cal answers that he is not the one who cracked it. You can infer that the blame has shifted, but do not add a narrator's sentence saying Nell is brave if the script never says it. Explain the theme only when the events and words support it.",
           anchor: "What could the audience see or hear? Which sentence about blame does this turn pay? What will you not pretend the script said?",
           eyebrow: "PLAY 03 · THE LAST SCRIPT",
           playTitle: "Finish without writing the play for the author",

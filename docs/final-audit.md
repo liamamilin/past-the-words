@@ -65,7 +65,7 @@ Collaboration, in `t21s6`: the required path is labeled a solo adaptation and is
 
 Biblical worldview stays Excluded. That is a scope choice, not a completed lesson.
 
-Paths: 23. Steps: 115. Tasks: 231, of which 198 are choices.
+Paths: 23. Steps: 115. Tasks: 256, of which 200 are choices.
 
 ### Tests and deploy, for this branch
 
@@ -85,8 +85,29 @@ Failed tests block deploy because deploy needs the test job. A pull request does
 ### Still unresolved on this branch
 
 - The page cannot hear accuracy, fluency, volume, or poise. Those performances stay unverified.
-- Two silent entries are not a year of timed reading.
+- The 25 timed narrative and informational selections now match the printed selection count, but there is no full-year rate-growth chart or externally judged reading assessment.
 - A dishonest writing self-check can still be clicked.
 - Most tasks are still choices among readings.
 - The language-level question in `docs/language-difficulty.md` is unanswered. The course was not rewritten for a different audience.
 - Biblical worldview remains excluded.
+
+## Round 3 — reading library and timed-reading completion
+
+This round adds content inside existing steps. It does not add or reorder trails or steps, change page behavior, add a task type, or change deployment.
+
+- Added 20 original timed narrative and informational passages across 20 existing steps. Together with the five existing selections, the course now has 25 timed selections and 25 individual comprehension quizzes.
+- Every selection records seconds and missed words using the existing reading-log interaction. The passages are distributed through the course instead of being stacked into one screen.
+- The 20 additions cover vocabulary in context, chronological and sequential reading, evidence for structure, description, comparison, problem/solution, narrative events, inference, fact/opinion, prediction, author purpose, point of view, characterization, flashback, historical fiction, biography, repeated detail, and descriptive inference.
+- One biographical selection on Jane Goodall is an original summary checked against the Jane Goodall Institute's published timeline and biography: https://janegoodall.org/jgi-timeline/ and https://janegoodall.org/jane-goodalls-story/
+- Corrected escaped paragraph breaks in the four files changed for the previous reading-library extension. The added multi-paragraph passages now render as separate paragraphs rather than literal backslash-n characters.
+- Corrected the curriculum scope note: Past the Words targets only the Grade 5 Language Arts: Reading section on pages 95–96. Language Arts: Language and Penmanship/Creative Writing are separate sections and are not silently treated as missing from this Reading project.
+- Removed the previous 86/100 overall score. It mixed objective tracking with actual course completeness and was not a defensible measure.
+
+### Validation
+
+- The new regression test requires exactly 25 timed selections, unique IDs, accurate word counts, and one comprehension quiz per selection.
+- GitHub Actions is triggered by this pull-request update. Its result is pending.
+- The deploy job must remain skipped for this pull request. The live site is unchanged.
+- The course remains 5 stages, 23 paths, and 115 steps. Task count is 256; 200 are choice tasks. No new feature or task type was added.
+- Expanded The Bench at Maple Stop from three chapters to twelve chapters (2,024 words) and changed its final task into a cumulative book response using evidence across the work. Sustained fiction is now present; a sustained biographical work remains the next major content gap.
+

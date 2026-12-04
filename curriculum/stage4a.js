@@ -26,7 +26,7 @@
         title: "The name on the story is not a person inside it",
         intro: "You can discuss the confession and still not know who made the story.",
         bridgeTitle: "“The Cracked Cup” does not walk into the kitchen",
-        bridge: "You know the main idea of Nell’s confession. A classmate says the author is Nell, because the title feels like her, and another says the title is the theme. The title is the work’s name. It can hint. It cannot confess. The author is the person who wrote the piece, standing outside it. Until you separate those, every later question about “who is speaking” collapses.",
+        bridge: "Start with the outside of the work. The title is the name printed on the piece. The author is the real person who created it. Neither one is automatically a character in the story. A title such as The Cracked Cup may point toward an important object, but the cup does not tell the story. The author may choose a narrator who says “I,” but that does not make the author the speaker. Before you analyze a story, keep three places separate: the title on the cover, the author who made the work, and the voice inside the work.",
         anchor: "Title names the work. Author names the writer. Neither is automatically a character.",
         eyebrow: "PLAY 01 · THE OUTSIDE",
         playTitle: "What can the title do?",
@@ -64,7 +64,7 @@
         title: "The voice in the kitchen is not the byline",
         intro: "Someone is wording the events. That someone may be a character, and may not be the author.",
         bridgeTitle: "“I hid the cup” can be true in the story while A. Okonkwo never hid a cup",
-        bridge: "The story begins, “I hid the cup in my sleeve.” A reader says Okonkwo hid a cup, because the author wrote “I.” The “I” is the narrator, the voice telling the story. Here that voice is also a character. The author wrote the narrator. Unless the work is the author’s own life, the author’s hands did not hide the cup.",
+        bridge: "Now listen to the voice telling the story: “I hid the cup in my sleeve.” The word I belongs to the narrator. The narrator may also be a character who takes part in the events. The author is the person who wrote those words. An author can invent a narrator who is frightened, mistaken, or dishonest. So do not write “the author hid the cup” just because the narrator says “I.” Ask who is speaking inside the story, and then ask who created the story. They can be different people.",
         anchor: "Narrator tells. Character is in the story. Author writes. Count them before you merge them.",
         eyebrow: "PLAY 02 · THREE NAMES",
         playTitle: "Who hid the cup in the story?",
@@ -102,7 +102,7 @@
         title: "This side of the door cannot see through it",
         intro: "A pronoun is a hint. The wall is the test.",
         bridgeTitle: "“I was still holding the question” cannot report what she wanted",
-        bridge: "The telling is from the hall: “The door closed. I was still holding the question I had not asked.” You know the narrator is a character. You do not yet know the limit of that voice. “I” is first person. The useful test is not the grammar label. It is: could this person know that? Wanting, on the other side of the wood, is not in this speaker’s hands.",
+        bridge: "First-person point of view uses a narrator who speaks as I or we. That narrator may tell what they see, hear, remember, and think. But ask what the narrator could actually know. If the narrator stands in the hall with a closed door, the narrator can report the door closing and their own unanswered question. They cannot automatically report what a person behind the door is thinking. First person gives us a particular person's view, not a camera floating everywhere. When you read, mark what the narrator knows directly and what the narrator is only guessing.",
         anchor: "First person stands inside one person. Ask what that side can know.",
         eyebrow: "PLAY 03 · THIS SIDE",
         playTitle: "What can this voice know?",
@@ -128,7 +128,45 @@
               { t: "Knowing the memory. The voice cannot see inside his past unless he shows it.", ok: true, say: "The shake is evidence. The specific memory is a mind on the other side. A first-person narrator may guess it, and must not report it as known. That is the wall." },
               { t: "Neither. “I” may report anyone’s memory.", ok: false, say: "Then the pronoun would be decoration. The point of view would have no limit, which means you could not be wrong. That is not a point of view." }
             ]
-          }
+          },
+            {
+              "kind": "log",
+              "label": "Timed reading · Narrative · The Ticket in My Pocket",
+              "prompt": "Read the passage silently. Record the seconds you used and the words you missed; enter 0 if you missed none. Then answer the comprehension question. Your rate is information, not a prize.",
+              "entries": [
+                {
+                  "id": "timed-ticket-pocket",
+                  "label": "Narrative · The Ticket in My Pocket",
+                  "type": "narrative",
+                  "passage": "I kept the ticket in my coat pocket for three days. It was folded twice, and the ink had begun to fade where my thumb touched it. I had planned to show it to Dad after dinner, but each evening he came home tired and went straight to the kitchen to make tea.\n\nOn Thursday, I placed the ticket beside his keys. He picked it up and read the date. \"You saved the seat?\" he asked.\n\nI nodded. The ticket was for the school concert, where my class would play the short piece we had practiced since September. Dad put it back beside the keys. \"I'll be there,\" he said.\n\nI had carried the ticket because I wanted him to know. I had not known how to ask.",
+                  "wordCount": 128,
+                  "questions": [
+                    {
+                      "prompt": "What does the first-person narrator reveal that an outside observer might not know?",
+                      "options": [
+                        {
+                          "t": "The narrator wanted Dad to attend but was unsure how to ask",
+                          "ok": true,
+                          "say": "The narrator directly shares a private wish and uncertainty."
+                        },
+                        {
+                          "t": "Dad had already bought a ticket for himself",
+                          "ok": false,
+                          "say": "The passage says the narrator saved a seat; it does not say Dad bought a ticket."
+                        },
+                        {
+                          "t": "The class had stopped practicing in September",
+                          "ok": false,
+                          "say": "The class had practiced since September, not stopped then."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "okSay": "You completed one timed reading and checked its meaning. The record is useful only beside accuracy and comprehension."
+            }
+
         ],
         name: { title: "First-person point of view (第一人称)", body: "First-person point of view is told by an “I” who is a character. That voice can report its own thoughts, words, and what it can sense. It cannot honestly report another person’s private thoughts or a scene it did not witness, except as a guess. The pronoun is the hint. The test is the wall: could this person know that?" },
         exit: "You can test an “I.” A “she” is about to look like freedom from the wall, and it is not."
@@ -140,7 +178,7 @@
         title: "Standing outside her name is not seeing through the wall",
         intro: "Third person can be locked to one person’s knowledge, or it can tell you things she does not know.",
         bridgeTitle: "“She did not know he was still outside” admits a limit and uses a “she”",
-        bridge: "“She closed the door. She did not know he was still outside.” The pronoun is third person. A reader says the voice now knows everyone’s reasons, because it is not “I.” Then the sentence itself says there is something she does not know, which the narrator is still able to mention. Third person is not “the author.” It is not “knows everything.” You have to read how much this voice claims.",
+        bridge: "Third-person point of view tells the story using names or pronouns such as she, he, and they. That tells you the grammatical point of view, but it does not tell you how much the narrator knows. A narrator may stay close to one character and report only what she sees. Another narrator may tell readers what several characters think. In “She did not know he was still outside,” the narrator gives us information the character lacks. Do not assume that every third-person narrator knows everything. Look at the actual information the voice gives you.",
         anchor: "Could this voice know that? The test did not retire when “I” left.",
         eyebrow: "PLAY 04 · THE OTHER PRONOUN",
         playTitle: "What does this “she” allow?",
@@ -178,7 +216,7 @@
         title: "The scene stopped so someone could talk to you",
         intro: "Reporting a thought is not the same as leaving the kitchen to address the reader.",
         bridgeTitle: "“You may think she was cruel. She was not.” is no longer the hall",
-        bridge: "You can follow “she thought the hall was empty.” That thought is inside the scene. Then a sentence appears that is not the hall: “You may think she was cruel. She was not. Reader, stay with her a moment.” The story pauses. Someone speaks to the reader about the story, from outside the room. That move is author intrusion. It is not dialogue, and it is not Nell’s thought, because Nell is not calling you “reader.”",
+        bridge: "Sometimes the story pauses and the narrator speaks directly to the reader. For example: “You may think she was cruel. She was not. Reader, stay with her a moment.” This is not a character speaking in the kitchen. It is not a thought Nell has inside her head. The voice has stepped outside the scene to guide the reader's response. That is author intrusion, sometimes called direct address or narrator intrusion. To recognize it, ask: Could a person in the scene hear these words? If not, the narrator may be speaking to us rather than continuing the action.",
         anchor: "If the scene pauses and the voice turns to the reader about the story, the telling has stepped out.",
         eyebrow: "PLAY 05 · THE PAUSE",
         playTitle: "Which sentence leaves the room?",
@@ -215,7 +253,7 @@
         title: "The room did not hear the line",
         intro: "Speech expects an answer. This line does not get one.",
         bridgeTitle: "He went on about the rain because the other sentence never reached him",
-        bridge: "You have been treating every sentence as something the scene can use. Then: “The neighbor talked about the rain. I could tell him and still keep the door, she thought, and said only, “Awful rain.”” One line is in her head. One line is in the air. If you grade the neighbor for ignoring the thought, you have put a private sentence into the room.",
+        bridge: "A character can speak aloud, or a story can let us hear a thought that stays inside the character's mind. Dialogue is spoken language that another character in the scene could hear. Interior monologue is the character's private thinking. Compare: Nell says, “Awful rain.” That is dialogue. The words “I could tell him and still keep the door,” if they are presented as her unspoken thought, are interior monologue. Do not treat a thought as something the neighbor heard. When reading a scene, ask who could hear each sentence: the people in the room, or only the reader?",
         anchor: "Could anyone in the room have heard it? If not, it is not dialogue.",
         eyebrow: "PLAY 06 · HEARD OR NOT",
         playTitle: "What is that sentence?",

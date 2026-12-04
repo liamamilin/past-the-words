@@ -26,7 +26,7 @@
           title: "Two readings can fit the structure, and only one can lose",
           intro: "You can call the cup paragraph a narrative and still not know what it claims.",
           bridgeTitle: "“A nosy person got what they deserved” cannot point at a piece",
-          bridge: "She filled one cup. She left the other empty and said, “Yours, when you want it.” You can name this as narrative, or even as problem and solution. Two readings still fit the shape: she is leaving the next move with him, or a nosy person is being punished. The structure does not choose. Until a reading can point at a piece of the text, and can say what later line would kill it, you have picked a favorite.",
+          bridge: "When two interpretations seem possible, do not choose the one you like best. Let’s test the words. She fills one cup, leaves the other empty, and says, “Yours, when you want it.” The phrase when you want it supports the idea that the next choice belongs to him. It does not support the claim that she is punishing him. A useful interpretation must point to the words or actions that support it. It must also be possible to change your mind if a later sentence contradicts it. Evidence is not a decoration added after a guess; it is what decides whether the guess can stay.",
           anchor: "Point at the piece. Then name what would defeat the claim.",
           eyebrow: "PLAY 01 · THE PIECE",
           playTitle: "Which claim is the text holding?",
@@ -83,7 +83,7 @@
           title: "Pointing is not the same as stepping past",
           intro: "Some right answers are on the page. Some are a step you have to admit could fail.",
           bridgeTitle: "“The cup is his when he wants it” is stated. “She trusts him” is a step.",
-          bridge: "You can point at “Yours, when you want it.” If a question asks what she said about the cup, you point. If a question asks whether she trusts him to choose, you have stepped past the sentence. The step may be a good one. It is not a quote. Call the step a fact-on-the-page and you can no longer say how it would lose.",
+          bridge: "There is a difference between repeating what the text says and explaining what it may mean. If the question is, “What did she say about the cup?” you can quote: “Yours, when you want it.” That is recall. If the question is, “Does she trust him to choose?” you must connect the words to a possible meaning. That is inference. An inference can be reasonable, but it is not a sentence the author wrote. I check it by asking: Which detail led me here? Could another detail make me change my mind? Keep the quotation and the inference in separate sentences so the reader can see the step.",
           anchor: "Recall points. An inference steps past the text and can lose.",
           eyebrow: "PLAY 02 · POINT OR STEP",
           playTitle: "Which question does which job?",
@@ -128,7 +128,45 @@
               ],
               reference: "Someone was in this kitchen not long ago. The oven’s heat is still in the room, and the towel is still dripping onto the chair. The coat on the hook still holds the shape of a person’s shoulders. The passage never says a person just left. Those details are the basis for the inference. It would fail if the next line said the room had been empty all day.",
               okSay: "One possible inference is that someone has just left. Another careful inference could use different details from the same room. The page did not grade the paragraph."
+            },
+            {
+              "kind": "log",
+              "label": "Timed reading · Narrative · The Folded Map",
+              "prompt": "Read the passage silently. Record the seconds you used and the words you missed; enter 0 if you missed none. Then answer the comprehension question. Your rate is information, not a prize.",
+              "entries": [
+                {
+                  "id": "timed-folded-map",
+                  "label": "Narrative · The Folded Map",
+                  "type": "narrative",
+                  "passage": "When the group reached the fork in the trail, everyone stopped. The printed map showed a bridge to the east, but the bridge was hidden behind a wall of young trees. Ben unfolded the map again and checked the small blue line that marked the stream.\n\nA few steps away, the ground was dry and covered with pine needles. On the other side of the trees, Ben could hear water moving over stones. He looked at the map's scale and then at the distance between the fork and the sound.\n\n\"The stream is close,\" he said. \"The bridge may be just beyond those trees.\"\n\nThe others waited while he walked ahead. He did not know the bridge was there yet, but the map and the sound gave him a reason to look.",
+                  "wordCount": 132,
+                  "questions": [
+                    {
+                      "prompt": "Why does Ben think the bridge may be beyond the trees?",
+                      "options": [
+                        {
+                          "t": "The map places a bridge near the stream, and he can hear water nearby",
+                          "ok": true,
+                          "say": "He combines two clues. The passage does not say he has seen the bridge."
+                        },
+                        {
+                          "t": "The group has already crossed the bridge",
+                          "ok": false,
+                          "say": "They are still at the fork and have not found it."
+                        },
+                        {
+                          "t": "The trees are marked as a bridge on the map",
+                          "ok": false,
+                          "say": "The map shows a bridge to the east; the trees are a separate obstacle."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "okSay": "You completed one timed reading and checked its meaning. The record is useful only beside accuracy and comprehension."
             }
+
           ],
           name: { title: "Recall and inference (复述与推断)", body: "Recall answers from what the text states. You can point at it. An inference is a conclusion you draw from evidence, past what the text states outright. A strong inference fits the evidence and can still lose if a later line contradicts it. Do not call an inference a quote. Do not call a quote an inference just because you thought while reading it. Comprehension questions use both, and they are graded differently: one by pointing, one by the fit of the step." },
           exit: "You can tell a step from a quote. You cannot yet tell a checkable claim from a judgment, or a story-statement from a fact about your street."
@@ -140,7 +178,7 @@
           title: "Being written down did not make it a fact",
           intro: "The text is allowed to contain a judgment. Containing it does not settle the judgment.",
           bridgeTitle: "The door is in the sentence. “Coward” is a verdict.",
-          bridge: "“He shut the door after she asked. He is a coward.” You can recall both sentences, because both are written. If “written” means “fact,” then the verdict is as settled as the door. It is not. A fact is a claim you could check. An opinion judges worth, character, or what is best. And a further trap: a story can state “the door spoke.” That is stated in the story. It is not a fact about the door in your kitchen.",
+          bridge: "Something can be written in a story without being a fact about the real world. First separate two questions. “Does the passage say he shut the door?” is a question about what is written. “Can we check whether the door really shut?” is a question about a fact outside the story. A fact is a claim that can be checked. An opinion gives a judgment, such as “He is a coward” or “That was unfair.” A story may state that a door spoke; that is a fact about what happens in the story, not proof that doors speak in real life. Always ask what kind of claim you are reading and what could check it.",
           anchor: "Checkable is not the same as written. Written is not the same as true in the world.",
           eyebrow: "PLAY 03 · FACT OR VERDICT",
           playTitle: "What kind of claim is this?",
@@ -174,7 +212,45 @@
                 { t: "“The bridge opened in 1920.”", ok: true, say: "A fact (事实), as we use it here, is a claim that could be checked against evidence. A record could support or contradict the year. That does not mean every stated year in a story is true. It means this kind of claim is checkable rather than a verdict." },
                 { t: "“Bridges are the best buildings.”", ok: false, say: "“Best” is a judgment. No record of an opening date can settle “best.”" }
               ]
+            },
+            {
+              "kind": "log",
+              "label": "Timed reading · Informational · The Garden Notice",
+              "prompt": "Read the passage silently. Record the seconds you used and the words you missed; enter 0 if you missed none. Then answer the comprehension question. Your rate is information, not a prize.",
+              "entries": [
+                {
+                  "id": "timed-garden-notice",
+                  "label": "Informational · The Garden Notice",
+                  "type": "informational",
+                  "passage": "The school garden produced 18 baskets of tomatoes last summer. This year, the garden team planted six more tomato plants and added a second watering can. The notice on the classroom door says the team hopes to collect at least 22 baskets.\n\nThe notice also says, \"Our garden is the best place in the whole town.\" That sentence expresses a judgment. It cannot be checked by counting baskets or plants. Another line says the garden is open to visitors on Friday afternoon. That is a statement people can check by visiting or asking the office.\n\nThe notice mixes numbers, plans, opinions, and practical information. Readers should not treat every sentence as the same kind of claim.",
+                  "wordCount": 116,
+                  "questions": [
+                    {
+                      "prompt": "Which statement is an opinion rather than a checkable fact?",
+                      "options": [
+                        {
+                          "t": "Our garden is the best place in the whole town",
+                          "ok": true,
+                          "say": "“Best” expresses a judgment. The numbers and opening time can be checked."
+                        },
+                        {
+                          "t": "The garden produced 18 baskets last summer",
+                          "ok": false,
+                          "say": "The harvest count can be checked against the garden record."
+                        },
+                        {
+                          "t": "The garden is open to visitors on Friday afternoon",
+                          "ok": false,
+                          "say": "The opening time can be checked with the school."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "okSay": "You completed one timed reading and checked its meaning. The record is useful only beside accuracy and comprehension."
             }
+
           ],
           name: { title: "Fact and opinion (事实与意见)", body: "A fact, in this course, is a claim that can be checked against evidence. An opinion is a judgment of worth, character, beauty, or what ought to be. A text may state either one. Being written down does not turn an opinion into a fact. A further boundary: what a story states is not automatically a fact about the real world. “The door spoke” can be true inside a fantasy and false of your kitchen. Do not treat “the text says so” as the same phrase as “the world is so.”" },
           exit: "You can refuse a verdict and refuse a fantasy-as-kitchen-fact. A reported opinion is about to look like the text’s own opinion."
@@ -187,7 +263,7 @@
           title: "She said it. The text did not adopt it.",
           intro: "A report of an opinion is a fact about what someone said, not a fact that the opinion is right.",
           bridgeTitle: "“Ugly” stayed hers. The year did not.",
-          bridge: "“She said the bridge was ugly. The bridge opened in 1920.” If you recall the whole thing as “the text claims the bridge is ugly,” you have moved her opinion into the narrator’s mouth. The text claims that she said it. The year is a different kind of claim: a record could check it. External evidence and textual evidence are not the same drawer.",
+          bridge: "Watch who owns the words. “She said the bridge was ugly” tells us that she had an opinion. It does not mean the narrator or the author agrees with her. If I summarize this as “The text says the bridge is ugly,” I have accidentally moved her judgment into the narrator’s voice. The second sentence, “The bridge opened in 1920,” makes a different kind of claim. We could check the date in a reliable record. When reading reports or stories, ask: Who said this? Is the writer reporting someone's words, agreeing with them, or giving a checkable detail?",
           anchor: "Ask who is making the claim, and what kind of check could touch it.",
           eyebrow: "PLAY 04 · WHO CLAIMS IT",
           playTitle: "What is the text itself claiming?",
@@ -225,7 +301,7 @@
           title: "A wish is not a prediction",
           intro: "You are stepping forward, and the evidence has to be behind you.",
           bridgeTitle: "Nothing on the page says Cal likes surprises",
-          bridge: "The cup is empty and she says he may take it when he wants it. A classmate predicts, “Cal will smash the cup,” because smashings are exciting. Another predicts he will leave it, because the sentence put the choice in his hands and he has not reached yet. One of these uses the page. The other uses a taste for noise. A prediction is an inference aimed at what may happen next. It can lose when the next part arrives.",
+          bridge: "A prediction is a careful guess about what may happen next. It is not a wish, and it is not a chance to invent the most exciting ending. The cup is empty, and she tells Cal he may take it when he wants it. A prediction that he will choose whether to drink uses the evidence on the page. A prediction that he will smash the cup only because that would be dramatic does not. A good prediction has two parts: what you think may happen, and the detail that makes you think so. When the next part arrives, compare it with your prediction and revise if needed.",
           anchor: "Name the evidence first. Then say the next event it makes more likely. A wish does not count.",
           eyebrow: "PLAY 05 · WHAT NEXT",
           playTitle: "Which prediction is built from this page?",
@@ -251,7 +327,45 @@
                 { t: "It loses. The new line is evidence against it, and you update.", ok: true, say: "That is the point of calling it a prediction rather than a fact. You keep the old evidence, you add the new line, and you do not pretend you knew the refusal all along." },
                 { t: "It becomes a fact, because you said it before the line.", ok: false, say: "Saying a prediction early does not lock it. The text can still contradict you." }
               ]
+            },
+            {
+              "kind": "log",
+              "label": "Timed reading · Narrative · The Spare Key",
+              "prompt": "Read the passage silently. Record the seconds you used and the words you missed; enter 0 if you missed none. Then answer the comprehension question. Your rate is information, not a prize.",
+              "entries": [
+                {
+                  "id": "timed-spare-key",
+                  "label": "Narrative · The Spare Key",
+                  "type": "narrative",
+                  "passage": "On Friday, Noor found a small brass key on the path outside the community hall. A paper tag was tied to it, but the writing had run in the rain. She took it to the front desk instead of trying it in the hall doors.\n\nThe desk worker checked the lost-property book. There was an entry for a key with a blue tag, reported missing by the music teacher. Noor looked again at the wet tag. A thin blue thread was still tied through its hole.\n\nThe music teacher was setting up chairs in the next room. Noor waited while the desk worker called her over. The teacher smiled when she saw the key and said she had been searching for it since morning.",
+                  "wordCount": 124,
+                  "questions": [
+                    {
+                      "prompt": "What is the most reasonable prediction about what the music teacher will do next?",
+                      "options": [
+                        {
+                          "t": "Take the key and return to preparing the room",
+                          "ok": true,
+                          "say": "The teacher recognizes the key and has been looking for it."
+                        },
+                        {
+                          "t": "Ask Noor to unlock every door in the hall",
+                          "ok": false,
+                          "say": "Nothing suggests the key belongs to every door or that Noor should test it."
+                        },
+                        {
+                          "t": "Throw the key away because the tag is wet",
+                          "ok": false,
+                          "say": "The teacher is relieved to see the key, not ready to discard it."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "okSay": "You completed one timed reading and checked its meaning. The record is useful only beside accuracy and comprehension."
             }
+
           ],
           name: { title: "Prediction (预测)", body: "A prediction is an inference about what may happen later, made from evidence you already have. It is not a wish, and it is not a fact. When the passage continues, the prediction can survive or lose. Update it. Do not treat a lucky guess that ignored the page as a skill, and do not treat a fair prediction that later loses as a foolish one." },
           exit: "You can step forward and admit the step might die. Judging whether a choice was a fair one is a different kind of sentence."
@@ -263,7 +377,7 @@
           title: "“Was that fair?” is not a fact about the cup",
           intro: "Evaluation judges. It does not pretend the text stated the judgment.",
           bridgeTitle: "The refusal is stated. The fairness is yours to argue.",
-          bridge: "He pushes the cup back. That is recall. You may infer he is not thirsty, or not ready. A third question is different: was it fair of her to put him on the spot in front of the others? The text may not say. Your answer is a judgment, and it needs reasons tied to what the characters did. If you call the judgment an inference about the cup, you have mixed the drawers again.",
+          bridge: "Recall, inference, and evaluation answer different questions. “He pushed the cup back” repeats an event: recall. “He may not be ready to drink” explains what the action could mean: inference. “It was unfair to put him on the spot” judges the action: evaluation. An evaluation needs reasons, even when people may disagree about the final judgment. I ask: What happened? What might it mean? What do I think about it, and why? Do not present your judgment as if the story stated it. The reader is allowed to judge, but the reader must take responsibility for the judgment.",
           anchor: "An evaluation gives a judgment and the textual reason for it. It can be disagreed with without misreading the event.",
           eyebrow: "PLAY 06 · A JUDGMENT",
           playTitle: "Which sentence is an evaluation?",
@@ -329,7 +443,7 @@
           title: "The retelling is as long as the passage",
           intro: "Remembering every sentence is not summarizing.",
           bridgeTitle: "Cal repeats the cold hall, the key, the chair, the door, and the cup, and calls it a summary",
-          bridge: "The passage is four sentences: Nell comes to confess about the cup, waits, then tells Cal, and they wash it together. Cal’s “summary” copies all four and adds “Cal is a hero.” It is not shorter in any useful way, and it adds a judgment. A summary has a job the full text also has, done in less space, without new opinions.",
+          bridge: "A summary is a shorter account of the important information in a longer text. It is not a copy with a few words removed, and it is not a place to add your opinion. Imagine the story: Nell arrives to correct a false accusation about a cracked cup, waits before speaking, tells Cal what happened, and then they wash the cup together. A summary keeps that main chain. It leaves out small details that do not change the central account, such as the exact color of the hall. Before writing, ask: What must a reader know to understand what happened? Keep those parts and leave the rest behind.",
           anchor: "Keep what the passage cannot lose. Cut paint. Add nothing.",
           eyebrow: "PLAY 01 · SHORTER",
           playTitle: "Which note is a summary?",
@@ -385,7 +499,7 @@
           title: "The summary forgot the turn",
           intro: "A plot summary has to carry the chain the story organizes, including an open ending if that is how the story stops.",
           bridgeTitle: "“A girl stood in a hall” never reaches the confession",
-          bridge: "You can summarize in general. “Nell stood in a cold hall” is short and adds nothing, and it drops the cracked cup and the false blame. Those events organize this story. A plot summary tells that organizing chain. If the story resolves, the summary includes the resolution. If it stays open, the summary says so. It still is not a speech about how people should live.",
+          bridge: "A plot summary must include the events that make the story turn. “A girl stood in a hall” is short, but it does not tell the reader what happens. In Nell’s story, the cracked cup and the false blame create the problem; her confession changes what Cal believes; washing the cup together shows what happens after the truth is told. Those events form the plot. I would tell them in order, using only enough detail to make the change clear. If the ending resolves the problem, include the resolution. If the story leaves the problem open, say that it remains open.",
           anchor: "If the organizing events are missing, you summarized the setting, not the plot. A missing resolution is not automatically a missing plot.",
           eyebrow: "PLAY 02 · THE TURN STAYS",
           playTitle: "Which note is a plot summary?",
@@ -433,7 +547,7 @@
           title: "The retelling is bigger than the point",
           intro: "Main idea is narrower than a summary of every part, and it is not a rule for living.",
           bridgeTitle: "“They washed a cup” is too small, and “always tell the truth” is too big",
-          bridge: "You can walk the whole plot. Ask what the passage is mainly about, and repeating all the events only proves you remember them. “The hall was cold” is a detail. “People should always tell the truth” is a rule the passage did not have to settle. The main idea is the central point this passage’s parts support.",
+          bridge: "The main idea is the central point that the important parts of a passage work together to support. It is not simply one detail, and it is not a rule you wish the story had taught. “The hall was cold” is one detail. “They washed a cup” is an event, but too small to explain the whole passage. “Everyone must always tell the truth immediately” is too broad; the story does not test the word always or the word immediately. A stronger main idea might be: Nell corrects a false blame even though speaking is difficult. To find it, look across the whole passage and ask what the key events have in common.",
           anchor: "Too small is a detail. Too large is a sermon. The main idea is the point this passage’s parts support.",
           eyebrow: "PLAY 03 · THE HELD POINT",
           playTitle: "Which sentence is the main idea?",
@@ -471,7 +585,7 @@
           title: "The job, and the narrower aim",
           intro: "“What it is about” is not “what it is trying to do to the reader.”",
           bridgeTitle: "A confession story can entertain, and this one is built to make you wait with her",
-          bridge: "The main idea can be “Nell corrects a false blame.” That still does not say whether the passage was built to teach a carpentry fact, to persuade you to buy cups, or to let you feel the wait before a hard sentence. Purpose is the broad job: inform, entertain, persuade, or share an experience. Intent is narrower: the particular effect the choices aim at, such as making you hesitate before you call Cal the careless one. You infer both from the choices. You do not pretend to enter a private mind.",
+          bridge: "A text can have a main idea and a purpose. They are not the same question. The main idea tells what the passage is mainly saying. The purpose tells what kind of job the writer is doing: informing, entertaining, persuading, or sharing an experience. A narrower intention is the effect the writer's choices seem designed to create. Nell's story may entertain by making us wait to hear the confession, while also inviting us to reconsider who was responsible for the cup. We cannot read the writer's private thoughts. We can point to the choices in the passage and explain the effect they create.",
           anchor: "Name the job. Then name the effect the actual choices keep serving. If you cannot point at a choice, you do not have the intent.",
           eyebrow: "PLAY 04 · THE AIM",
           playTitle: "What are these lines paying for?",
@@ -498,7 +612,45 @@
                 { t: "The writer wants you to feel the pause before the confession, so the sentence “It was me” lands as a decision.", ok: true, say: "Author’s intent (作者意图) here means the particular effect recoverable from the choices, not a secret diary. The almost-leaving is a choice that serves the pause. If a later draft cut the pause and started at the speech, this intent would lose its evidence." },
                 { t: "The writer’s private childhood, which you can know without the text.", ok: false, say: "Intent in reading is not mind-reading and not a biography you were not given. If the text does not show the choice, you do not have the intent." }
               ]
+            },
+            {
+              "kind": "log",
+              "label": "Timed reading · Informational · Why the Town Marked the Trail",
+              "prompt": "Read the passage silently. Record the seconds you used and the words you missed; enter 0 if you missed none. Then answer the comprehension question. Your rate is information, not a prize.",
+              "entries": [
+                {
+                  "id": "timed-trail-markers",
+                  "label": "Informational · Why the Town Marked the Trail",
+                  "type": "informational",
+                  "passage": "The town added colored markers to the walking trail after several visitors took the wrong path near the marsh. The markers do not replace the map. They give walkers a quick way to check that they are still on the main route.\n\nBlue markers show the path beside the water. Yellow markers show the short route back to the parking area. At two places, a small sign explains why walkers should stay on the raised path: the ground beside it is soft, and young plants grow there.\n\nThe town's notice is meant to explain the marker system and encourage visitors to use it. It gives practical reasons for the signs. It is not trying to sell a product or tell a story about a lost hiker.",
+                  "wordCount": 126,
+                  "questions": [
+                    {
+                      "prompt": "What is the author's main purpose in this passage?",
+                      "options": [
+                        {
+                          "t": "To explain how the trail markers work and why visitors should follow them",
+                          "ok": true,
+                          "say": "The passage explains the colors, the route, and the reason for staying on the raised path."
+                        },
+                        {
+                          "t": "To persuade readers to buy colored markers for their homes",
+                          "ok": false,
+                          "say": "No product is offered or sold."
+                        },
+                        {
+                          "t": "To tell an adventure story about a lost hiker",
+                          "ok": false,
+                          "say": "No hiker is followed as a character; the passage explains a system."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "okSay": "You completed one timed reading and checked its meaning. The record is useful only beside accuracy and comprehension."
             }
+
           ],
           name: { title: "Purpose (作者目的) and intent (作者意图)", body: "Author’s purpose is the broad job: to inform, to entertain, to persuade, to share an experience, or a combination you can support. Author’s intent, as this course uses it, is the narrower effect the choices aim at — what the writer is trying to get the reader to notice, feel, or reconsider. You infer both from evidence in the text. You do not claim to know private motives the page never cashes. Purpose can be “share an experience” while intent is “make the confession feel costly.” If a choice does not serve the intent you named, drop the intent." },
           exit: "You can say the job and the narrower aim. A lesson that tells you what to do, and an idea about how people work, are still being treated as if they were the main idea."
@@ -510,7 +662,7 @@
           title: "A word, a command, and a sentence the turn pays",
           intro: "Main idea says what this text is about. It does not finish the lesson or the life-idea.",
           bridgeTitle: "“Honesty” cannot choose, and “always confess” may be larger than the turn",
-          bridge: "The main idea is that Nell corrects a false blame. One reader says the theme is “honesty.” That is a topic word, not a sentence. Another says the moral is “you should always confess immediately.” The story pays a slower truth: she does tell, after a wait, and the false blame ends. It does not test “always” or “immediately.” A moral tells you what to do. A theme is an idea about life or people that the work supports. They can be related. They are not the same sentence, and neither is the main idea.",
+          bridge: "A topic, a theme, and a moral are related, but they are not interchangeable. “Honesty” is a topic word: it names the subject. A theme is a complete idea about people or life that the work supports, such as how difficult it can be to correct a false blame. A moral is advice about what someone should do, such as “Tell the truth.” Nell does tell the truth, but she waits and struggles; the story does not prove that every person must confess immediately in every situation. When you name a theme or moral, check the whole story. Do not make the message larger or simpler than the events can support.",
           anchor: "A theme is a sentence the turn pays. A moral is a command. A word is only a topic.",
           eyebrow: "PLAY 05 · THREE SIZES",
           playTitle: "Which sentence can this turn pay?",
@@ -568,7 +720,7 @@
           title: "The question was doing a job you did not name",
           intro: "A right drawer with the wrong question still fails.",
           bridgeTitle: "“What color was the cup?” and “what does the wait do?” are not partners",
-          bridge: "You can answer well and still have answered a different question. Factual questions ask you to recall. Inferential questions ask you to step past the text. Interpretive questions ask what the piece suggests about people, choices, or meaning. Analysis asks how a part works. Evaluation judges. If you treat every question as a hunt for a color, the wait in the hall has nothing to do.",
+          bridge: "Questions can ask you to do different kinds of thinking. “What color was the cup?” asks you to find a stated detail. “Why might Nell wait before speaking?” asks you to infer from her actions. “What does the wait make the reader feel?” asks you to interpret how a part works. “Was Nell right to wait?” asks you to evaluate and give reasons. Before answering, identify the job of the question. A detailed answer can still be wrong if it answers a different question. Find the words that tell you whether to recall, infer, interpret, analyze, or judge.",
           anchor: "Name the question’s job before you answer it.",
           eyebrow: "PLAY 06 · WHICH QUESTION",
           playTitle: "What is this question asking you to do?",
@@ -614,7 +766,7 @@
           title: "The life you bring is not a sentence in the hall",
           intro: "Personal application is allowed. Pretending the text stated it is not.",
           bridgeTitle: "“I would have told at once” is about you",
-          bridge: "The story ends when the false blame ends. A reader says, “So the text says I must tell my friend about the broken ruler tonight, and that this is what my faith requires.” The story never mentioned a ruler, that reader, or a command. You may connect a text to your own choices and to what you believe about right and wrong. That connection is application. It is yours. It is not recall, and it is not the author’s sentence unless the text made that sentence.",
+          bridge: "Application happens when you connect a text to a situation beyond the page. It can be useful, but it must stay separate from what the story actually says. Nell's story is about a cracked cup and a false accusation. You may think about a time you needed to correct a mistake with a friend. That is your application. The story did not mention your friend or tell you exactly what to do tonight. A careful reader can make the connection and still say, “This part is my example, not a fact from the story.” Keep three things clear: what the text says, what you infer from it, and how you choose to use the idea.",
           anchor: "Say “this is what I am taking into my own life.” Do not say “the text stated my life.”",
           eyebrow: "PLAY 07 · YOUR LIFE",
           playTitle: "Where does this sentence belong?",

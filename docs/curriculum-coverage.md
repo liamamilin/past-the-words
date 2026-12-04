@@ -1,6 +1,6 @@
 # Curriculum coverage
 
-This audit uses the printed Grade 5 scope, Language Arts: Reading, pages 95–96 of the larger sequence (the first two pages of the 24-page Reading extract). Statuses:
+This audit uses pages 95–96 of the 2026 Abeka Grade 5 Scope and Sequence PDF, the complete Language Arts: Reading section. Pages 97–98 are Language Arts: Language and page 99 is Penmanship/Creative Writing; those are outside this Reading project. Statuses:
 
 - **Direct** — the learner practices the requirement in a form close to the scope.
 - **Adapted** — the requirement is taught with original text or a changed form, and the change is named.
@@ -15,12 +15,12 @@ A term in source code is not treated as coverage. Locations are the step that fi
 | Requirement | Printed location | Status | Course evidence | Why |
 | --- | --- | --- | --- | --- |
 | Oral reading with comprehension | p.95, Reading Skills Development, first bullet | Adapted | t2 / t2s5 and t2 / t2s6; a second oral reading of a complete story in t23 / t23s1 | The learner reads one short passage aloud twice, then later reads the complete story “The Cup on the Table” aloud twice, and answers a meaning question the page grades. The page does not score volume, poise, expression, or fluency. A person nearby can, and the page says so. |
-| Silent reading with comprehension | p.95, same bullet; p.96 Adventures in Nature timed selections | Adapted | t2 / t2s6 and t23 / t23s1 | Four original silent passages: a short story, a short explanation, the complete story “The Last Bus,” and the article “Why Leaves Change Color.” Each has time, misses, and a meaning question. Rate is not a prize. This is not the commercial set of 25 timed selections. |
+| Silent reading with comprehension | p.95, same bullet; p.96 Adventures in Nature timed selections | Adapted | t2 / t2s6 and t23 / t23s1 | Twenty-five original timed selections now span narrative and informational reading. Each selection has its own comprehension question, time record, and missed-word record. The set is distributed through existing steps rather than placed in one long screen. It is an original course set, not a copy of the commercial selections. |
 | Accuracy | p.95, strive for increasing accuracy | Direct | t1 / t1s2 | The learner has to keep or reject a skipped “not.” Accuracy is matching the page, separate from comprehension. |
 | Fluency | p.95, strive for increasing fluency | Adapted | t2 / t2s3 | Fluency is taught as accuracy + automaticity + prosody, following the EEF reading fluency glossary. A smooth misreading is not called fluent. The learner does not receive an external fluency score. |
 | Phrasing | p.95, phrasing | Direct | t1 / t1s3 | The learner chooses groupings that keep or break the meaning. |
 | Expression | p.95, expression; EEF prosody includes stress and intonation | Adapted | t2 / t2s1 and the oral self-check in t2 / t2s6 | Expression is sentence stress for new information, contrast, or intent, distinct from lexical stress. No one word is required in every context. The aloud self-check is not scored by the page. |
-| Rate / appropriate speed | p.95, appropriate speed; p.96 reading record and best rate for comprehension | Adapted | t2 / t2s4 and t2 / t2s6 | Rate is a measurement that counts only while accuracy and meaning hold. The log stores more than one entry. It is not an ongoing yearly assessment. |
+| Rate / appropriate speed | p.95, appropriate speed; p.96 reading record and best rate for comprehension | Adapted | t2 / t2s4 and t2 / t2s6 | Rate is a measurement that counts only while accuracy and meaning hold. The course now has 25 timed narrative and informational selections, each with a comprehension quiz and a separate time/missed-word record. This matches the printed selection count. It does not yet provide a full-year rate-growth chart or an externally judged reading assessment. |
 | Volume | p.95, volume | Partial | t2 / t2s2; self-check in t2 / t2s6 | The learner can say what fitting volume is. The aloud task asks them to mark whether someone could hear them. The page never measures loudness. Knowing the definition is not control of the voice. |
 | Poise | p.95, poise | Partial | t2 / t2s2 | Poise is defined and judged in someone else’s reading. The learner is not asked to hold a steady reading of their own, and the page could not score that. |
 | Punctuation awareness | p.95, alertness to punctuation | Direct | t1 / t1s4 | The learner uses a mark to tell a report from a question and an address. |
@@ -179,7 +179,7 @@ The five stages and 23 paths are unchanged. Step count is still 115. This round 
 
 ## Complete reading materials
 
-These are original. They sit inside existing steps. A term in a choice is not counted as a complete text.
+Course-written pieces are original. Public-domain works are named and sourced; adaptations are labeled. All readings sit inside existing steps. A term in a choice is not counted as a complete text.
 
 | Piece | Kind | Words | Step | What the learner does with it |
 | --- | --- | --- | --- | --- |
@@ -187,6 +187,8 @@ These are original. They sit inside existing steps. A term in a choice is not co
 | The Last Bus | Narrative | 223 | t8 / t8s5, and silently in t23 / t23s1 | Chooses a theme sentence the ending can pay, against a topic word and a moral. Silent log asks what Jun loses. |
 | Why Leaves Change Color | Informational | 218 | t4 / t4s4, and silently in t23 / t23s1 | Names the cause the article claims for gold leaves, and rejects cold paint and raking. Silent log asks the same explanation. |
 | How a Library Card Works | Informational | 192 | t5 / t5s2 | Says the job is explanation, and notices where the article limits a claim to “many libraries.” |
+| What a Beaver Dam Changes | Informational | 195 | t5 / t5s2 | Traces water-to-pond cause and effect, then keeps both habitat gains and losses visible. |
+| The Bench at Maple Stop | Twelve-chapter realistic fiction | 2,024 | t20 / t20s4 | Reads a continuous story and writes a book response using events across twelve chapters to analyze character change, setting, and evidence. |
 | After Supper | Descriptive | 156 | t5 / t5s1 | Says the paragraph order guides the eye through one room, and that “then” would invent a plot. |
 | Keep the Creek Path Open | Persuasive letter | 155 | t21 / t21s2 | Separates the request, the checkable count, the labeled judgment, and the leap the letter itself refuses. |
 | Porch Light | Poem, three ABAB stanzas | 69 | t18 / t18s2 | Labels the end-rhyme pattern across the whole poem. |
@@ -216,16 +218,32 @@ These were added inside existing steps. They do not add a path or a step. Severa
 | The Blue Thread | Story for foreshadowing | t11 / t11s6 | A hint that is not the ending’s only cause |
 | Eastern monarch migration | Informational, silent | t4 / t4s4 | Cause of the trip; rate is not the prize |
 | Rosa’s graph, as a writing situation | Narrative paragraph | t22 / t22s1 | Acts and a turn, not the word honest |
+| The Three Billy Goats Gruff (classroom retelling) | Norwegian traditional folktale | t13 / t13s2 | Repeated encounters, a changed final response, and source provenance |
+| Who Has Seen the Wind? | Public-domain poem by Christina Rossetti | t18 / t18s1 | Repeated stanza opening and changed images |
+| The Swing | Public-domain poem by Robert Louis Stevenson | t18 / t18s2 | End-rhyme scheme in the first stanza |
+
+## Source notes and rights
+
+- **The Three Billy Goats Gruff:** the classroom version is a new, simplified retelling of a Norwegian traditional tale collected by Peter Christen Asbjørnsen and Jørgen Moe and translated by George Webbe Dasent. The public-domain English collection is *Popular Tales from the Norse*, Project Gutenberg eBook 8933: https://www.gutenberg.org/ebooks/8933
+- **Who Has Seen the Wind?:** Christina Rossetti, public-domain text checked against the Academy of American Poets: https://poets.org/poem/who-has-seen-wind
+- **The Swing:** Robert Louis Stevenson, from *A Child’s Garden of Verses* (1885), public-domain text checked against the Academy of American Poets: https://poets.org/poem/swing
+- **What a Beaver Dam Changes:** an original student-facing summary checked against National Park Service accounts of beaver habitat and dam effects: https://www.nps.gov/mnrr/learn/nature/beaver.htm, https://www.nps.gov/articles/000/acadbeavers.htm, and https://www.nps.gov/articles/000/bdas.htm
+- **The Bench at Maple Stop:** original course fiction written for this reading sequence.
+- **Jane Goodall biographical selection:** original summary checked against the Jane Goodall Institute's timeline and biography: https://janegoodall.org/jgi-timeline/ and https://janegoodall.org/jane-goodalls-story/
 
 ## Content completeness
 
-Not a claim that the course is finished at 100. The page still cannot hear a voice. Most early steps are still short on purpose.
+The previous single score of 86/100 is withdrawn. It mixed objective tracking with course completeness and overstated how close the course was to a finished Grade 5 reading program. The objective table is a coverage index, not evidence that a learner can transfer every skill independently.
 
-| Dimension | Score | Evidence |
+| Completion gate | Current evidence | Status |
 | --- | --- | --- |
-| Knowledge coverage | 25 / 30 | The tracked objectives are taught with a definition, a counterexample, and a task. Plot, theme, cause, description, information, persuasion, poetry, and drama now meet a complete text. Dialect, jargon, hyperbole, idiom, and some point-of-view work are still practiced on short examples. |
-| Reading materials | 20 / 25 | Nine original pieces cover the asked kinds: two stories, two articles, one description, one persuasive letter, two poems, one scene. They are complete short works, not chapters of a book. |
-| Reading practice | 16 / 20 | Those pieces are used for plot, conflict, theme, cause, description, informative purpose, persuasion, rhyme, line break, and drama. Oral reading has the short passage and the full cup story. Silent reading has four passages of two kinds, each with a meaning question. Meter, irony, and point of view are not reapplied to a long text. |
-| Writing | 11 / 15 | Narrative, description, comparison, problem and solution, cause and effect, sequence, chronology, and informative writing each ask for one paragraph of at least five sentences, a line-by-line check, and a revision when a line is unmet. The page does not judge the paragraph. These are not multi-paragraph essays. |
-| Course sequence | 8 / 10 | Still 5 stages, 23 paths, 115 steps, in the same order. New texts sit in the step that needs them. A full story is not in the first oral lesson. The full oral reading of that story is in the last trail. |
-| Total | 80 / 100 | Enough to start at lesson one and meet the core Grade 5 reading jobs on real, short, original texts. Not enough to call the course a full reader or a finished writing program. |
+| Scope alignment | The complete Reading section on pp.95–96 is the target. The separate Language and Penmanship/Creative Writing sections are not part of this project. | Defined |
+| Tracked reading objectives | 133 tracked objectives: 114 Direct, 17 Adapted, 2 Partial. Biblical worldview is an explicit scope exclusion. | Broad coverage; performance still varies |
+| Timed reading | 25 original narrative and informational selections, each with one comprehension quiz and its own time/missed-word record. | Complete for the printed selection count |
+| Short literary library | Stories, nonfiction, a traditional folktale retelling, poems, and a play are present. | Partial; breadth and sustained reading remain limited |
+| Sustained reading | The Bench at Maple Stop is 2,024 words across twelve chapters and ends with a cumulative book-response task. The biographical reading is still a short selection, not a sustained biographical work. | Partially met; sustained fiction is present, sustained biography remains incomplete |
+| Transfer and review | Several concepts recur in later tasks, but many are still practiced mainly once or on short examples. | Incomplete |
+| Oral reading performance | Learners read aloud, but the page cannot independently assess accuracy, fluency, expression, volume, or poise. | Adapted / not externally verified |
+| Open writing | Writing tasks support paragraph drafting and self-checking; the page does not judge writing quality. | Adapted / not externally verified |
+
+**The course is not complete yet.** The 25 timed selections close one explicit gap in the printed scope. The next major content gap is sustained reading: a coherent longer work and a biographical work, followed by chapter-level comprehension and cumulative literary analysis.
