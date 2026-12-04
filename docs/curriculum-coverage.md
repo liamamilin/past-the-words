@@ -1,6 +1,6 @@
 # Curriculum coverage
 
-This audit uses the printed Grade 5 scope, Language Arts: Reading, pages 95–96 of the larger sequence (the first two pages of the 24-page Reading extract). Statuses:
+This audit uses pages 95–96 of the 2026 Abeka Grade 5 Scope and Sequence PDF, the complete Language Arts: Reading section. Pages 97–98 are Language Arts: Language and page 99 is Penmanship/Creative Writing; those are outside this Reading project. Statuses:
 
 - **Direct** — the learner practices the requirement in a form close to the scope.
 - **Adapted** — the requirement is taught with original text or a changed form, and the change is named.
@@ -15,12 +15,12 @@ A term in source code is not treated as coverage. Locations are the step that fi
 | Requirement | Printed location | Status | Course evidence | Why |
 | --- | --- | --- | --- | --- |
 | Oral reading with comprehension | p.95, Reading Skills Development, first bullet | Adapted | t2 / t2s5 and t2 / t2s6; a second oral reading of a complete story in t23 / t23s1 | The learner reads one short passage aloud twice, then later reads the complete story “The Cup on the Table” aloud twice, and answers a meaning question the page grades. The page does not score volume, poise, expression, or fluency. A person nearby can, and the page says so. |
-| Silent reading with comprehension | p.95, same bullet; p.96 Adventures in Nature timed selections | Adapted | t2 / t2s6 and t23 / t23s1 | Four original silent passages: a short story, a short explanation, the complete story “The Last Bus,” and the article “Why Leaves Change Color.” Each has time, misses, and a meaning question. Rate is not a prize. This is not the commercial set of 25 timed selections. |
+| Silent reading with comprehension | p.95, same bullet; p.96 Adventures in Nature timed selections | Adapted | t2 / t2s6 and t23 / t23s1 | Twenty-five original timed selections now span narrative and informational reading. Each selection has its own comprehension question, time record, and missed-word record. The set is distributed through existing steps rather than placed in one long screen. It is an original course set, not a copy of the commercial selections. |
 | Accuracy | p.95, strive for increasing accuracy | Direct | t1 / t1s2 | The learner has to keep or reject a skipped “not.” Accuracy is matching the page, separate from comprehension. |
 | Fluency | p.95, strive for increasing fluency | Adapted | t2 / t2s3 | Fluency is taught as accuracy + automaticity + prosody, following the EEF reading fluency glossary. A smooth misreading is not called fluent. The learner does not receive an external fluency score. |
 | Phrasing | p.95, phrasing | Direct | t1 / t1s3 | The learner chooses groupings that keep or break the meaning. |
 | Expression | p.95, expression; EEF prosody includes stress and intonation | Adapted | t2 / t2s1 and the oral self-check in t2 / t2s6 | Expression is sentence stress for new information, contrast, or intent, distinct from lexical stress. No one word is required in every context. The aloud self-check is not scored by the page. |
-| Rate / appropriate speed | p.95, appropriate speed; p.96 reading record and best rate for comprehension | Adapted | t2 / t2s4 and t2 / t2s6 | Rate is a measurement that counts only while accuracy and meaning hold. The log stores more than one entry. It is not an ongoing yearly assessment. |
+| Rate / appropriate speed | p.95, appropriate speed; p.96 reading record and best rate for comprehension | Adapted | t2 / t2s4 and t2 / t2s6 | Rate is a measurement that counts only while accuracy and meaning hold. The course now has 25 timed narrative and informational selections, each with a comprehension quiz and a separate time/missed-word record. This matches the printed selection count. It does not yet provide a full-year rate-growth chart or an externally judged reading assessment. |
 | Volume | p.95, volume | Partial | t2 / t2s2; self-check in t2 / t2s6 | The learner can say what fitting volume is. The aloud task asks them to mark whether someone could hear them. The page never measures loudness. Knowing the definition is not control of the voice. |
 | Poise | p.95, poise | Partial | t2 / t2s2 | Poise is defined and judged in someone else’s reading. The learner is not asked to hold a steady reading of their own, and the page could not score that. |
 | Punctuation awareness | p.95, alertness to punctuation | Direct | t1 / t1s4 | The learner uses a mark to tell a report from a question and an address. |
@@ -232,13 +232,17 @@ These were added inside existing steps. They do not add a path or a step. Severa
 
 ## Content completeness
 
-Not a claim that the course is finished at 100. The page still cannot hear a voice. Most early steps are still short on purpose.
+The previous single score of 86/100 is withdrawn. It mixed objective tracking with course completeness and overstated how close the course was to a finished Grade 5 reading program. The objective table is a coverage index, not evidence that a learner can transfer every skill independently.
 
-| Dimension | Score | Evidence |
+| Completion gate | Current evidence | Status |
 | --- | --- | --- |
-| Knowledge coverage | 25 / 30 | The tracked objectives are taught with a definition, a counterexample, and a task. Plot, theme, cause, description, information, persuasion, poetry, and drama now meet a complete text. Dialect, jargon, hyperbole, idiom, and some point-of-view work are still practiced on short examples. |
-| Reading materials | 23 / 25 | The library now includes short complete pieces, a three-chapter story, a sourced traditional folktale retelling, two public-domain poems, and several original nonfiction texts. It is broader and longer, but it is not yet a full year of varied reading. |
-| Reading practice | 18 / 20 | Learners use the longer texts for character and setting analysis, traditional-story structure, stanza development, rhyme scheme, and cause-and-effect explanation. The page still does not score oral expression or independently judge open writing. |
-| Writing | 12 / 15 | The new multi-chapter story and beaver article add evidence-based paragraph work. Writing remains mostly single-paragraph transfer, not a sustained multi-paragraph composition program. |
-| Course sequence | 8 / 10 | Still 5 stages, 23 paths, 115 steps, in the same order. New texts sit inside existing steps; no path or step has been added. |
-| Total | 86 / 100 | The course now has a more substantial reading library, including one complete multi-chapter story and attributed public-domain works. It is still not a full Grade 5 reader or a finished writing program. |
+| Scope alignment | The complete Reading section on pp.95–96 is the target. The separate Language and Penmanship/Creative Writing sections are not part of this project. | Defined |
+| Tracked reading objectives | 133 tracked objectives: 114 Direct, 17 Adapted, 2 Partial. Biblical worldview is an explicit scope exclusion. | Broad coverage; performance still varies |
+| Timed reading | 25 original narrative and informational selections, each with one comprehension quiz and its own time/missed-word record. | Complete for the printed selection count |
+| Short literary library | Stories, nonfiction, a traditional folktale retelling, poems, and a play are present. | Partial; breadth and sustained reading remain limited |
+| Sustained reading | The longest original story is 685 words across three chapters. | Incomplete; no substantial continuous novel or biographical novel yet |
+| Transfer and review | Several concepts recur in later tasks, but many are still practiced mainly once or on short examples. | Incomplete |
+| Oral reading performance | Learners read aloud, but the page cannot independently assess accuracy, fluency, expression, volume, or poise. | Adapted / not externally verified |
+| Open writing | Writing tasks support paragraph drafting and self-checking; the page does not judge writing quality. | Adapted / not externally verified |
+
+**The course is not complete yet.** The 25 timed selections close one explicit gap in the printed scope. The next major content gap is sustained reading: a coherent longer work and a biographical work, followed by chapter-level comprehension and cumulative literary analysis.
