@@ -455,3 +455,34 @@ test("a finished trail does not open a trail beyond the next question", () => {
   assert.equal(opened.trail, 2);
   assert.equal(opened.phase, "play");
 });
+
+
+test("the extended reading library includes long and attributed complete texts", () => {
+  function passageText(id) {
+    const step = stepById(id);
+    assert.ok(step, "missing step " + id);
+    return step.tasks.flatMap(function (task) {
+      return (task.passages || []).map(function (passage) {
+        return (passage.h || "") + "\n" + (passage.t || "");
+      });
+    }).join("\n");
+  }
+
+  const beavers = passageText("t5s2");
+  assert.match(beavers, /What a Beaver Dam Changes/);
+  assert.match(beavers, /effects depend on the stream/);
+
+  const folktale = passageText("t13s2");
+  assert.match(folktale, /The Three Billy Goats Gruff/);
+  assert.match(folktale, /Asbjørnsen and Jørgen Moe/);
+  assert.match(folktale, /George Webbe Dasent/);
+
+  assert.match(passageText("t18s1"), /Who Has Seen the Wind\\?/);
+  assert.match(passageText("t18s2"), /The Swing — Robert Louis Stevenson/);
+
+  const longStory = passageText("t20s4");
+  assert.match(longStory, /Chapter One: Sandpaper/);
+  assert.match(longStory, /Chapter Two: The Rain/);
+  assert.match(longStory, /Chapter Three: The Strip/);
+  assert.ok(logic.wordCount(longStory) > 500, "the multi-chapter story should exceed 500 words");
+});
