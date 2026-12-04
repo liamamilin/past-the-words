@@ -250,7 +250,45 @@
               ],
               reference: "Irena walks to Hull House, helps Pavel free a torn kite, and does not tell her mother about the fence. Hull House on Halsted Street, opened in 1889 by Jane Addams and Ellen Gates Starr, is the kind of fact a record can check. Irena, Pavel, and the kite are invented. The story is historical fiction because the house is borrowed from history and the Saturday is made.",
               okSay: "The house and the founders are the frame. The kite and the fence are the invented rooms. Your paragraph can choose other true details from the story. The page did not grade it."
+            },
+            {
+              "kind": "log",
+              "label": "Timed reading · Narrative · The Telegraph Runner",
+              "prompt": "Read the passage silently. Record the seconds you used and the words you missed; enter 0 if you missed none. Then answer the comprehension question. Your rate is information, not a prize.",
+              "entries": [
+                {
+                  "id": "timed-telegraph-runner",
+                  "label": "Narrative · The Telegraph Runner",
+                  "type": "narrative",
+                  "passage": "In 1890, a message arrived at the railway office just before the afternoon train. The telegraph operator read it twice, then wrote the words on a narrow sheet of paper. The message said that a bridge farther north had been closed after a flood.\n\nTwelve-year-old Ellis was waiting outside with a parcel for the station master. The operator called him in and asked him to carry the notice to the road crew before they reached the bridge. Ellis tucked the paper inside his coat and ran.\n\nAt the first bend, he met a cart moving toward the river road. He waved the driver down and showed him the notice. The cart turned toward town. Ellis kept running until he found the crew. The train was delayed, but the warning reached the people who needed it.",
+                  "wordCount": 135,
+                  "questions": [
+                    {
+                      "prompt": "Which detail places this story in a historical setting?",
+                      "options": [
+                        {
+                          "t": "The telegraph operator writes a message on a narrow sheet of paper",
+                          "ok": true,
+                          "say": "The telegraph office and its message delivery are details of the period shown."
+                        },
+                        {
+                          "t": "Ellis carries a parcel for the station master",
+                          "ok": false,
+                          "say": "A parcel could be carried in many time periods."
+                        },
+                        {
+                          "t": "The road crew receives a warning about a flood",
+                          "ok": false,
+                          "say": "The event itself is not unique to the historical period."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "okSay": "You completed one timed reading and checked its meaning. The record is useful only beside accuracy and comprehension."
             }
+
           ],
           name: { title: "Historical fiction (历史小说)", body: "Historical fiction is fiction set in a real past. The frame — dates, public events, places a record could check — is borrowed from history. The private scenes, dialogue, and inner lives are invented or imagined beyond the record. It is not a history article. It is not fantasy unless the story also breaks ordinary cause. It is not a legend, which is a traditional tale a community keeps, not a modern writer’s invented kitchen inside a researched year. A biographical novel is the cousin that invents private scenes in one real person’s life rather than in a public event; the next trail sorts biography, autobiography, and that novel by who holds the pen. Read the frame and the rooms with different amounts of trust." },
           exit: "You can tell a made-up world from a claim about a real one, and a feeling from a fact. You cannot yet say which kind of story you are in when the kind is a life, a traditional tale, a puzzle, or a second meaning."
@@ -335,7 +373,45 @@
               ],
               reference: "Jemison was born on October 17, 1956, in Decatur, Alabama, and she flew on Endeavour for STS-47 from September 12 to 20, 1992. Those are facts a public record can check. The biography does not include her family conversation on launch morning, so I will not invent it. The Irena paragraph is a practice autobiography: a made person speaking about her own life. It is not Jemison’s memoir, and it is not a biography written by someone else.",
               okSay: "The dates and the flight are the record. The Irena voice is a different promise, and it says so. Your facts can be others from the same account. The page did not grade the paragraph."
+            },
+            {
+              "kind": "log",
+              "label": "Timed reading · Informational · Jane Goodall's Field Notes",
+              "prompt": "Read the passage silently. Record the seconds you used and the words you missed; enter 0 if you missed none. Then answer the comprehension question. Your rate is information, not a prize.",
+              "entries": [
+                {
+                  "id": "timed-jane-goodall",
+                  "label": "Informational · Jane Goodall's Field Notes",
+                  "type": "informational",
+                  "passage": "Jane Goodall was born in London in 1934. As a child, she was curious about animals and hoped to study them in the wild. In 1960, she began observing chimpanzees in what is now Gombe National Park in Tanzania.\n\nGoodall watched the animals carefully and recorded what they did. She observed chimpanzees making and using tools to reach food. This finding challenged the idea that toolmaking belonged only to humans. She later earned a doctorate in ethology, the study of animal behavior, from the University of Cambridge.\n\nIn 1977, the Jane Goodall Institute was founded to continue work inspired by her research. Her career joined close observation with public efforts to protect animals and their habitats.\n\nSource note: This original summary uses biographical information published by the Jane Goodall Institute.",
+                  "wordCount": 130,
+                  "questions": [
+                    {
+                      "prompt": "What made Goodall's observations important to the study of chimpanzees?",
+                      "options": [
+                        {
+                          "t": "She recorded chimpanzees making and using tools",
+                          "ok": true,
+                          "say": "The passage says this challenged an earlier idea about toolmaking."
+                        },
+                        {
+                          "t": "She trained chimpanzees to write field notes",
+                          "ok": false,
+                          "say": "The notes were Goodall's records of what she observed."
+                        },
+                        {
+                          "t": "She began her research in London in 1934",
+                          "ok": false,
+                          "say": "She was born in London in 1934; the chimpanzee research began in 1960 in Tanzania."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "okSay": "You completed one timed reading and checked its meaning. The record is useful only beside accuracy and comprehension."
             }
+
           ],
           name: { title: "Biography and autobiography (传记与自传)", body: "A biography is an account of a real person’s life written by someone else. An autobiography is an account of the writer’s own life. Both claim a real person. A biographical novel, or biographical fiction, uses a real life and invents scenes, dialogue, or thoughts the record does not hold. Compare them by the promise, not by the fact that a life appears. Memory in an autobiography can be shaky and still be autobiography. Hidden invention in a biography is a cheat of that kind." },
           exit: "You can sort lives. A story nobody owns, passed along in a community, is not any of these three."
