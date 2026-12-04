@@ -53,6 +53,24 @@
                 { t: "She nudges the empty cup an inch toward him.", ok: false, say: "The cup is still his to take. Your reading survives. Pick the line that kills it, not the line that agrees." },
                 { t: "The hall was cold.", ok: false, say: "The cold does not touch who may drink. A new detail is not a defeat unless it contradicts the claim." }
               ]
+            },
+            {
+              kind: "write",
+              label: "Point at the article",
+              minWords: 40,
+              prompt: "Open response, not a choice. Claim: the library card identifies the borrower, and the library system keeps the record of loans and due dates. In one paragraph, state that claim and point to details in the article that support it. Do not copy the article. The page cannot score this paragraph. You check the lines yourself, revise any line you mark unmet, and then look at one possible answer.",
+              passages: [
+                { h: "How a Library Card Works", t: "A library card shows the library who the borrower is. It is an identification card, not a list of books. When you check a book out, the library’s system records your name, that book’s title, and the due date. The card identifies you. The system keeps the loans. The due date is the day the book is supposed to come back, because someone else may be waiting." }
+              ],
+              rubric: [
+                "You state the claim in your own words.",
+                "You point to specific details from the article, such as the card showing who the borrower is, or the system recording the title and the due date.",
+                "Those details actually support the claim.",
+                "You do not add a fact the article does not give.",
+                "The sentences make one paragraph, and they are not a copy of the article."
+              ],
+              reference: "The library card identifies the borrower, and it is not the list of books. The article says the card shows who the borrower is. It also says the library’s system records the name, the title, and the due date. Those sentences support the claim that the card and the record do different jobs. The card does not, by itself, store which books are out.",
+              okSay: "One possible paragraph points at the card and at the system’s record. Yours can use other sentences from the article, as long as they support the same claim. The page did not grade the writing."
             }
           ],
           name: { title: "Textual evidence (文本依据)", body: "Textual evidence is the piece of the passage you can point at to support a claim. A reading without a piece is a preference. A strong reading can also say what would defeat it. “The structure is narrative” does not, by itself, support a claim about what the character is offering. Point at the words that do that work." },
@@ -92,6 +110,24 @@
                 { t: "An inference. It steps from the offer to a reading of what she is doing, and a later refusal would kill it.", ok: true, say: "Inference uses evidence to go beyond what is stated. It must be able to lose. If no possible sentence could defeat it, you have left inference and entered a slogan." },
                 { t: "A fact about all sisters, because Nell is a sister.", ok: false, say: "The passage did not say she is every sister, and it did not offer a fact about sisters. You jumped the text entirely." }
               ]
+            },
+            {
+              kind: "write",
+              label: "Step past the room",
+              minWords: 40,
+              prompt: "Open response, not a choice. Read “After Supper.” Draw one inference the description does not say outright, and explain which details it comes from. Stay with this room. Do not invent the person’s whole life. The page cannot score this paragraph. Check the lines yourself, revise any line you mark unmet, and then look at one possible answer.",
+              passages: [
+                { h: "After Supper", t: "The kitchen still held the heat of the oven. A square of late light lay on the floorboards and stopped at the table leg, as if it had decided not to climb. The air smelled of bread crust and the metal of the sink.\n\nOn the table, a blue cup sat in a ring of water. The crack in its side caught the light in a thin bright line. A damp towel was folded once and left crooked, one corner dripping onto the chair. The drip was slow. It darkened one corner of the towel and spotted the chair.\n\nFrom the hall came the tick of the cooling stove and the wool smell of a coat on the hook. The coat held the shape of someone’s shoulders. No one was in it. The room was a picture of what had just been used: heat, water, bread, a cracked cup, and the quiet after the water stopped running." }
+              ],
+              rubric: [
+                "You state an inference the description does not say outright.",
+                "You name the details that lead you there.",
+                "You do not turn one room into a whole life story.",
+                "You can say what later sentence would make the inference fail.",
+                "The sentences make one paragraph."
+              ],
+              reference: "Someone was in this kitchen not long ago. The oven’s heat is still in the room, and the towel is still dripping onto the chair. The coat on the hook still holds the shape of a person’s shoulders. The passage never says a person just left. Those details are the basis for the inference. It would fail if the next line said the room had been empty all day.",
+              okSay: "One possible inference is that someone has just left. Another careful inference could use different details from the same room. The page did not grade the paragraph."
             }
           ],
           name: { title: "Recall and inference (复述与推断)", body: "Recall answers from what the text states. You can point at it. An inference is a conclusion you draw from evidence, past what the text states outright. A strong inference fits the evidence and can still lose if a later line contradicts it. Do not call an inference a quote. Do not call a quote an inference just because you thought while reading it. Comprehension questions use both, and they are graded differently: one by pointing, one by the fit of the step." },
@@ -319,6 +355,24 @@
                 { t: "Hinges are beautiful when old.", ok: false, say: "You added an opinion and dropped the explanation. That is not a summary of this passage." },
                 { t: "Nell oiled a hinge once.", ok: false, say: "Nell is not in the passage. A summary does not import a character from another lesson." }
               ]
+            },
+            {
+              kind: "write",
+              label: "Retell the article",
+              minWords: 40,
+              prompt: "Open response, not a choice. Summarize “Why Leaves Change Color” in one paragraph of your own words. Keep the causes that matter. Leave out details that do not change the explanation. Do not copy sentences from the article, and do not add a moral. The page cannot score this paragraph. Check the lines yourself, revise any line you mark unmet, and then look at one possible answer.",
+              passages: [
+                { h: "Why Leaves Change Color", t: "In summer a green leaf is busy. It makes food from sunlight, water, and air. The green comes from chlorophyll, the substance that catches the light. Other colors are in the leaf too, but the green covers them.\n\nWhen days grow shorter in autumn, the tree gets a signal that winter is coming. It stops replacing chlorophyll. The green fades. Yellow and orange colors that were already in the leaf, called carotenoids, can then be seen. That is why many leaves turn gold.\n\nRed is different, and not every tree makes it. In some species the leaf makes a new red pigment in autumn. That pigment is called anthocyanin. Bright days and cool nights that are not a hard freeze help, because sugars stay in the leaf. Cold alone does not paint a leaf red.\n\nBrown is a later change, and it is not the same in every tree. As a leaf dies, its cells break down. Compounds called tannins, and what remains of the other pigments, can turn the leaf tan or brown. Raking does not cause the color. The change happens on the tree, before the leaf lets go." }
+              ],
+              rubric: [
+                "You retell the explanation in your own words.",
+                "You keep why many leaves turn gold, and you do not say cold paint is the cause.",
+                "You do not copy long stretches of the article.",
+                "You do not add a lesson about how people should live.",
+                "The sentences make one shorter paragraph."
+              ],
+              reference: "Many leaves turn gold because green chlorophyll fades and yellow and orange pigments were already in the leaf. Some trees also make a red pigment in autumn, but not every tree does. Brown comes later, when the leaf’s cells break down and tannins show. Cold weather alone does not dye the leaf, and raking is not the cause. The color changes on the tree before the leaf falls.",
+              okSay: "One possible summary keeps the gold, the red, and the brown, and it drops the dark-box example. Yours can choose different details, as long as it is shorter than the article and still true to it. The page did not grade the paragraph."
             }
           ],
           name: { title: "Summary (概要)", body: "A summary is a shorter account of what matters in the passage. It keeps the important events or the important explanation, drops details that do not change the point, and does not add new opinions or outside facts. A copy is not a summary. A moral is not a summary. A summary of an informative text summarizes the explanation. A summary of a story summarizes what happened, which is the next distinction." },

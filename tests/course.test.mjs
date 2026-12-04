@@ -392,6 +392,57 @@ test("coverage table matches the first teaching step", () => {
   });
 });
 
+function completeSentences(text) {
+  const parts = String(text || "").match(/[^.!?]+[.!?]+/g) || [];
+  return parts.filter(function (part) { return part.trim().length > 0; }).length;
+}
+
+function stepById(id) {
+  for (const trail of trails) {
+    for (const step of trail.steps) {
+      if (step.id === id) return step;
+    }
+  }
+  return null;
+}
+
+test("the seven writing samples are single paragraphs that meet the assignment", () => {
+  const ids = ["t6s4", "t22s1", "t22s2", "t22s3", "t22s4", "t22s5", "t22s6"];
+  ids.forEach(function (id) {
+    const step = stepById(id);
+    const task = step && step.tasks.find(function (item) { return item.kind === "write"; });
+    assert.ok(task, id);
+    assert.ok(logic.wordCount(task.reference) >= 40, id + " sample is under 40 words");
+    assert.ok(completeSentences(task.reference) >= 5, id + " sample has fewer than five sentences");
+    assert.equal(/\n/.test(task.reference), false, id + " sample is more than one paragraph");
+  });
+  const order = stepById("t22s5").tasks.find(function (item) { return item.kind === "write"; });
+  assert.match(order.reference, /^Wash the apples/);
+  assert.doesNotMatch(order.reference, /diary|power failed|at 8|at 9|at 10/i);
+  assert.doesNotMatch(order.reference, /\b(she|he) (washed|ate|baked)\b/i);
+});
+
+test("the free-verse review uses the poem from the first lesson", () => {
+  function poem(id) {
+    const step = stepById(id);
+    const task = step.tasks.find(function (item) { return item.lines && item.lines.indexOf("his true name") !== -1; });
+    return task.lines;
+  }
+  assert.deepEqual(poem("t23s2"), poem("t19s1"));
+  assert.equal(poem("t23s2").filter(function (line) { return line === "a cold fish"; }).length, 1);
+});
+
+test("path count, step count, and step ids stay fixed", () => {
+  assert.equal(trails.length, 23);
+  const ids = [];
+  trails.forEach(function (trail) {
+    trail.steps.forEach(function (step) { ids.push(step.id); });
+  });
+  assert.equal(ids.length, 115);
+  assert.equal(new Set(ids).size, 115);
+  assert.deepEqual(ids, ["t1s1","t1s2","t1s3","t1s4","t2s1","t2s2","t2s3","t2s4","t2s5","t2s6","t3s1","t3s2","t3s3","t3s4","t4s1","t4s2","t4s3","t4s4","t4s5","t5s1","t5s2","t5s3","t5s4","t5s5","t6s1","t6s2","t6s3","t6s4","t7s1","t7s2","t7s3","t7s4","t7s5","t7s6","t8s1","t8s2","t8s3","t8s4","t8s5","t8s6","t8s7","t9s1","t9s2","t9s3","t9s4","t9s5","t9s6","t10s1","t10s2","t10s3","t10s4","t10s5","t10s6","t11s1","t11s2","t11s3","t11s4","t11s5","t11s6","t12s1","t12s2","t12s3","t12s4","t12s5","t13s1","t13s2","t13s3","t13s4","t13s5","t13s6","t14s1","t14s2","t14s3","t15s1","t15s2","t15s3","t15s4","t15s5","t16s1","t16s2","t16s3","t16s4","t16s5","t16s6","t17s1","t17s2","t17s3","t18s1","t18s2","t18s3","t18s4","t18s5","t19s1","t19s2","t19s3","t19s4","t20s1","t20s2","t20s3","t20s4","t21s1","t21s2","t21s3","t21s4","t21s5","t21s6","t22s1","t22s2","t22s3","t22s4","t22s5","t22s6","t23s1","t23s2","t23s3"]);
+});
+
 test("a finished trail does not open a trail beyond the next question", () => {
   let state = logic.freshState();
   state.unlocked = 2;

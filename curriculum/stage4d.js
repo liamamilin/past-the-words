@@ -665,14 +665,14 @@
                 "than one dry path of brick.",
                 "",
                 "A coat was on the chair.",
-                "Its sleeves were cold and wet.",
-                "The light stayed with her there",
-                "until the cat was let."
+                "The wool was cold and wet.",
+                "She kept the porch light there",
+                "and would not leave it yet."
               ],
               prompt: "What is the rhyme scheme of the line-ends, stanza after stanza?",
               options: [
                 { t: "AABB. The first two lines rhyme, then the next two.", ok: false, say: "Day rhymes with say, not with light. Light rhymes with sight. The pairs are alternating. You labeled a couplet pattern the ends do not have." },
-                { t: "ABAB. Day/say and light/sight, then door/more and tick/brick, then chair/there and wet/let.", ok: true, say: "Rhyme scheme (韵式) is the pattern of end rhymes. Same ending sound, same letter, in order. Each stanza alternates: A B A B. Exact rhyme means the ending sounds match. The poem is about waiting, and the topic is not what makes the pattern." },
+                { t: "ABAB. Day/say and light/sight, then door/more and tick/brick, then chair/there and wet/yet.", ok: true, say: "Rhyme scheme (韵式) is the pattern of end rhymes. Same ending sound, same letter, in order. Each stanza alternates: A B A B. Exact rhyme means the ending sounds match. The poem is about waiting, and the topic is not what makes the pattern." },
                 { t: "No rhyme. The lines are about waiting, and topics are not sounds.", ok: false, say: "The topic is not the rhyme. The sounds at the ends match in pairs. You refused the ear." }
               ]
             },

@@ -193,7 +193,7 @@ These are original. They sit inside existing steps. A term in a choice is not co
 | his true name | Free-verse poem | short complete piece | t19 / t19s1 | Says what the break after “name” does inside the longer poem. |
 | Kitchen confession | One-scene play | 113 | t14 / t14s1 | Reads cast, dialogue, and directions, and does not speak the directions. |
 
-Facts in the leaf article follow the ordinary account: chlorophyll, carotenoids already in the leaf, red from autumn chemistry plus light and cool nights, cold alone not a dye, brown as breakdown. The library article says “many” and “usually” where local rules differ. It does not invent one town’s fee schedule.
+Facts in the leaf article follow the U.S. Forest Service account of fall color and the Minnesota DNR account of tannins: chlorophyll masks other pigments; carotenoids already in the leaf show as yellow and orange when chlorophyll declines; anthocyanins are made in autumn in some species; brown involves cell breakdown and tannins, and not every tree follows the same path. Cold alone is not a dye. The library article separates the card, which identifies the borrower, from the system, which records loans and due dates. It says “many” and “usually” where local rules differ.
 
 ## Content completeness
 

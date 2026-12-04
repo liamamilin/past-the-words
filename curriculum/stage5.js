@@ -531,7 +531,7 @@
                 "The cup or the blame is specific enough to picture.",
                 "The sentences make one paragraph about this situation."
               ],
-              reference: "Nell kept the cracked cup in her sleeve while Cal blamed himself. She stood in the doorway. Then she set the cup on the table and said, “It was me.”",
+              reference: "Nell had cracked the cup that morning, and she hid it in her sleeve while Cal blamed himself. She stood in the doorway for a long time and did not speak. Cal waited at the table with his hands flat. Then she set the cracked cup down and said it was her fault. Cal looked up, and the false blame ended when they washed the cup together.",
               okSay: "The draft has to carry acts. The reference shows one way to do the delay and the telling without handing the reader an adjective instead of a scene."
             },
             {
@@ -574,7 +574,7 @@
                 "A small action or change may serve the picture. A confession sequence would make narrative the main job.",
                 "The sentences make one paragraph about this place."
               ],
-              reference: "The hall was cold. The lamp faded, and the coat on the chair still held the shape of her shoulders. Steam from the cracked cup’s rim thinned in the air.",
+              reference: "The kitchen was still warm from the oven, and a square of late light stopped at the table leg. The air smelled of bread crust and of the cold metal sink. A blue cup sat in a ring of water, and the crack in its side caught a thin bright line. A damp towel dripped slowly onto the wooden chair. From the hall came the tick of the cooling stove and the wool smell of an empty coat.",
               okSay: "A description lets someone sense the room. The reference includes a fading lamp and thinning steam, and the main job stays the place. Yours can be another room. A confession sequence would be a different job."
             },
             {
@@ -618,7 +618,7 @@
                 "Any likeness, if you included one, is actually shared.",
                 "The sentences make one paragraph about these two woods."
               ],
-              reference: "Oak and pine can both be made into doors. Oak keeps a room’s heat in longer. Pine lets air and heat pass more easily, so the room breathes and also chills.",
+              reference: "Oak and pine can both be cut into door wood, and both can hang on the same kind of hinge. Oak is denser, so it keeps a room’s heat in for longer. Pine lets more air and heat pass, so the room cools faster. Oak also feels heavier when you lift a plank. Pine is lighter to carry, but it dents more easily if a cart hits the door.",
               okSay: "Both names and a difference are the slots. The reference fills them one way. Your sentences may use other true contrasts, and they still have to keep both woods."
             },
             {
@@ -662,7 +662,7 @@
                 "You did not switch into a story about a different errand.",
                 "The sentences make one paragraph about this cause."
               ],
-              reference: "Priya’s card was blocked because she still owed a forty-cent fine. She had only thirty cents, so the desk would not check the book out tonight.",
+              reference: "Priya cannot take the book home tonight because her library card is blocked. The card is blocked because she still owes a forty-cent fine. She has only thirty cents in her pocket, so she cannot pay the whole fine. The desk will not check a book out while that record stays open. She leaves without the book, and nobody pays the fine in this account.",
               okSay: "Cause and result, no rescue. If your draft secretly paid the fine, it became the other structure. The reference keeps the block in place."
             },
             {
@@ -705,7 +705,7 @@
                 "Apples are actually in the paragraph.",
                 "The sentences make one paragraph in one order."
               ],
-              reference: "Wash the apples. Slice them thin. Bake them until they are soft. — Directions. A diary would instead say: At 8 she washed apples. At 9 the power failed. At 10 she ate one raw.",
+              reference: "Wash the apples under cool water until the skins are clean. Cut out the cores, and then slice the apples thin so they cook evenly. Spread the slices in one layer in a shallow pan. Bake them until they are soft and the edges turn a little gold. Let the pan cool for a few minutes before anyone eats the apples.",
               okSay: "The reference shows both shapes so you can see which one you approached. Your draft was asked to be only one of them."
             },
             {
@@ -748,7 +748,7 @@
                 "The sentences inform. They do not become a story about Nell.",
                 "The sentences make one paragraph from the notes."
               ],
-              reference: "A hinge has two leaves joined by a pin. One leaf is fixed to the frame and the other to the door. The pin lets those leaves swing, so the door can open and close.",
+              reference: "A hinge is a small metal piece that lets a door swing. It has two flat leaves and a pin that joins them. One leaf is screwed to the door frame, and the other leaf is screwed to the door. The pin lets the two leaves turn against each other. Because the leaves can turn, the door can open and close without leaving the frame.",
               okSay: "The reference stays inside the notes. Your wording can differ. A singing hinge or a grandmother would be a new, unsupported claim."
             },
             {
@@ -821,7 +821,7 @@
               kind: "oral",
               label: "Read a whole story aloud",
               prompt: "Read “The Cup on the Table” aloud, twice. The timer only checks that you stayed with the words for at least fifty seconds. It does not grade volume, poise, expression, or fluency. If you can, also read it once to another person. Their ear is a check this page cannot do. A microphone, if you turn one on, is still only a rough mirror.",
-              passage: "Wednesday evening, Nell stood in the cold hall with the cracked cup in her sleeve. She had knocked it off the shelf that morning. The crack ran from the rim to the foot. Cal had been in the kitchen, and he thought his elbow had done it.\n\nA dog barked once in the lane and went quiet. Nell did not go to the door. She watched the lamp flicker over the table, where Cal sat with his hands flat, waiting for her to say he could stop apologizing.\n\nThe west bridge was the long way home, and its rail was green, but Nell was already inside. The green paint had nothing to do with the cup. What held her was the lie she had not corrected. If she stayed quiet, Cal would keep a blame that was not his. If she spoke, she would have to hear it out loud.\n\nShe set the cup on the table. “It was me,” she said. The lamp flickered again, and neither of them looked at it. Cal’s hands opened. They washed the cup together at the sink. The crack was still there. The false blame was not.",
+              passage: "Wednesday evening, Nell stood in the cold hall with the cracked cup in her sleeve. She had knocked it off the shelf that morning. The crack ran from the rim to the foot. Cal had been in the kitchen, and he thought his elbow had done it.\n\nA dog barked once in the lane and went quiet. Nell did not go to the door. She watched the lamp flicker over the table, where Cal sat with his hands flat, waiting for her to say he could stop apologizing.\n\nThe west bridge was the long way home, and its rail was still green from the summer’s paint. Nell was already inside. What held her was the lie she had not corrected. If she stayed quiet, Cal would keep a blame that was not his. If she spoke, she would have to hear it out loud.\n\nShe set the cup on the table. “It was me,” she said. The lamp flickered again, and neither of them looked at it. Cal’s hands opened. They washed the cup together at the sink. The crack was still there. The false blame was not.",
               minSeconds: 50,
               repeats: 2,
               checks: [
@@ -871,8 +871,8 @@
                 {
                   id: "leaves",
                   label: "An explanation",
-                  wordCount: 193,
-                  passage: "In summer a green leaf is busy. It makes food from sunlight, water, and air. The green comes from chlorophyll, the substance that catches the light. Other colors are in the leaf too, but the green covers them.\n\nWhen days grow shorter in autumn, the tree gets a signal that winter is coming. It stops replacing chlorophyll. The green fades. Yellow and orange colors that were already in the leaf, called carotenoids, can then be seen. That is why many leaves turn gold.\n\nRed is a little different. Some trees make a new red substance in autumn if the days are bright and the nights are cool. The red is not paint from the cold. Cold alone does not color a leaf. A leaf kept in a dark box will not turn red just because the air is chilly. Light, the loss of chlorophyll, and the tree’s own chemistry do the work.\n\nA brown leaf is usually a leaf that has dried. The bright colors have broken down, and what remains is waste. Raking those leaves does not cause the color change. The change happens on the tree, before the leaf lets go.",
+                  wordCount: 218,
+                  passage: "In summer a green leaf is busy. It makes food from sunlight, water, and air. The green comes from chlorophyll, the substance that catches the light. Other colors are in the leaf too, but the green covers them.\n\nWhen days grow shorter in autumn, the tree gets a signal that winter is coming. It stops replacing chlorophyll. The green fades. Yellow and orange colors that were already in the leaf, called carotenoids, can then be seen. That is why many leaves turn gold.\n\nRed is different, and not every tree makes it. In some species the leaf makes a new red pigment in autumn. That pigment is called anthocyanin. Bright days and cool nights that are not a hard freeze help, because sugars stay in the leaf. Cold alone does not paint a leaf red. A leaf kept in a dark box will not turn red just because the air is chilly.\n\nBrown is a later change, and it is not the same in every tree. As a leaf dies, its cells break down. Compounds called tannins, and what remains of the other pigments, can turn the leaf tan or brown. Oaks often brown this way. Brown is not leftover trash. Raking does not cause the color. The change happens on the tree, before the leaf lets go.",
                   questions: [
                     {
                       prompt: "According to the article, why do many leaves look gold?",
@@ -898,21 +898,21 @@
           title: "The line break is not a typo, and the fish is not dinner",
           intro: "You do not need a new poetry unit. You need the tests on a short piece.",
           bridgeTitle: "If you pull “refused” up into the first line, the silence moves",
-          bridge: "his true name / is refused / the key in his hand / a cold fish / the key in his hand / a cold fish. You know these devices. The question is whether you use them. Is the break doing work? Is “cold fish” literal? What is the repetition pressing? A limerick test would be the wrong tool. A five-stage plot would be the wrong tool. Bring the tools that fit the piece in front of you.",
+          bridge: "This is the same poem from the free-verse lesson, not a revision. his true name / is refused / not by a shout / by the quiet / after the gate / clicks / the key in his hand / a cold fish / he does not / throw it. You know these devices. The question is whether you use the ones this poem actually has. Is the break doing work? Is “cold fish” literal? Does the image return, or only appear once? A limerick test would be the wrong tool. A five-stage plot would be the wrong tool.",
           anchor: "Name the device you can test. Refuse the device that does not fit.",
-          eyebrow: "PLAY 02 · FOUR LINES AND A REPEAT",
+          eyebrow: "PLAY 02 · THE SAME POEM",
           playTitle: "What is this poem using?",
           playLead: "Do not call it blank verse unless you can count a steady meter and show the missing rhyme as a pair.",
-          focus: "The repeated pair is not an accident until you have a reason to think it is.",
+          focus: "A device has to be in this poem. Do not import a repeat from a different draft.",
           next: "Continue",
           tasks: [
             {
               kind: "choice",
-              lines: ["his true name", "is refused", "", "the key in his hand", "a cold fish", "", "the key in his hand", "a cold fish"],
-              prompt: "Which description fits?",
+              lines: ["his true name", "is refused", "", "not by a shout", "by the quiet", "after the gate", "clicks", "", "the key in his hand", "a cold fish", "", "he does not", "throw it"],
+              prompt: "Which description fits this same poem?",
               options: [
-                { t: "A limerick, because it is a poem and it repeats.", ok: false, say: "No AABBA, no 3-3-2-2-3, no five-line snap. Repetition is not a limerick. You brought a box the poem does not sit in." },
-                { t: "Free-verse line breaks that isolate “refused,” a metaphor of the key as a cold fish, and a repetition of that image.", ok: true, say: "The break puts weight on the refusal. The fish is not a literal animal in his hand; it is the cold slip of the key, a metaphor and an image. The repeat presses the image. You used the tests. You did not dump every poetry word." },
+                { t: "A limerick, because it is a poem and the key image repeats.", ok: false, say: "No AABBA, no 3-3-2-2-3, and no five-line snap. The cold-fish image also appears only once. You brought a box, and a repeat, that this poem does not have." },
+                { t: "Free-verse breaks that isolate “refused,” and a metaphor of the key as a cold fish. That image appears once, so it is not repetition.", ok: true, say: "The break puts weight on the refusal. The fish is not a literal animal in his hand. It is the cold slip of the key, a metaphor and an image. The poem does not bring that image back, so do not call it repetition." },
                 { t: "Blank verse in iambic pentameter.", ok: false, say: "The lines are too short and uneven for a five-beat meter, and you did not show a count. No-rhyme alone is not blank verse. Free verse is the better fit because the breaks are the chosen rhythm." }
               ]
             },
@@ -922,7 +922,7 @@
               prompt: "You join the first two lines into “his true name is refused” with no break. What is lost?",
               options: [
                 { t: "Nothing. Poems are about spelling.", ok: false, say: "The refusal no longer gets a line’s silence. In free verse that loss is a change in pressure. Spelling was never the device." },
-                { t: "The pause that made “refused” a stop of its own. The metaphor and the repetition are still available later.", ok: true, say: "You separated the tools. One change damages one device and leaves the others. That is competent reading: you know what each move was doing, so you know what a revision costs." }
+                { t: "The pause that made “refused” a stop of its own. The metaphor of the cold fish is still later in the poem, and it is not repeated.", ok: true, say: "You separated the tools. One change damages the break and leaves the metaphor. This poem never repeats the fish, so a revision of the break does not remove a repetition." }
               ]
             }
           ],
