@@ -455,3 +455,76 @@ test("a finished trail does not open a trail beyond the next question", () => {
   assert.equal(opened.trail, 2);
   assert.equal(opened.phase, "play");
 });
+
+
+test("the extended reading library includes long and attributed complete texts", () => {
+  function passageText(id) {
+    const step = stepById(id);
+    assert.ok(step, "missing step " + id);
+    return step.tasks.flatMap(function (task) {
+      return (task.passages || []).map(function (passage) {
+        return (passage.h || "") + "\n" + (passage.t || "");
+      });
+    }).join("\n");
+  }
+
+  const beavers = passageText("t5s2");
+  assert.match(beavers, /What a Beaver Dam Changes/);
+  assert.match(beavers, /effects depend on the stream/);
+
+  const folktale = passageText("t13s2");
+  assert.match(folktale, /The Three Billy Goats Gruff/);
+  assert.match(folktale, /Asbjørnsen and Jørgen Moe/);
+  assert.match(folktale, /George Webbe Dasent/);
+
+  assert.match(passageText("t18s1"), /Who Has Seen the Wind\\?/);
+  assert.match(passageText("t18s2"), /The Swing — Robert Louis Stevenson/);
+
+  const longStory = passageText("t20s4");
+  for (const chapter of [
+    "Chapter One: Sandpaper",
+    "Chapter Two: The Rain",
+    "Chapter Three: The Strip",
+    "Chapter Four: The Notice",
+    "Chapter Five: The Photograph",
+    "Chapter Six: Three Columns",
+    "Chapter Seven: The Detour",
+    "Chapter Eight: The Record",
+    "Chapter Nine: The Meeting",
+    "Chapter Ten: The Repair Plan",
+    "Chapter Eleven: The Storm",
+    "Chapter Twelve: Another Day"
+  ]) assert.ok(longStory.includes(chapter), "missing " + chapter);
+  assert.ok(logic.wordCount(longStory) > 2000, "the twelve-chapter story should exceed 2,000 words");
+
+  const analysis = stepById("t20s4");
+  assert.match(analysis.name.body, /Niko/);
+  assert.doesNotMatch(analysis.name.body, /Priya|the brother's talk|the cup and the bridge/);
+});
+
+
+test("the reading course contains 25 timed narrative and informational selections", () => {
+  const entries = [];
+  for (const trail of trails) {
+    for (const step of trail.steps) {
+      for (const task of step.tasks) {
+        if (task.kind !== "log") continue;
+        for (const entry of task.entries || []) {
+          entries.push({ step: step.id, entry });
+        }
+      }
+    }
+  }
+
+  assert.equal(entries.length, 25, "the timed reading set must contain 25 selections");
+  assert.equal(new Set(entries.map(({ entry }) => entry.id)).size, 25, "each selection needs a unique id");
+
+  for (const { step, entry } of entries) {
+    assert.ok(entry.passage && entry.passage.length > 300, step + " " + entry.id + " needs a complete passage");
+    assert.equal(logic.wordCount(entry.passage), entry.wordCount, step + " " + entry.id + " word count");
+    assert.equal(entry.questions.length, 1, step + " " + entry.id + " needs its own comprehension quiz");
+    const options = entry.questions[0].options;
+    assert.equal(options.filter((option) => option.ok).length, 1, step + " " + entry.id + " needs exactly one correct answer");
+    assert.ok(options.filter((option) => !option.ok).length >= 2, step + " " + entry.id + " needs plausible wrong answers");
+  }
+});

@@ -26,7 +26,7 @@
           title: "The loudest person was not the one the turn belonged to",
           intro: "You can list every name and still not know whose story you are in.",
           bridgeTitle: "The neighbor fills the doorway, and the cost lands on Nell",
-          bridge: "The neighbor talks, blocks the door, and leaves. He has more lines than Cal. A reader names him the main character because he is noisy. In this scene the main events are organized around Nell: she is deciding whether to tell the truth, and the cost of telling or hiding lands on her. Her want does drive these events. That is how this story works, not a law that every protagonist must drive the plot. A protagonist can also be pushed into events and spend the story responding. “Main character” in most Grade 5 stories names the same role. Neither name means “the one you like,” “the one who wins,” or “the one who is loudest.”",
+          bridge: "The protagonist is the central character in a story—the person whose experience or choices organize the main events. The loudest character is not automatically the protagonist. In this scene, the neighbor talks and blocks the doorway, but the important decision belongs to Nell: whether she will tell Cal the truth. The cost of that decision falls on her. To find the protagonist, ask whose problem or choice the story keeps following. Do not choose by counting dialogue, choosing the nicest person, or picking the character who wins.",
           anchor: "Whose experience, choices, or actions stand at the center of the main events?",
           eyebrow: "PLAY 01 · THE COST",
           playTitle: "Who is the story following?",
@@ -73,7 +73,7 @@
           title: "Delete him and you lose the pressure, not the person who decides",
           intro: "A secondary character can matter and still not own the turn.",
           bridgeTitle: "The neighbor is the reason the confession is hard, and the confession is still hers",
-          bridge: "If you delete the neighbor, Nell can still decide to tell Cal. The decision gets easier. If you delete Nell, there is no confession to make. The neighbor is secondary: he supplies pressure. Secondary does not mean “small” in the sense of badly written. It means the turn does not belong to them.",
+          bridge: "A secondary character helps shape the story but is not at its center. The neighbor makes Nell's confession harder by creating pressure. If we remove him, Nell may still need to tell Cal, but the decision becomes easier. If we remove Nell, there is no confession for the story to follow. That is a useful test: what changes if this character is removed? A secondary character can be memorable, important, or powerful. “Secondary” describes the character's role in the story, not the character's worth.",
           anchor: "Delete them. If you lose pressure, help, information, or contrast, they were working. If you lose the person the events are organized around, you deleted the protagonist.",
           eyebrow: "PLAY 02 · PRESSURE",
           playTitle: "What does the neighbor supply?",
@@ -111,7 +111,7 @@
           title: "“Honest” dies on the lie, and “liar” dies on the truth",
           intro: "A one-note person can be a tool. A person with two real traits is a different build.",
           bridgeTitle: "She tells Cal the truth, then tells the neighbor Cal was never there",
-          bridge: "Nell tells Cal the truth at the table. An hour later she tells the neighbor Cal was never there, so the neighbor will not come in. “Honest” cannot survive the second act unless you ignore it. “Liar” cannot survive the first. One motive — protect the kitchen from the neighbor — can run under both acts. A character built from a single trait is one-dimensional. A character whose traits can conflict is multidimensional. The neighbor who only talks about rain, and only ever talks about rain, can stay one-dimensional on purpose.",
+          bridge: "A one-dimensional character is shown with a narrow set of traits, often one main quality. A multidimensional character has several sides, and those sides may conflict. Nell tells Cal the truth but later lies to the neighbor. If we call her only honest, we ignore the lie. If we call her only a liar, we ignore the confession. We need to ask what she does in each situation and what pressure she faces. A character does not become multidimensional just because the writer gives them a long description. We discover different sides through choices, speech, thoughts, and actions.",
           anchor: "List the acts before you pick the adjective. One trait is a design, not always a failure.",
           eyebrow: "PLAY 03 · BOTH ACTS",
           playTitle: "What do the two acts support?",
@@ -149,7 +149,7 @@
           title: "The narrator called her brave, and the act said otherwise",
           intro: "Characterization is the set of ways you learn the person. One way can contradict another.",
           bridgeTitle: "“Brave Nell” is one method. The sleeve is another.",
-          bridge: "The narrator says, “Nell was brave.” Nell keeps the cup in her sleeve and will not look at Cal. You now have two methods of characterization: a direct statement, and an action. They do not agree. If you only believe the narrator’s adjective, you never have to look at the sleeve. Characterization is the whole set: actions, speech, thoughts, other people’s reactions, and direct statement. Direct statement is the fastest and the easiest to doubt.",
+          bridge: "Writers reveal character in more than one way. Direct characterization tells us about a character: “Nell was brave.” Indirect characterization lets us work it out from what the character does, says, thinks, or how others respond. Nell keeps the cracked cup hidden in her sleeve and avoids looking at Cal. Those actions may complicate the narrator's statement that she is brave. When you analyze characterization, do not stop at an adjective. Point to the action or words that show the trait, and ask whether another moment supports or challenges it.",
           anchor: "List the methods before you accept the adjective.",
           eyebrow: "PLAY 04 · HOW YOU KNOW",
           playTitle: "Which piece is doing the showing?",
@@ -183,7 +183,63 @@
                 { t: "Hold both. The statement claims bravery. The sleeve shows hiding. The gap is the characterization, until a later act settles it.", ok: true, say: "Characterization (人物塑造) is the total of the methods. When they conflict, you do not delete the inconvenient one. You read the gap. A later confession could change the balance. This moment does not let the adjective erase the sleeve." },
                 { t: "Ignore both. Characters cannot be known.", ok: false, say: "They can be known partially, from evidence. Refusing every method is not careful. It is quitting." }
               ]
+            },
+            {
+              kind: "write",
+              label: "A whole person",
+              minWords: 40,
+              prompt: "Read the story. In one paragraph of your own words, say what Rosa does, what that action shows, and whether she is the same at the end as on Thursday night. Point to at least two moments. Do not call her brave and stop. The page cannot grade this paragraph. Check the lines yourself, revise any line you mark unmet, then look at one possible answer.",
+              passages: [
+                { h: "The Blank Side", t: "The science fair was on Friday, in the gym that smelled of floor wax. Rosa’s question was small and real: which cup keeps water warm longer, a foam cup or a glass one? She had planned three trials. On Thursday the kitchen timer stuck at 2:11. Her brother tipped the pot. The only numbers she had were a puddle and a clock that would not move.\n\nMina, at the next table, had a graph in light pencil, a line that rose and then went flat. “Use mine,” Mina said, not looking up. “Change the title. Nobody reads the numbers.”\n\nRosa copied the line that night. She titled the board Foam Against Glass and wrote her own name at the top. The pencil was Mina’s. In the morning she stood in the wax smell and watched a judge’s finger stop on the flat part, the part she had never timed.\n\nMina was two tables down, explaining her own board in a steady voice. She had not ordered Rosa to lie. She had offered a shortcut. Rosa could hear the difference now.\n\nShe spoke before the judge wrote a score. “Those numbers are not mine. I copied Mina’s graph. My timer broke. I don’t have a result.” The pen stopped. Mina looked over, not angry and not kind. “Then say that,” Mina said. “Don’t put my line under your name.”\n\nRosa turned the board so the graph faced the curtain. She told the next judge the same sentence. There was no ribbon. She walked home with the blank side out. On Saturday she bought a cheap timer with her own money, ran the three trials at the sink, and wrote the crooked numbers on a new sheet. They were not as smooth as Mina’s line. They were the ones the water had made.\n\nOn Sunday she pinned the new sheet over the old board. Mina’s pencil still made a ridge under the paper. Rosa left the ridge. Covering a copied line was not the same as pretending she had never copied it. Her brother asked who won. “Nobody,” she said. “I told them the first line was stolen. The second line is short.” He shrugged. The shrug was not a prize. The timer on the counter still worked, and the sink still smelled faintly of the warm water." }
+              ],
+              rubric: [
+                "You say what Rosa does on Friday and what she does on Saturday.",
+                "You use at least two moments from the story, not only the word honest.",
+                "You say whether she changes, and you do not invent a feeling the story never shows.",
+                "You do not copy a whole paragraph of the story.",
+                "The sentences make one paragraph."
+              ],
+              reference: "On Thursday night Rosa copies Mina’s graph and puts her own name on it. On Friday she tells the judge the numbers are not hers and turns the board around. On Saturday she runs the trials herself and keeps the crooked results. The copying shows she wanted a smooth board more than a true one. The speech and the new timer show she will not leave Mina’s line under her name. She is not the same at the end, because she replaces the stolen line with her own.",
+              okSay: "One reading can point to the copied line, the speech in the gym, and the Saturday timer. Yours may weigh those moments differently. The page did not grade the paragraph."
+            },
+            {
+              "kind": "log",
+              "label": "Timed reading · Narrative · The Lunch Box",
+              "prompt": "Read the passage silently. Record the seconds you used and the words you missed; enter 0 if you missed none. Then answer the comprehension question. Your rate is information, not a prize.",
+              "entries": [
+                {
+                  "id": "timed-lunchbox",
+                  "label": "Narrative · The Lunch Box",
+                  "type": "narrative",
+                  "passage": "Every morning, Asha packed two apples in her lunch box. Her brother said she should take one because he never wanted fruit. On Wednesday, she noticed that he had left his sandwich on the counter.\n\nAt lunch, Asha opened her box and placed one apple beside his sandwich. She did not say anything about the forgotten food. When he came back from the playground, she had already gone to return a library book.\n\nThe next morning, two apples were in her brother's lunch box. He had packed them himself. Asha saw them when he closed the lid, but she did not point them out. She only moved the lunch boxes closer together in the bag.",
+                  "wordCount": 115,
+                  "questions": [
+                    {
+                      "prompt": "Which action most strongly shows Asha's character?",
+                      "options": [
+                        {
+                          "t": "She quietly places an apple beside her brother's forgotten sandwich",
+                          "ok": true,
+                          "say": "The action shows care without a speech telling the reader what kind of person she is."
+                        },
+                        {
+                          "t": "Her brother says he never wants fruit",
+                          "ok": false,
+                          "say": "That tells us about the brother's preference, not Asha's character."
+                        },
+                        {
+                          "t": "Asha returns a library book",
+                          "ok": false,
+                          "say": "That is an ordinary action and gives less evidence about how she treats her brother."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "okSay": "You completed one timed reading and checked its meaning. The record is useful only beside accuracy and comprehension."
             }
+
           ],
           name: { title: "Characterization (人物塑造)", body: "Characterization is how a text builds a person in the reader’s mind. The usual methods are direct statement (“she was brave”), action, speech, private thought, and other characters’ reactions. Direct statement is fast. Action and speech let you test it. If the methods conflict, keep the conflict. Do not let the adjective delete the act. Character analysis is this work: list the methods, then say what they support together or where they split." },
           exit: "You can show how a person is built at one moment. A change from the beginning of the story to the end is a different claim."
@@ -195,7 +251,7 @@
           title: "Layers are not a change",
           intro: "She can be complicated at breakfast and the same kind of complicated at supper.",
           bridgeTitle: "Two traits at once are not yet a change across the story",
-          bridge: "You can call Nell multidimensional because she tells the truth and also covers. That description can be true at the start and still true at the end. Character development is a change the events pay for: she begins unwilling to speak and ends able to speak, or she begins sure and ends unsure. If you use “development” for “has more than one trait,” you can no longer say whether anyone changed.",
+          bridge: "A character can have several traits without changing. Nell may be frightened and caring at the beginning, and still be frightened and caring at the end. Character development means that something about the character changes through the events. Perhaps Nell begins unwilling to speak and later finds a way to tell the truth. To show development, compare the beginning with the ending: What did the character believe, want, or do first? What do they believe, want, or do later? Which event helped bring about the change? More traits mean complexity; a changed belief or action means development.",
           anchor: "Compare the beginning and the end. If the events did not pay for a difference, do not invent one.",
           eyebrow: "PLAY 05 · A DIFFERENCE THAT ARRIVES",
           playTitle: "Did she change, or only show two traits?",
@@ -233,7 +289,7 @@
           title: "Delete the bridge and the choice dies",
           intro: "Naming the place is not the same as saying what the place does.",
           bridgeTitle: "The closed bridge limits the choice. The green rail is still the place.",
-          bridge: "You once deleted “quietly” and the door still closed. Try that on this story: Nell can reach Cal only by the west bridge, and the bridge is closed because the creek is over it. Delete the closed bridge and she can walk over and confess before supper. That place changes what is possible. The rail is also green. Delete the green and the bridge stays closed. The green is still part of where she is. It can color the scene without driving the events. Setting is the time and place, and the conditions that come with them. A structural role is one job a setting can have. It is not the test for whether a place is the setting.",
+          bridge: "Setting includes when and where a story happens, along with the conditions of that place and time. A setting can simply help us picture the scene, or it can change what characters are able to do. Nell can reach Cal only by the west bridge, but the bridge is closed because the creek has risen. That condition changes her choices. The green rail is also part of the setting, but removing its color does not change the route or the decision. Ask two questions: Where and when are we? What does this place or time make possible, difficult, or impossible?",
           anchor: "First say when and where. Then ask what that setting does. Deletion answers only the structural question.",
           eyebrow: "PLAY 06 · THE PLACE AND ITS JOB",
           playTitle: "What is the bridge doing?",
@@ -290,7 +346,7 @@
           title: "“And then” made every event weigh the same",
           intro: "A list of true events can still hide which event the story cannot lose.",
           bridgeTitle: "The green rail and the confession are not equal events",
-          bridge: "You can say the setting works and the character changes. You can still retell, “The rail was green, a dog barked, she told the truth, the lamp flickered.” Each item happened. They do not weigh the same. Plot is the chain of events organized around a core event, conflict, goal, or situation. Here that core is the false blame. The bark and the rail can fall out of that chain. The story could also stop while she is still silent, and the chain would still be a plot. Solving the blame is not what makes the chain a plot.",
+          bridge: "Plot is the connected sequence of important events in a story. It is not every detail in the order you notice it. In Nell's story, the false blame over the cracked cup creates the central trouble. The green rail and a barking dog may be details, but they do not carry that trouble forward. To trace the plot, ask what the main problem is, which events make it harder, what changes the situation, and what follows. A useful plot summary keeps the events that affect the central problem and leaves out details that do not change it.",
           anchor: "Ask which events the story is organized around. Deleting a side detail is one check, not the definition.",
           eyebrow: "PLAY 01 · NOT EQUAL",
           playTitle: "Which event is holding the plot?",
@@ -341,7 +397,7 @@
           title: "The last sentence was only the washing",
           intro: "Readers call the ending the climax because it is last. Last is a position, not a turn.",
           bridgeTitle: "The confession changes what is possible. The clean cup does not.",
-          bridge: "Order: she hides the crack; he takes the blame; she says “It was me”; they wash the cup; the kitchen is quiet. The quiet is last. The wash is vivid. The moment that pivots the story is the confession: before it, the blame is false; after it, the false blame cannot honestly continue. That pivot is the climax. The loudest or last moment is a guess until you find the pivot.",
+          bridge: "The climax is the turning point where the central conflict reaches its decisive moment. It is not automatically the loudest event or the last thing that happens. In Nell's story, the confession changes the situation: before she speaks, Cal is blamed for something he did not do; after she says “It was me,” that false blame cannot continue honestly. Washing the cup happens later, but it does not create the same change. To find the climax, ask: Which event changes what can happen next? What is different before and after it?",
           anchor: "Find the moment after which the old path is no longer available.",
           eyebrow: "PLAY 02 · THE PIVOT",
           playTitle: "Which moment is the climax?",
@@ -378,7 +434,7 @@
           title: "One picture that fits this story",
           intro: "The five-stage model is a tool for stories that actually have those stretches.",
           bridgeTitle: "You can find the turn, and you still cannot say what the stretches around it are called",
-          bridge: "You know the confession is the pivot. You do not yet have names for the stretch that lets the trouble exist, the stretch that hardens it, the cost after the turn, and what is left. For this story those stretches are real. Introduction, rising action, climax, falling action, and conclusion are the names of that tool. They are names for parts you can point at, not decorations you glue on.",
+          bridge: "Many stories can be understood through five broad parts. The introduction gives us the characters and situation. Rising action develops the problem and builds pressure. The climax is the turning point. Falling action shows what follows that turn. The conclusion gives the story's ending or final state. In Nell's story, the false blame is introduced, pressure builds as she delays, the confession is the turn, and the shared cleanup follows. These names help us discuss a story. They are not labels to memorize without reading: you must point to the actual events that belong in each part.",
           anchor: "Use the five names only where you can point at five different jobs.",
           eyebrow: "PLAY 03 · THE TOOL",
           playTitle: "Put this story’s parts in tool order",
@@ -429,7 +485,7 @@
           title: "The tool does not fit, and the story is still finished",
           intro: "A model that cannot be refused will invent stages.",
           bridgeTitle: "The anecdote ends on the punch and has no falling action to point at",
-          bridge: "“Nell opened the lunch box. The sandwich was the note she had been afraid to write. She laughed once.” A reader who must use five stages invents a falling action and a conclusion the text does not contain. The little story ends on its turn. An episodic chapter can also stop in the middle of a larger trouble. The five-stage picture is a teaching tool for stories that have that shape. It is not a law that every narrative must fill every box.",
+          bridge: "The five-part plot model is a useful map, not a rule every story must obey. A very short anecdote may build toward one sharp turn and end immediately. An episodic story may pause while a larger problem is still open. If you force every story into introduction, rising action, climax, falling action, and conclusion, you may invent parts that are not there. First describe what the story actually does. Then use the five-part model if it helps. A good model makes the text clearer; it should never make you pretend the text contains events it does not.",
           anchor: "If you cannot point at a stage, say the tool does not fit. Do not write the missing stage yourself and pretend it was there.",
           eyebrow: "PLAY 04 · DO NOT INVENT THE BOX",
           playTitle: "Where does the tool stop fitting?",
@@ -466,7 +522,7 @@
           title: "A later page tells an earlier scene",
           intro: "Page order and time order just split. Deleting the early scene is not the only honest move.",
           bridgeTitle: "Wednesday is told first. The bent key, three winters earlier, arrives second.",
-          bridge: "You can order a clock when the page is already in time order. This page is not. Wednesday’s stuck key is told first. Then the text goes to a winter three years earlier, when she bent the lock. If you call the winter a mistake and delete it, you may lose the reason Wednesday’s key matters. If you call every memory word a flashback, “she remembered to bring a coat” becomes a scene. A flashback is an earlier scene, shown after the present line has started.",
+          bridge: "A flashback takes the reader from the story's current time to an earlier scene. The story may begin on Wednesday, then show a winter three years earlier when a key was bent. That earlier scene helps explain why the key matters now. A flashback is more than a character remembering to bring a coat or thinking about yesterday. Look for a shift in the events being shown: Are we now watching something that happened before the present scene? Then ask why the writer placed that earlier moment here. It may explain a cause, reveal a relationship, or change how we understand the present.",
           anchor: "Does the present turn need the scene, or is it a detour?",
           eyebrow: "PLAY 05 · THE REACH BACK",
           playTitle: "Name the form, then judge whether the present needs it",
@@ -493,7 +549,45 @@
                 { t: "A detour. This present door does not need the old damage.", ok: true, say: "The test is need. The scene can be a flashback in form and still be a detour in this story. Name the form, then judge the need." },
                 { t: "Foreshadowing, because it is earlier.", ok: false, say: "It is told later, about an earlier time, and then unused. Foreshadowing is an earlier hint that prepares a later development. This scene is not that hint. Do not swap the names." }
               ]
+            },
+            {
+              "kind": "log",
+              "label": "Timed reading · Narrative · The Station Clock",
+              "prompt": "Read the passage silently. Record the seconds you used and the words you missed; enter 0 if you missed none. Then answer the comprehension question. Your rate is information, not a prize.",
+              "entries": [
+                {
+                  "id": "timed-station-clock",
+                  "label": "Narrative · The Station Clock",
+                  "type": "narrative",
+                  "passage": "Mina stood beneath the station clock and watched the minute hand move. The platform had changed since she last came: the old wooden bench was gone, and a bright sign listed the new train times.\n\nThe clock reminded her of another morning. She was six, holding her mother's hand while they waited for the first train to the coast. Her mother had given her a paper bag with two warm rolls. Mina had dropped one, and a station worker had picked it up before it reached the track.\n\nThe memory ended when a train pulled in. Mina stepped back from the yellow line and checked the sign again. She was traveling alone this time, but she still carried a paper bag.",
+                  "wordCount": 121,
+                  "questions": [
+                    {
+                      "prompt": "Which part is the flashback?",
+                      "options": [
+                        {
+                          "t": "The memory of waiting at the station with her mother when she was six",
+                          "ok": true,
+                          "say": "The story leaves the present and briefly shows an earlier event."
+                        },
+                        {
+                          "t": "Mina watching the minute hand move now",
+                          "ok": false,
+                          "say": "That is part of the present scene."
+                        },
+                        {
+                          "t": "The train pulling in at the end",
+                          "ok": false,
+                          "say": "That returns the story to the present after the memory."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "okSay": "You completed one timed reading and checked its meaning. The record is useful only beside accuracy and comprehension."
             }
+
           ],
           name: { title: "Flashback (倒叙)", body: "A flashback is a scene from earlier in the story’s time, told after the present line of the story has already started. Page order and clock order disagree on purpose. The present turn either needs the scene or it does not. A single verb of memory (“she remembered her coat”) is not a flashback scene. Do not delete a flashback only to make the page match the clock. Do not keep it only because the dates were careful." },
           exit: "You can let the page leave the present and come back. An early detail that looks idle is a different problem: the ending may be the thing that gives it a job."
@@ -505,7 +599,7 @@
           title: "The ribbon prepared the coat, and the sleeve could have done the job alone",
           intro: "An early hint is not the same as a part the ending cannot do without.",
           bridgeTitle: "Delete the ribbon and the sleeve can still identify the coat",
-          bridge: "A blue ribbon in the boy’s pocket makes you expect the coat to matter. At the end the rescuer knows the coat by that ribbon, and also by a torn sleeve that would have identified it alone. Delete the ribbon and the match still works. The ribbon was still a hint: it prepared the recognition, and a second reading of the pocket now means more. That is foreshadowing. It is an earlier hint or preparation for later development. It does not have to be the cause the ending cannot survive without. A torn sleeve described early and used in every scene is not waiting. It is already working. A ribbon that never connects to anything later is ordinary detail, not foreshadowing.",
+          bridge: "Foreshadowing is an earlier clue that prepares the reader for something that matters later. A blue ribbon may appear in a boy's pocket, then help someone recognize a coat near the end. The ribbon is not necessarily the only clue; a torn sleeve might also identify the coat. Foreshadowing does not have to be the one cause the ending depends on. It works by preparing our attention so the later event feels connected rather than random. To test a possible clue, ask: Does it return or become meaningful later? If nothing connects it to a later event, it may simply be a detail.",
           anchor: "The core is an earlier hint. Deletion is one way to judge a hint, not the definition.",
           eyebrow: "PLAY 06 · THE HINT",
           playTitle: "What is the ribbon doing?",
@@ -532,6 +626,24 @@
                 { t: "Ordinary unused detail. The sleeve was already working in scene after scene, so it is ongoing description, not a hint waiting in silence.", ok: true, say: "Foreshadowing prepares a later development. A detail with no later connection is ordinary detail. A detail that keeps doing its job from the start is background or ongoing plot, not a hint." },
                 { t: "A flashback. It came from the past.", ok: false, say: "Nothing jumped back in time. The ribbon is an object in the present scene. You swapped a plot term for a time term." }
               ]
+            },
+            {
+              kind: "write",
+              label: "Another hint",
+              minWords: 40,
+              prompt: "Read this story, which you have not used for the ribbon. In one paragraph, say whether the blue thread is foreshadowing, and why. Remember that a hint need not be the only way the ending could happen. The page cannot grade this. Check the lines, revise any unmet line, then look at one possible answer.",
+              passages: [
+                { h: "The Blue Thread", t: "On Monday Lila found a blue thread on the stair and wound it around her finger. She did not know which coat it had left. She put it in a cup by the sink and forgot it.\n\nOn Friday her brother came home without his scarf. He was shivering, and he was angry at himself. “It caught on the bridge rail,” he said. “The rail has a splinter that grabs blue.” Lila looked at the cup. The thread was the same blue as the scarf. She held it out. He did not need it to know the scarf was gone. The splinter and his bare neck already told that. Still, when he saw the thread, he stopped being angry at the whole morning and laughed once. “So it came home ahead of me,” he said.\n\nThe thread had sat in the cup all week, doing nothing, until that sentence made the Monday stair worth reading again." }
+              ],
+              rubric: [
+                "You say what the thread does on Monday and what it does on Friday.",
+                "You judge it as a hint, not as the only cause of the lost scarf.",
+                "You do not call every early detail foreshadowing. This one earns it.",
+                "You use the story, not the ribbon example.",
+                "The sentences make one paragraph."
+              ],
+              reference: "The blue thread on Monday looks idle in a cup. On Friday it matches the scarf the rail tore, and it makes Lila reread the stair. Her brother could already tell the scarf was gone from the splinter and his cold neck, so the thread is not the cause the ending must have. It is still foreshadowing, because it prepared the moment and changed how the earlier detail feels.",
+              okSay: "The cup and the Friday match are the hint. The splinter shows the ending could stand without the thread. The page did not grade the paragraph."
             }
           ],
           name: { title: "Foreshadowing (伏笔)", body: "Foreshadowing is an earlier hint or preparation for later development. It can suggest what is coming, build expectation, prepare a character’s action, or make an earlier detail worth rereading. It often looks idle at first. It does not have to be a cause the ending cannot do without. Deletion is a supporting judgment: if removing the detail breaks a later hinge, that is one reason to call it foreshadowing, not the definition. A detail the text never connects to a later development is ordinary detail, not foreshadowing. A detail that is already working in every scene is background or ongoing plot, not a hint waiting. Do not call a guess on page one foreshadowing until the text gives it something later to prepare." },
