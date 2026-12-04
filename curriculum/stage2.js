@@ -191,6 +191,29 @@
                 { t: "Shorter days lead the tree to stop replacing chlorophyll, so yellow and orange that were already there can be seen.", ok: true, say: "That is the cause-and-effect chain the article is built to explain. The result is the gold color. Raking is not the cause, and the article says so." },
                 { t: "People rake the leaves, and raking turns them gold.", ok: false, say: "The last paragraph says the change happens on the tree, before the leaf lets go. Raking is a later action. It is not the cause the article claims." }
               ]
+            },
+            {
+              kind: "log",
+              label: "A longer silent article",
+              prompt: "Read this article silently. Record seconds and missed words. Write 0 if you missed none. Then answer. The rate is not a prize, and it does not count without the meaning check. This is one more record, not a whole year.",
+              entries: [
+                {
+                  id: "monarch",
+                  label: "Monarchs",
+                  wordCount: 210,
+                  passage: "In late summer, many monarch butterflies in eastern North America fly south. The butterflies that make this trip belong to a special generation. They live much longer than the summer monarchs, long enough to reach the mountains of central Mexico. There they gather in forests of oyamel fir. It is one of the longest insect journeys people have measured.\n\nThey do not learn the route from a printed map. Scientists have shown that they use the sun’s position together with a clock inside their bodies. That pairing lets them hold a direction while the sun moves across the sky. The same butterfly does not fly the whole way back north in one life. The spring return takes more than one generation. Children and grandchildren move north in stages.\n\nMilkweed is the plant the caterpillars eat. Without milkweed, that part of the life stops, even if the fir forests are still standing. A cold night does not, by itself, aim the butterfly. Weather can help or hurt the trip. The direction comes from the sun, the inner clock, and the chain of generations. This account is about the eastern population. Monarchs along the Pacific coast have a different overwintering place, on the California coast, and this article is not their map.",
+                  questions: [
+                    {
+                      prompt: "Why can the eastern fall migration reach Mexico, according to the article?",
+                      options: [
+                        { t: "A special long-lived generation flies south, using the sun and an inner clock, and later generations carry the trip back north.", ok: true, say: "That is the cause the article gives. Your time sits beside the answer. It does not replace it." },
+                        { t: "One butterfly flies to Mexico and back in the same life, because the cold aims it.", ok: false, say: "The article says the same butterfly does not fly the whole return, and a cold night does not aim it." },
+                        { t: "They read a map printed in the fir forest.", ok: false, say: "The article says they do not learn the route from a printed map." }
+                      ]
+                    }
+                  ]
+                }
+              ]
             }
           ],
           name: { title: "Cause and effect (因果结构)", body: "A cause-and-effect passage is organized to show why something happened or what result followed from a cause. A chronological passage can include the same events and only order them in time. “After” is a clue that often means time. Promote it to a cause only when the passage is actually claiming a reason, the way “because” and “so” do more openly. An order of events is not automatically a cause." },
@@ -396,6 +419,24 @@
                 { t: "Both the shared fact and the difference. Drop either one and you have changed the passage.", ok: true, say: "They are alike in burning and different in how long. That is the structure doing its job. “Both” is evidence of likeness. “Longer” is evidence of difference." },
                 { t: "A recipe for a fire.", ok: false, say: "No steps are given. You would be changing the structure into a sequential one." }
               ]
+            },
+            {
+              kind: "write",
+              label: "Two bees",
+              minWords: 40,
+              prompt: "Read the article. In one paragraph, keep both bees, state one likeness, and state one difference. Do not collapse them into “bees are useful.” The page cannot grade this. Check the lines, revise any unmet line, then look at one possible answer.",
+              passages: [
+                { h: "Two Bees, One Flower", t: "Honeybees and bumblebees both visit flowers, and both can carry pollen from one bloom to another. That shared work is why a garden can use either visitor.\n\nThey do not live the same way. A honeybee colony can last through the winter, with a queen and thousands of workers stored on honey they made. A bumblebee colony usually dies off by winter. Only young queens survive, each one starting a new nest in the spring.\n\nTheir bodies differ too. A bumblebee is often larger and fuzzier, which helps it fly in cooler air. A honeybee is slighter. It is more likely to live in a human-made hive. A bumblebee more often nests in the ground or in a thick clump of grass.\n\nIf a paragraph says only “bees pollinate,” it has erased the winter, the size, and the nest. Those are the splits." }
+              ],
+              rubric: [
+                "Honeybees and bumblebees are both named.",
+                "You state a likeness the article supports, such as pollen.",
+                "You state a difference the article supports, such as winter or nest.",
+                "You do not add a fact the article does not give.",
+                "The sentences make one paragraph."
+              ],
+              reference: "Honeybees and bumblebees both carry pollen from flower to flower. A honeybee colony can last through the winter on stored honey, while a bumblebee colony usually dies and new queens start again in spring. Bumblebees are often larger and more likely to nest in the ground. Saying only that bees are useful would hide those differences.",
+              okSay: "Both names, one likeness, and one difference are the job. Your pair of facts can be the hive and the fuzz, if the article gave them. The page did not grade the paragraph."
             }
           ],
           name: { title: "Compare and contrast (比较对照)", body: "Compare-and-contrast structure keeps two or more subjects visible and organizes the writing around how they are alike, how they differ, or both. A summary that merges them into one subject has missed the structure. A timeline of one subject is a different shape. The evidence is the pairing: both, while, unlike, more, less, or two names kept in play." },

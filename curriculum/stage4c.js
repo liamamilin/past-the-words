@@ -89,6 +89,35 @@
                 { t: "Keep the fantastic rule inside the dream, and ordinary cause after the waking.", ok: true, say: "A dream, a tale, or a magical stretch can sit inside a realistic frame. The boundary is the switch the text gives you. Do not call the whole book fantasy, and do not erase the stretch." },
                 { t: "Call the waking a metaphor and the door a fact.", ok: false, say: "You reversed the evidence. The waking is the return to ordinary cause. The speaking was the break." }
               ]
+            },
+            {
+              kind: "oral",
+              label: "Read a fantasy tale aloud",
+              prompt: "Read this tale aloud twice. The timer only checks that you stayed with the words for at least forty seconds each time. It does not grade your voice. If someone can listen, that ear is a check this page cannot do.",
+              passage: "In the town of Grey Step, doors kept bargains, and nobody called that strange. Nia needed to cross to the night market before the bread stall closed. The west door said, “Leave your name, and I will open.” She set her name on the stone, the way people set a coin. The door opened. On the far side the stalls were bright, and the bread was still warm.\n\nShe bought one loaf and turned back. The same door said, “A name is not a loan. You may have it at dawn, if you still want a name more than a shortcut.” Nia slept in the market with the loaf under her arm. At dawn the door returned her name in a voice like a hinge. She walked home the long way, through ordinary streets, and did not use that door again. In Grey Step the neighbors nodded. A bargain with a door was a Tuesday. It was not a poem they had to translate.",
+              minSeconds: 40,
+              repeats: 2,
+              checks: [
+                { id: "words", prompt: "I said the words that were there, including the dawn return." },
+                { id: "pause", prompt: "I paused at the periods, not in the middle of a bargain." },
+                { id: "stress", prompt: "I let the stress show a point, such as the name or the shortcut. I did not give every word the same push." }
+              ],
+              question: {
+                prompt: "What does the town treat as normal?",
+                options: [
+                  { t: "A door that keeps a name overnight, and neighbors who are not surprised.", ok: true, say: "The page can check this against the tale. It still cannot hear your voice. The neighbors’ nod is the rule of this world." },
+                  { t: "A metaphor Nia must translate before the door will open.", ok: false, say: "She leaves a name and the door opens. Nobody translates. The town obeys the bargain." },
+                  { t: "A fact about every street outside the story.", ok: false, say: "Grey Step is the story’s town. The rule does not become a fact about your own door." }
+                ]
+              },
+              limit: {
+                prompt: "What did the page measure?",
+                options: [
+                  { t: "My expression and fluency, because the tale was odd.", ok: false, say: "Oddness does not give the page an ear. The timer is a floor so the reading is not skipped." },
+                  { t: "That I answered from the tale, and that I spent at least forty seconds. Not my voice.", ok: true, say: "That is the limit. Forty seconds is not a rate score and not a grade of the reading aloud." }
+                ]
+              },
+              okSay: "You read the tale and said what the town treats as normal. The page did not grade the sound."
             }
           ],
           name: { title: "Fantasy and reality (幻想与现实)", body: "Inside a story, fantasy is what that stretch treats as normal even though ordinary cause would refuse it. Reality, in this contrast, means the story is obeying ordinary cause: people, doors, and weather do what they do in the world you know. A metaphor or a personification does not change the room’s rules if the other characters do not obey it as a fact. A dream or a tale can open and close. What the text states in a fantasy stretch is not a fact about your street. The test is what the surrounding details treat as normal." },
@@ -203,6 +232,24 @@
                 { t: "The promise. This one claims the record, and it does not invent a kitchen.", ok: true, say: "History-as-nonfiction and historical fiction share a past and not a promise. The textbook cheats if it fabricates the record. The novel cheats if it pretends the invented family is a cited record. Different tests." },
                 { t: "It became fantasy, because textbooks are dull.", ok: false, say: "Dull is not a genre test. Ordinary cause plus a source is not fantasy." }
               ]
+            },
+            {
+              kind: "write",
+              label: "Frame and rooms",
+              minWords: 40,
+              prompt: "Read the story. In one paragraph, say what happened to Irena, then separate one detail a city record could check from one detail the story invents. The page cannot grade the paragraph. Check the lines, revise any line you mark unmet, then look at one possible answer.",
+              passages: [
+                { h: "Saturday on Halsted", t: "In the fall of 1895, Irena was nine and new to Chicago. Her family had a room west of the river. Her mother stitched cuffs until her fingers shone. On Saturdays Irena walked to Hull House, the settlement Jane Addams and Ellen Gates Starr had opened on Halsted Street in 1889, in a house that had belonged to Charles Hull.\n\nThe reading room was warm. A woman showed her how to write her name in English letters, slowly, the I like a fence post. Down the hall, small children sang a counting song. Irena was not in that class. She was there for the books, and because her mother wanted her out of the stitching room for one afternoon.\n\nA boy named Pavel had a kite with a torn cheek. He asked Irena to hold the string while he tied it. She held it. The kite rose as far as the alley and snagged on a wire. Pavel laughed once, then went quiet. “My father made the kite in the old country,” he said. “I told him I would fly it over a street with a name.”\n\nIrena climbed the back fence, which she was not supposed to do, and freed the paper. The cheek tore wider. Pavel did not shout. He wound the string and said, “Now it has a Chicago tear.” They sat on the step and ate bread Irena had brought. She did not tell her mother about the fence.\n\nLater a woman in a dark dress stood with a circle of mothers in the reading room. Irena was too shy to ask her name. The story does not decide whether that woman was Jane Addams. A record can say that Addams lived and worked in the house. It cannot say that this child asked, because this child did not.\n\nNone of that Saturday is in a city ledger. Hull House was real. Halsted Street was real. Jane Addams was a real woman who lived and worked there. Irena, Pavel, the kite, and the torn cheek are this story’s people. A record can show you the house. It cannot show you the bread on the step." }
+              ],
+              rubric: [
+                "You tell what Irena does, including the kite or the fence.",
+                "You name something a record could check, such as Hull House or the year.",
+                "You name something the story invents, such as Irena or the kite.",
+                "You do not treat the invented Saturday as a cited record.",
+                "The sentences make one paragraph."
+              ],
+              reference: "Irena walks to Hull House, helps Pavel free a torn kite, and does not tell her mother about the fence. Hull House on Halsted Street, opened in 1889 by Jane Addams and Ellen Gates Starr, is the kind of fact a record can check. Irena, Pavel, and the kite are invented. The story is historical fiction because the house is borrowed from history and the Saturday is made.",
+              okSay: "The house and the founders are the frame. The kite and the fence are the invented rooms. Your paragraph can choose other true details from the story. The page did not grade it."
             }
           ],
           name: { title: "Historical fiction (历史小说)", body: "Historical fiction is fiction set in a real past. The frame — dates, public events, places a record could check — is borrowed from history. The private scenes, dialogue, and inner lives are invented or imagined beyond the record. It is not a history article. It is not fantasy unless the story also breaks ordinary cause. It is not a legend, which is a traditional tale a community keeps, not a modern writer’s invented kitchen inside a researched year. A biographical novel is the cousin that invents private scenes in one real person’s life rather than in a public event; the next trail sorts biography, autobiography, and that novel by who holds the pen. Read the frame and the rooms with different amounts of trust." },
@@ -269,6 +316,25 @@
                 { t: "The biography promise. Invented inner life presented as record breaks that kind.", ok: true, say: "Comparing biography and autobiography includes this honesty test. Autobiography can be wrong about memory, and it is still the subject speaking. A biography that fabricates and hides it cheats. A novel that admits invention does not." },
                 { t: "It became fantasy, because thoughts are invisible.", ok: false, say: "Thoughts in ordinary life are not fantasy. The issue is the promise about evidence, not a break in cause." }
               ]
+            },
+            {
+              kind: "write",
+              label: "A real life, and a practice voice",
+              minWords: 40,
+              prompt: "Read both pieces. In one paragraph, tell two facts from the Jemison account that a public record can check, and say how the second piece is a different promise. Do not invent a conversation from launch morning. The page cannot grade this. Check the lines, revise any unmet line, then look at one possible answer.",
+              passages: [
+                { h: "A life on the record", t: "Mae Carol Jemison was born on October 17, 1956, in Decatur, Alabama. She grew up in Chicago. She studied chemical engineering and African and African-American studies at Stanford University, and she earned a medical degree at Cornell University.\n\nShe practiced medicine in Los Angeles. From January 1983 through June 1985 she was the Area Peace Corps Medical Officer for Sierra Leone and Liberia. She looked after the health of Peace Corps volunteers, supervised a pharmacy and a laboratory, and wrote guides for self-care. She also worked on health studies with the National Institutes of Health and the Centers for Disease Control.\n\nNASA selected her in June 1987. From September 12 to September 20, 1992, she flew on the space shuttle Endeavour as a science mission specialist on STS-47, a mission shared by the United States and Japan. She was the first African American woman to travel into space. The crew ran life-science and materials experiments. Jemison was a co-investigator on a bone-cell experiment. NASA’s biographical data records 127 orbits and 190 hours, 30 minutes, and 23 seconds in space. She left NASA in March 1993.\n\nThis page is a biography. Someone else is writing a real person’s life from public records. It does not invent what she said to her family on the morning of the launch. Those words are not in the NASA biography used here." },
+                { h: "A practice autobiography, not a real memoir", t: "I am not Mae Jemison, and this paragraph is not her memoir. I am a made voice, so you can hear what an autobiography promises. Call me Irena, grown from the Halsted story.\n\nI remember the kite more clearly than the year. I remember dry bread and a tear in the paper. I may have the fence wrong. Memory does that, and I am still the one speaking about my own life. No one else holds the pen. If I invented a Tuesday I never lived and hid the invention, I would be breaking even this practice promise." }
+              ],
+              rubric: [
+                "You give two checkable facts from the Jemison account, such as a date, a place, or the mission.",
+                "You do not add a private conversation the biography does not contain.",
+                "You say the second piece is a made first-person voice, not Jemison writing her own life.",
+                "You keep the two promises apart.",
+                "The sentences make one paragraph."
+              ],
+              reference: "Jemison was born on October 17, 1956, in Decatur, Alabama, and she flew on Endeavour for STS-47 from September 12 to 20, 1992. Those are facts a public record can check. The biography does not include her family conversation on launch morning, so I will not invent it. The Irena paragraph is a practice autobiography: a made person speaking about her own life. It is not Jemison’s memoir, and it is not a biography written by someone else.",
+              okSay: "The dates and the flight are the record. The Irena voice is a different promise, and it says so. Your facts can be others from the same account. The page did not grade the paragraph."
             }
           ],
           name: { title: "Biography and autobiography (传记与自传)", body: "A biography is an account of a real person’s life written by someone else. An autobiography is an account of the writer’s own life. Both claim a real person. A biographical novel, or biographical fiction, uses a real life and invents scenes, dialogue, or thoughts the record does not hold. Compare them by the promise, not by the fact that a life appears. Memory in an autobiography can be shaky and still be autobiography. Hidden invention in a biography is a cheat of that kind." },
@@ -307,6 +373,24 @@
                 { t: "A fairy tale, and also folk literature. The wonder is part of the traditional story.", ok: true, say: "You do not have to choose fairy tale or folktale as enemies. A fairy tale is a kind of traditional story that uses wonder. The wider name still applies. The specific name tells you to expect magic as a rule of the tale." },
                 { t: "A news article, because “long ago” sounds historical.", ok: false, say: "“Long ago” without a checkable frame, plus a speaking spoon, is the opposite of a news report." }
               ]
+            },
+            {
+              kind: "write",
+              label: "A made wonder tale",
+              minWords: 40,
+              prompt: "This story is new. It is written in the shape of a fairy tale so you can see the shape. It is not a tale a community passed down. In one paragraph, tell what the child gives up and gets back, and say why the wonder is part of the story rather than a joke in one sentence. The page cannot grade this. Check the lines, revise any unmet line, then look at one possible answer.",
+              passages: [
+                { h: "The Lamp That Would Not Cross", t: "Long ago, in no town a map can name, a child walked into a wood because her street had gone dark. At the first stone a lamp burned with no oil. A spoon in her pocket, which had never spoken at home, said, “If you carry me, I will keep the dark off your feet. Leave your shadow here as the price.”\n\nThe child set her shadow on the stone. It stayed, flat and patient, like a coat. She carried the lamp. The path was bright. Animals moved aside as if light were a person they already knew. When she reached the last stone, the lamp stopped. It would not cross into the fields.\n\n“Give back what is not yours,” the spoon said. The child set the lamp on the stone. Her shadow rose, thin as thread, then as dark as any shadow on a sunny road. The wood let her go. At home the street was still only a street. The spoon was a spoon. She had her shadow, and she had a story she could not prove with a lamp, because the lamp had stayed behind." }
+              ],
+              rubric: [
+                "You tell the trade: shadow for lamp, then the return.",
+                "You say the speaking spoon or the staying lamp is treated as a rule of the tale, not as a one-line joke.",
+                "You do not claim this tale was collected from a real community.",
+                "You do not turn it into a news report.",
+                "The sentences make one paragraph."
+              ],
+              reference: "The child leaves her shadow and carries a lamp that needs no oil, then gives the lamp back and gets the shadow again. The spoon speaks, and the wood treats the light as normal. That wonder runs through the walk, so the shape is a fairy tale’s shape. This telling is new. It is not a folktale a community has passed down, and it is not a report of a real street.",
+              okSay: "The trade and the speaking spoon are the wonder. Saying the tale is new keeps the definition honest. The page did not grade the paragraph."
             }
           ],
           name: { title: "Folktale and fairy tale (民间故事与童话)", body: "A folktale is a traditional story passed along in a community, not a single modern author’s private invention in the usual way. The group is wide: tricksters, how-something-came-to-be stories, and others. A fairy tale is a traditional wonder story: often an indefinite past, magic or transformation, and a problem solved partly by the marvelous. Fairy tales are part of folk literature. Not every folktale is a fairy tale. An animal that acts like a person is not, by itself, the fairy-tale test. Wonder is." },
@@ -345,6 +429,24 @@
                 { t: "The bell story is a traditional tale the town keeps. The novel is a writer’s invented scenes inside a researched frame.", ok: true, say: "Legend is inherited community story. Historical fiction is an author’s fiction using history. A legend may include the marvelous. A historical novel might too, and then it would be mixing kinds. The bell, as the town tells it, is not one novelist’s preface-noted invention." },
                 { t: "The novel is always truer, because it has an author.", ok: false, say: "An author makes the novel’s promise fiction. A named author does not turn invention into a measurement either." }
               ]
+            },
+            {
+              kind: "write",
+              label: "Told as if it happened",
+              minWords: 40,
+              prompt: "This piece is written in the shape of a legend. It is not a tale collected from a real town, and it is not a measurement. In one paragraph, retell what the town claims, and say what you must not cite as a record. The page cannot grade this. Check the lines, revise any unmet line, then look at one possible answer.",
+              passages: [
+                { h: "The Bell That Walked", t: "The people of West Bend still tell it this way. In the flood year, the creek rose over the west bridge after dark. A bell that had hung in the old school, and that no one had rung since the school moved uphill, sounded once. Then the sound left the building. It walked the lane, door by door, and the houses opened. By morning the bridge was gone. The bell was back on its nail, dry.\n\nNo city book records a sound that walked. The story is kept because the town keeps it. You may repeat it as their legend. You may not point to the walking bell as proof of the water’s height." }
+              ],
+              rubric: [
+                "You retell the bell, the walk, and the morning.",
+                "You say the walking sound is not a record you can cite.",
+                "You do not call this piece a history article or a historical novel by a named author.",
+                "You do not claim the course collected it from a real town.",
+                "The sentences make one paragraph."
+              ],
+              reference: "The town tells that a school bell rang itself, walked the lane, and was dry on its nail after the bridge was gone. That is a legend’s shape: a particular past, told as if it happened, with an event no record can measure. I can retell it as a legend. I cannot cite the walking bell as the height of the flood. This telling was written for the course. It is not a tale collected from a real town.",
+              okSay: "The walk is the part that will not sit still as a measurement. Your retelling can be shorter if it keeps that limit. The page did not grade it."
             }
           ],
           name: { title: "Legend (传说)", body: "A legend is a traditional story told as if it happened in a particular past, often about a hero, a place, or a deed. It mixes history-like claims with events that cannot be checked or that leave ordinary cause. It is not a historical record, and age does not make it one. It is not historical fiction: a legend is kept by a community, while historical fiction is a writer’s invented private story inside a frame. You may retell a legend as a legend. You may not cite it as the mark on the wall." },
@@ -383,6 +485,24 @@
                 { t: "No. The events perform a lesson about living on praise, not about sharing.", ok: true, say: "The moral has to match. This is the same discipline as theme: the turn pays a sentence, or it does not. A fable is stricter because it usually aims at one lesson and says so." },
                 { t: "It becomes a fairy tale, because the caption is nice.", ok: false, say: "Niceness is not wonder. No spell entered. You changed a moral, not the world’s rules." }
               ]
+            },
+            {
+              kind: "write",
+              label: "The lesson the events pay",
+              minWords: 40,
+              prompt: "Read the fable. In one paragraph, tell what happens and state the moral the events actually pay. Do not paste a nicer moral the story does not perform. The page cannot grade this. Check the lines, revise any unmet line, then look at one possible answer.",
+              passages: [
+                { h: "The Moth and the Lantern", t: "A moth told the other insects that fire was only a bright door. “I will live in it,” the moth said, “and come out famous.” The lantern did not argue. It burned the way lanterns burn. The moth flew in. The light closed around it. The other insects waited. The moth did not come out.\n\nMoral: Saying you are safe inside a danger does not make the danger a door." }
+              ],
+              rubric: [
+                "You tell the boast and the flight into the lantern.",
+                "Your moral matches that loss, not a different lesson such as sharing.",
+                "You keep the moth and the lantern simple. You do not add a long change of heart.",
+                "You do not call this a biology report.",
+                "The sentences make one paragraph."
+              ],
+              reference: "The moth boasts that fire is only a door and flies into the lantern. It does not come out. The moral is that calling a danger safe does not make it safe. A moral about sharing would not fit, because nobody shares and nobody is saved. The moth stays one kind of boaster on purpose. That is the fable.",
+              okSay: "The boast and the loss pay one lesson. A kinder caption would be a different story. The page did not grade the paragraph."
             }
           ],
           name: { title: "Fable (寓言)", body: "A fable is a short story that walks one human fault or lesson on simple figures, very often animals or objects acting as people, and states or clearly presses one moral that matches the events. The characters are usually one-dimensional on purpose. A fable is not a biology report, not a mystery, and not a novel that happens to include a fox. If you add a long backstory and a change of heart, you have left the form. If the moral does not match the events, it is a caption, not the fable’s lesson." },
@@ -421,6 +541,24 @@
                 { t: "The fair-play rule. A culprit from outside the clues cheats the form.", ok: true, say: "Withholding is allowed. A distraction is allowed. A solution the reader could not build from given clues is the cheat. That is the genre test, the same kind of test you used on biography’s promise." },
                 { t: "It became a fable, because someone was guilty.", ok: false, say: "Guilt is not a moral stated for animals. The form was a hidden cause. Do not rename it because it ended." }
               ]
+            },
+            {
+              kind: "write",
+              label: "A fair solution",
+              minWords: 40,
+              prompt: "Read the mystery. In one paragraph, name who moved the cup and the clues that still fit that person. Name one tempting clue that does not survive. Do not bring in a stranger the story never made available. The page cannot grade this. Check the lines, revise any unmet line, then look at one possible answer.",
+              passages: [
+                { h: "The Left Shoe", t: "The blue cup left the classroom shelf between noon and one. The lost-and-found bin always holds old gym towels, so a gym towel in the bin does not tell you who walked in today.\n\nThe office sign-in, written in ink, shows Rosa from 12:05 to 12:20. A second line, in pencil, puts Mina in the room from 12:22 to 12:40. The clerk says she did not write the pencil line. Mina’s library book is stamped 12:10 to 12:50. The library is across the building. She could not be in both places.\n\nAt 1:10 the cup was in the bin, and a wet print of a small left shoe was on the lid. Rosa’s left shoe had a pale mud star. It had rained at lunch. Mina’s shoes were dry. Mr. Pell, the janitor, wears wide black shoes. His bucket was still in the hall. He had not signed into the room.\n\nRosa said she had gone in for a ruler. At two o’clock the ruler was in her own bag. She had not needed to enter the room for it.\n\nA fresh chip of blue glaze lay on the floor by the shelf, on the side where Rosa had stood. Mina’s table, nearer the window, had no chip. The cup in the bin had a new nick on that same blue edge. Whoever moved it had set it down hard enough to break a flake, and the flake had not been carried across the room." }
+              ],
+              rubric: [
+                "You name one person the clues still allow.",
+                "You point to at least two clues that fit that person.",
+                "You say which clue is a distraction and why it fails.",
+                "You do not add a culprit the page never made available.",
+                "The sentences make one paragraph."
+              ],
+              reference: "Rosa moved the cup. She was in the room in ink, her left shoe matches the wet print, and the ruler she claimed to need was already in her bag. Mina’s pencil sign-in is the distraction. The library stamp keeps her across the building, and her shoes were dry. The gym towel is not a clue, because the bin always holds those towels. A stranger is not a fair answer.",
+              okSay: "The ink line, the left shoe, and the ruler are the fair path. The pencil line does not survive the library stamp. The page did not grade the paragraph."
             }
           ],
           name: { title: "Mystery (推理故事)", body: "A mystery is a narrative that withholds a cause, usually a wrong act, and gives clues before the solution. The culprit is the one responsible. A distraction is a tempting false lead. The form is fair when a careful reader could build the solution from clues already on the page, and when a contradictory clue is allowed to kill a guess. A solution from outside the clues cheats it. Predicting the ending is part of reading a mystery, and the prediction has to be able to lose to a clue." },
@@ -459,6 +597,24 @@
                 { t: "The matches are not on the page. That line was not paid, so it is not the allegory.", ok: true, say: "Zero mentions and zero structural matches is zero evidence. The teaching aid — keep matching, or do not claim the second line — is a test, not the definition “there must be exactly three matches.” The definition is a sustained correspondence. This budget line does not have one." },
                 { t: "It becomes a fable the moment you care.", ok: false, say: "Caring does not add a stated moral or turn the traveler into a one-trait animal. Kinds do not flip because of your mood." }
               ]
+            },
+            {
+              kind: "write",
+              label: "The second line",
+              minWords: 40,
+              prompt: "Read the story as a story first. Then, in one paragraph, give the second line it keeps matching, and point to three pairs from the text. Do not bring in a topic the page never spends, such as a budget. The page cannot grade this. Check the lines, revise any unmet line, then look at one possible answer.",
+              passages: [
+                { h: "The Wide Gate", t: "A traveler came to two gates. The narrow one asked for her own name. The road beyond it was steep and hers. The wide one asked only for a useful name, any name that would fit the lock. She gave her sister’s name, because her sister was known in that town. The wide gate opened. The road was smooth. At every mile a toll booth asked again for the sister’s name, and the price went up.\n\nOn the third day she walked back. The narrow gate still wanted her own name. She gave it. The steep road did not charge her for someone else’s life. The wide gate stood open behind her, still willing, still expensive." }
+              ],
+              rubric: [
+                "You can follow the surface: two gates, a borrowed name, a toll, a return.",
+                "You state a second meaning the story keeps using.",
+                "You match at least three things, such as name, gate, and toll.",
+                "You do not add a topic the story never mentions.",
+                "The sentences make one paragraph."
+              ],
+              reference: "On the surface she chooses a wide gate with her sister’s name and pays more at every toll, then returns and gives her own name to the narrow gate. The second line is about living under a borrowed identity. Her name matches the steep road that stays hers. The sister’s name matches the easy gate. The rising toll matches the cost of keeping the borrow. A budget is not in the story, so it is not the allegory.",
+              okSay: "Three matches that the text keeps using are enough to show the second line. Your wording of that line can differ if the pairs stay on the page. The page did not grade the paragraph."
             }
           ],
           name: { title: "Allegory (讽喻)", body: "An allegory is a story that works as a surface story and, at the same time, has a second line of meaning: characters, events, and settings stand for ideas or for another story, and the matches continue through the work. It is longer than one metaphor. It is less willing than a fable to print a single moral and stop. A fable can feel allegorical, and the forms are not identical: the fable’s aim is one performed lesson, often stated; the allegory’s aim is the sustained correspondence. If you cannot keep matching the second line from the text, the second line is a topic you brought. “Count to three matches” is only a teaching aid, not the definition." },
@@ -571,6 +727,35 @@
                 { t: "Yes. A one-scene play is still a play. Do not invent the missing acts.", ok: true, say: "Same discipline as the five-stage plot tool. Acts and scenes are available divisions. Use the ones the script has. A single scene can hold a full action." },
                 { t: "It became a novel, because it is short.", ok: false, say: "Length does not add a narrator. If it is still dialogue and directions, it is still a script." }
               ]
+            },
+            {
+              kind: "oral",
+              label: "Read a scene aloud",
+              prompt: "Read the scene aloud twice, lines and directions. Say the directions in your own checking voice, not as if the character speaks them. The timer only checks that you stayed at least thirty-five seconds each time. It does not grade the performance.",
+              passage: "Scene 2. The library desk, the next afternoon.\n\nROSA: I turned the board around.\nMINA: I heard.\nROSA: The numbers were yours.\nMINA: Then they stay mine.\n(Rosa sets a blank sheet on the desk. She does not look at the old graph.)\nROSA: I bought a timer. The new line is crooked.\nMINA: Crooked is still a line you timed.\n(Mina slides a pencil across. She does not smile.)\nMINA: Write your name on the blank one only.\nROSA: I will.",
+              minSeconds: 35,
+              repeats: 2,
+              checks: [
+                { id: "words", prompt: "I read both speakers and did not skip the crooked line." },
+                { id: "pause", prompt: "I did not speak the parentheses as if Rosa were saying them." },
+                { id: "stress", prompt: "I let the two voices sound different. I did not give every word the same push." }
+              ],
+              question: {
+                prompt: "What can an audience see or hear that a narrator does not explain?",
+                options: [
+                  { t: "Rosa has a blank sheet, Mina will not smile, and the old numbers stay Mina’s.", ok: true, say: "Those are on the stage: a prop, a direction, and a line. The page can check this. It cannot grade how you sounded." },
+                  { t: "Rosa’s private shame, in a sentence the script never gives.", ok: false, say: "No narrator reports a feeling. You would be writing the inside the scene does not speak." },
+                  { t: "That this is a new play, because a day has passed.", ok: false, say: "The heading says Scene 2, the next afternoon. Time passed inside one play. It is not a new play." }
+                ]
+              },
+              limit: {
+                prompt: "What did the page measure?",
+                options: [
+                  { t: "Whether I acted well.", ok: false, say: "The page did not see you. A listener could. The timer cannot." },
+                  { t: "That I answered from the scene, and that I spent at least thirty-five seconds twice. Not the performance.", ok: true, say: "That is the limit. Reading aloud here is practice, not a scored play." }
+                ]
+              },
+              okSay: "You read the scene twice and stayed with what an audience could get. The page did not grade the voices."
             }
           ],
           name: { title: "Act and scene (幕与场)", body: "The cast is the list of roles who may return when the stage changes. An act is a major division of a play. A scene is a smaller division, often one place and one stretch of time. A scene can change without a new act. A play can be one scene long. Read the script’s labels. Do not invent acts so that the play matches a pattern you prefer. Understanding a scene includes saying what changed: place, time, or who is on stage." },

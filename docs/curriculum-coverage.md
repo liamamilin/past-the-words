@@ -185,7 +185,7 @@ These are original. They sit inside existing steps. A term in a choice is not co
 | --- | --- | --- | --- | --- |
 | The Cup on the Table | Narrative | 194 | t11 / t11s1, and aloud in t23 / t23s1 | Separates core events from the dog, the lamp, and the green rail. Explains how the false blame develops. Reads it aloud twice and answers what remains after the washing. |
 | The Last Bus | Narrative | 223 | t8 / t8s5, and silently in t23 / t23s1 | Chooses a theme sentence the ending can pay, against a topic word and a moral. Silent log asks what Jun loses. |
-| Why Leaves Change Color | Informational | 193 | t4 / t4s4, and silently in t23 / t23s1 | Names the cause the article claims for gold leaves, and rejects cold paint and raking. Silent log asks the same explanation. |
+| Why Leaves Change Color | Informational | 218 | t4 / t4s4, and silently in t23 / t23s1 | Names the cause the article claims for gold leaves, and rejects cold paint and raking. Silent log asks the same explanation. |
 | How a Library Card Works | Informational | 192 | t5 / t5s2 | Says the job is explanation, and notices where the article limits a claim to “many libraries.” |
 | After Supper | Descriptive | 156 | t5 / t5s1 | Says the paragraph order guides the eye through one room, and that “then” would invent a plot. |
 | Keep the Creek Path Open | Persuasive letter | 155 | t21 / t21s2 | Separates the request, the checkable count, the labeled judgment, and the leap the letter itself refuses. |
@@ -194,6 +194,28 @@ These are original. They sit inside existing steps. A term in a choice is not co
 | Kitchen confession | One-scene play | 113 | t14 / t14s1 | Reads cast, dialogue, and directions, and does not speak the directions. |
 
 Facts in the leaf article follow the U.S. Forest Service account of fall color and the Minnesota DNR account of tannins: chlorophyll masks other pigments; carotenoids already in the leaf show as yellow and orange when chlorophyll declines; anthocyanins are made in autumn in some species; brown involves cell breakdown and tannins, and not every tree follows the same path. Cold alone is not a dye. The library article separates the card, which identifies the borrower, from the system, which records loans and due dates. It says “many” and “usually” where local rules differ.
+
+## Further readings
+
+These were added inside existing steps. They do not add a path or a step. Several are marked as shapes written for this course, not as tales collected from a real community.
+
+| Piece | Kind | Step | Practice |
+| --- | --- | --- | --- |
+| The Blank Side | Realistic fiction | t10 / t10s4 | What Rosa’s actions show, and whether she changes |
+| Saturday on Halsted | Historical fiction, Hull House 1889–1895 | t12 / t12s5 | Checkable frame versus invented Saturday |
+| Mae Jemison account, plus a labeled practice autobiography | Biography and a made first-person voice | t13 / t13s1 | Two record-facts, and a different promise |
+| The Lamp That Would Not Cross | New story in a fairy-tale shape | t13 / t13s2 | Wonder as a rule of the tale, not a collected folktale |
+| The Bell That Walked | Legend shape, not a collected town tale | t13 / t13s3 | What must not be cited as a measurement |
+| The Moth and the Lantern | Fable | t13 / t13s4 | A moral the events pay |
+| The Left Shoe | Mystery | t13 / t13s5 | A fair culprit and a distraction |
+| The Wide Gate | Allegory | t13 / t13s6 | A second line with matches from the text |
+| Grey Step door tale, read aloud | Fantasy | t12 / t12s2 | What the town treats as normal; voice not scored |
+| Library desk, Scene 2, read aloud | Drama | t14 / t14s2 | What an audience can get; voice not scored |
+| Letter at the gate, read aloud | Poem in two stanzas | t18 / t18s1 | What the second stanza adds; voice not scored |
+| Two Bees, One Flower | Compare and contrast | t5 / t5s3 | Both names, one likeness, one difference |
+| The Blue Thread | Story for foreshadowing | t11 / t11s6 | A hint that is not the ending’s only cause |
+| Eastern monarch migration | Informational, silent | t4 / t4s4 | Cause of the trip; rate is not the prize |
+| Rosa’s graph, as a writing situation | Narrative paragraph | t22 / t22s1 | Acts and a turn, not the word honest |
 
 ## Content completeness
 

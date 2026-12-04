@@ -542,6 +542,21 @@
                 { t: "Yes. Three traits make a plot.", ok: false, say: "A stranger cannot retell an event. Traits without acts are a character label, not a narrative. The technique of showing was skipped." },
                 { t: "No. There is no act and no turn. The structure’s slots are empty.", ok: true, say: "You caught the empty slot. Good narrative writing, at this level, shows the act, keeps a turn, and uses words whose force matches the event. Adjectives may visit. They may not replace the scene." }
               ]
+            },
+            {
+              kind: "write",
+              label: "A different turn",
+              minWords: 40,
+              prompt: "New situation, from a story you can picture without copying it. Rosa put her name on a graph she did not measure. At the fair she told the judge. On Saturday she timed the cups herself. Write one paragraph that shows those acts. Do not rely on the word honest. The page cannot grade it. Check the lines, revise any unmet line, then look at one possible answer.",
+              rubric: [
+                "A stranger could retell the copying, the telling, and the new trial.",
+                "There is a turn from the copied graph to her own numbers.",
+                "You did not replace the acts with only “she was honest.”",
+                "The graph or the timer is specific enough to picture.",
+                "The sentences make one paragraph."
+              ],
+              reference: "Rosa copied Mina’s graph and wrote her own name above the line. At the fair she told the judge the numbers were not hers and turned the board to the curtain. Mina said the line had to stay hers. On Saturday Rosa bought a timer and ran the cups at her own sink. The new line was crooked, and it was the one she had timed.",
+              okSay: "The reference is one way to show the copy, the speech, and the new trial. Yours can use other true acts from that situation. The page did not grade the paragraph."
             }
           ],
           name: { title: "Writing a narrative", body: "A short narrative contains events, a problem, and a turn a reader can retell. Techniques that serve that job: show the act instead of only naming a trait, choose verbs with the right force, and do not wander into a different day. This is not a full composition course. It is the transfer from reading narrative structure to writing a piece whose structure a reader can check. If the draft can be summarized only as “she was good,” it is not finished." },

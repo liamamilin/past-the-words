@@ -631,6 +631,35 @@
                 { t: "No. Stanzas must come in pairs.", ok: false, say: "A poem can be one stanza. The group is the whole poem. Pairs are a pattern some poems use, not the definition." },
                 { t: "Yes. The whole poem is one stanza, one group of lines.", ok: true, say: "You do not invent a second stanza to satisfy a diagram. One unit is allowed. Later, rhyme may organize lines inside that unit." }
               ]
+            },
+            {
+              kind: "oral",
+              label: "Read a poem aloud",
+              prompt: "Read both stanzas aloud, twice. The blank line is a pause, not a word you say. The timer only checks twenty-five seconds each time. It does not grade the poem or your voice.",
+              passage: "The last bus left her at the gate.\nThe road beyond was dry.\nShe found a letter, torn and late,\nand did not walk on by.\n\nThe name inside she did not know.\nShe walked until a light.\nShe knocked, and gave the letter so\nthe name could have the night.",
+              minSeconds: 25,
+              repeats: 2,
+              checks: [
+                { id: "words", prompt: "I read both stanzas, including the letter and the knock." },
+                { id: "pause", prompt: "I paused at the blank line between the stanzas." },
+                { id: "stress", prompt: "I let an end word take weight when the rhyme asked for it. I did not flatten every word." }
+              ],
+              question: {
+                prompt: "What does the second stanza do that the first does not?",
+                options: [
+                  { t: "She finds the letter and stops. The second stanza is only the same event again.", ok: false, say: "The first stanza is the finding and the choice to stop. The second is the walk, the knock, and the giving." },
+                  { t: "She carries the letter to a house and gives it to the name. That is a new step, not a repeat of the gate.", ok: true, say: "Two groups, two jobs. The page can check that split. It cannot hear whether your pause at the break was clear." },
+                  { t: "It explains the poet’s private childhood.", ok: false, say: "No childhood is in the poem. The second stanza is an action, not a biography." }
+                ]
+              },
+              limit: {
+                prompt: "What did the page measure?",
+                options: [
+                  { t: "The beauty of my reading.", ok: false, say: "Beauty is not a score this page can make. It did not hear you." },
+                  { t: "That I answered from the poem, and that I spent at least twenty-five seconds twice. Not my voice.", ok: true, say: "The timer is a floor. A person listening could say more. The page cannot." }
+                ]
+              },
+              okSay: "You read the poem twice and said what the second stanza adds. The page did not grade the sound."
             }
           ],
           name: { title: "Stanza (诗节)", body: "A stanza is a group of lines in a poem, set off as a unit, often by a blank line. It works a little like a paragraph: it holds a step of the poem. A break between stanzas is larger than a line break inside the group. A poem may have one stanza or many. Do not call every line a stanza. Do not call the blank line a rhyme. When you read a stanza, say what that group is doing that the next group is not." },

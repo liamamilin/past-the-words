@@ -183,6 +183,24 @@
                 { t: "Hold both. The statement claims bravery. The sleeve shows hiding. The gap is the characterization, until a later act settles it.", ok: true, say: "Characterization (人物塑造) is the total of the methods. When they conflict, you do not delete the inconvenient one. You read the gap. A later confession could change the balance. This moment does not let the adjective erase the sleeve." },
                 { t: "Ignore both. Characters cannot be known.", ok: false, say: "They can be known partially, from evidence. Refusing every method is not careful. It is quitting." }
               ]
+            },
+            {
+              kind: "write",
+              label: "A whole person",
+              minWords: 40,
+              prompt: "Read the story. In one paragraph of your own words, say what Rosa does, what that action shows, and whether she is the same at the end as on Thursday night. Point to at least two moments. Do not call her brave and stop. The page cannot grade this paragraph. Check the lines yourself, revise any line you mark unmet, then look at one possible answer.",
+              passages: [
+                { h: "The Blank Side", t: "The science fair was on Friday, in the gym that smelled of floor wax. Rosa’s question was small and real: which cup keeps water warm longer, a foam cup or a glass one? She had planned three trials. On Thursday the kitchen timer stuck at 2:11. Her brother tipped the pot. The only numbers she had were a puddle and a clock that would not move.\n\nMina, at the next table, had a graph in light pencil, a line that rose and then went flat. “Use mine,” Mina said, not looking up. “Change the title. Nobody reads the numbers.”\n\nRosa copied the line that night. She titled the board Foam Against Glass and wrote her own name at the top. The pencil was Mina’s. In the morning she stood in the wax smell and watched a judge’s finger stop on the flat part, the part she had never timed.\n\nMina was two tables down, explaining her own board in a steady voice. She had not ordered Rosa to lie. She had offered a shortcut. Rosa could hear the difference now.\n\nShe spoke before the judge wrote a score. “Those numbers are not mine. I copied Mina’s graph. My timer broke. I don’t have a result.” The pen stopped. Mina looked over, not angry and not kind. “Then say that,” Mina said. “Don’t put my line under your name.”\n\nRosa turned the board so the graph faced the curtain. She told the next judge the same sentence. There was no ribbon. She walked home with the blank side out. On Saturday she bought a cheap timer with her own money, ran the three trials at the sink, and wrote the crooked numbers on a new sheet. They were not as smooth as Mina’s line. They were the ones the water had made.\n\nOn Sunday she pinned the new sheet over the old board. Mina’s pencil still made a ridge under the paper. Rosa left the ridge. Covering a copied line was not the same as pretending she had never copied it. Her brother asked who won. “Nobody,” she said. “I told them the first line was stolen. The second line is short.” He shrugged. The shrug was not a prize. The timer on the counter still worked, and the sink still smelled faintly of the warm water." }
+              ],
+              rubric: [
+                "You say what Rosa does on Friday and what she does on Saturday.",
+                "You use at least two moments from the story, not only the word honest.",
+                "You say whether she changes, and you do not invent a feeling the story never shows.",
+                "You do not copy a whole paragraph of the story.",
+                "The sentences make one paragraph."
+              ],
+              reference: "On Thursday night Rosa copies Mina’s graph and puts her own name on it. On Friday she tells the judge the numbers are not hers and turns the board around. On Saturday she runs the trials herself and keeps the crooked results. The copying shows she wanted a smooth board more than a true one. The speech and the new timer show she will not leave Mina’s line under her name. She is not the same at the end, because she replaces the stolen line with her own.",
+              okSay: "One reading can point to the copied line, the speech in the gym, and the Saturday timer. Yours may weigh those moments differently. The page did not grade the paragraph."
             }
           ],
           name: { title: "Characterization (人物塑造)", body: "Characterization is how a text builds a person in the reader’s mind. The usual methods are direct statement (“she was brave”), action, speech, private thought, and other characters’ reactions. Direct statement is fast. Action and speech let you test it. If the methods conflict, keep the conflict. Do not let the adjective delete the act. Character analysis is this work: list the methods, then say what they support together or where they split." },
@@ -532,6 +550,24 @@
                 { t: "Ordinary unused detail. The sleeve was already working in scene after scene, so it is ongoing description, not a hint waiting in silence.", ok: true, say: "Foreshadowing prepares a later development. A detail with no later connection is ordinary detail. A detail that keeps doing its job from the start is background or ongoing plot, not a hint." },
                 { t: "A flashback. It came from the past.", ok: false, say: "Nothing jumped back in time. The ribbon is an object in the present scene. You swapped a plot term for a time term." }
               ]
+            },
+            {
+              kind: "write",
+              label: "Another hint",
+              minWords: 40,
+              prompt: "Read this story, which you have not used for the ribbon. In one paragraph, say whether the blue thread is foreshadowing, and why. Remember that a hint need not be the only way the ending could happen. The page cannot grade this. Check the lines, revise any unmet line, then look at one possible answer.",
+              passages: [
+                { h: "The Blue Thread", t: "On Monday Lila found a blue thread on the stair and wound it around her finger. She did not know which coat it had left. She put it in a cup by the sink and forgot it.\n\nOn Friday her brother came home without his scarf. He was shivering, and he was angry at himself. “It caught on the bridge rail,” he said. “The rail has a splinter that grabs blue.” Lila looked at the cup. The thread was the same blue as the scarf. She held it out. He did not need it to know the scarf was gone. The splinter and his bare neck already told that. Still, when he saw the thread, he stopped being angry at the whole morning and laughed once. “So it came home ahead of me,” he said.\n\nThe thread had sat in the cup all week, doing nothing, until that sentence made the Monday stair worth reading again." }
+              ],
+              rubric: [
+                "You say what the thread does on Monday and what it does on Friday.",
+                "You judge it as a hint, not as the only cause of the lost scarf.",
+                "You do not call every early detail foreshadowing. This one earns it.",
+                "You use the story, not the ribbon example.",
+                "The sentences make one paragraph."
+              ],
+              reference: "The blue thread on Monday looks idle in a cup. On Friday it matches the scarf the rail tore, and it makes Lila reread the stair. Her brother could already tell the scarf was gone from the splinter and his cold neck, so the thread is not the cause the ending must have. It is still foreshadowing, because it prepared the moment and changed how the earlier detail feels.",
+              okSay: "The cup and the Friday match are the hint. The splinter shows the ending could stand without the thread. The page did not grade the paragraph."
             }
           ],
           name: { title: "Foreshadowing (伏笔)", body: "Foreshadowing is an earlier hint or preparation for later development. It can suggest what is coming, build expectation, prepare a character’s action, or make an earlier detail worth rereading. It often looks idle at first. It does not have to be a cause the ending cannot do without. Deletion is a supporting judgment: if removing the detail breaks a later hinge, that is one reason to call it foreshadowing, not the definition. A detail the text never connects to a later development is ordinary detail, not foreshadowing. A detail that is already working in every scene is background or ongoing plot, not a hint waiting. Do not call a guess on page one foreshadowing until the text gives it something later to prepare." },
