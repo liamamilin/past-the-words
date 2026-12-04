@@ -188,7 +188,7 @@ Course-written pieces are original. Public-domain works are named and sourced; a
 | Why Leaves Change Color | Informational | 218 | t4 / t4s4, and silently in t23 / t23s1 | Names the cause the article claims for gold leaves, and rejects cold paint and raking. Silent log asks the same explanation. |
 | How a Library Card Works | Informational | 192 | t5 / t5s2 | Says the job is explanation, and notices where the article limits a claim to “many libraries.” |
 | What a Beaver Dam Changes | Informational | 195 | t5 / t5s2 | Traces water-to-pond cause and effect, then keeps both habitat gains and losses visible. |
-| The Bench at Maple Stop | Three-chapter realistic fiction | 685 | t20 / t20s4 | Uses events across three chapters to analyze character change and the work done by setting. |
+| The Bench at Maple Stop | Twelve-chapter realistic fiction | 2,024 | t20 / t20s4 | Reads a continuous story and writes a book response using events across twelve chapters to analyze character change, setting, and evidence. |
 | After Supper | Descriptive | 156 | t5 / t5s1 | Says the paragraph order guides the eye through one room, and that “then” would invent a plot. |
 | Keep the Creek Path Open | Persuasive letter | 155 | t21 / t21s2 | Separates the request, the checkable count, the labeled judgment, and the leap the letter itself refuses. |
 | Porch Light | Poem, three ABAB stanzas | 69 | t18 / t18s2 | Labels the end-rhyme pattern across the whole poem. |
@@ -229,6 +229,7 @@ These were added inside existing steps. They do not add a path or a step. Severa
 - **The Swing:** Robert Louis Stevenson, from *A Child’s Garden of Verses* (1885), public-domain text checked against the Academy of American Poets: https://poets.org/poem/swing
 - **What a Beaver Dam Changes:** an original student-facing summary checked against National Park Service accounts of beaver habitat and dam effects: https://www.nps.gov/mnrr/learn/nature/beaver.htm, https://www.nps.gov/articles/000/acadbeavers.htm, and https://www.nps.gov/articles/000/bdas.htm
 - **The Bench at Maple Stop:** original course fiction written for this reading sequence.
+- **Jane Goodall biographical selection:** original summary checked against the Jane Goodall Institute's timeline and biography: https://janegoodall.org/jgi-timeline/ and https://janegoodall.org/jane-goodalls-story/
 
 ## Content completeness
 
@@ -240,7 +241,7 @@ The previous single score of 86/100 is withdrawn. It mixed objective tracking wi
 | Tracked reading objectives | 133 tracked objectives: 114 Direct, 17 Adapted, 2 Partial. Biblical worldview is an explicit scope exclusion. | Broad coverage; performance still varies |
 | Timed reading | 25 original narrative and informational selections, each with one comprehension quiz and its own time/missed-word record. | Complete for the printed selection count |
 | Short literary library | Stories, nonfiction, a traditional folktale retelling, poems, and a play are present. | Partial; breadth and sustained reading remain limited |
-| Sustained reading | The longest original story is 685 words across three chapters. | Incomplete; no substantial continuous novel or biographical novel yet |
+| Sustained reading | The Bench at Maple Stop is 2,024 words across twelve chapters and ends with a cumulative book-response task. The biographical reading is still a short selection, not a sustained biographical work. | Partially met; sustained fiction is present, sustained biography remains incomplete |
 | Transfer and review | Several concepts recur in later tasks, but many are still practiced mainly once or on short examples. | Incomplete |
 | Oral reading performance | Learners read aloud, but the page cannot independently assess accuracy, fluency, expression, volume, or poise. | Adapted / not externally verified |
 | Open writing | Writing tasks support paragraph drafting and self-checking; the page does not judge writing quality. | Adapted / not externally verified |
