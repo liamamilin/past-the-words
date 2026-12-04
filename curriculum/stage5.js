@@ -54,7 +54,45 @@
                 { t: "Narrow the claim. The cluster fits the two short scenes and does not describe this third piece.", ok: true, say: "Comparing works includes the one that does not match. You do not protect a fingerprint by hiding a counterexample. Maybe the third is a different mode. Say so." },
                 { t: "Decide the third is by someone else, because it feels different.", ok: false, say: "The signature is the evidence you were given. Disliking the break is not a reason to reassign the author." }
               ]
+            },
+            {
+              "kind": "log",
+              "label": "Timed reading · Narrative · Two Visits to the Pond",
+              "prompt": "Read the passage silently. Record the seconds you used and the words you missed; enter 0 if you missed none. Then answer the comprehension question. Your rate is information, not a prize.",
+              "entries": [
+                {
+                  "id": "timed-two-pond-visits",
+                  "label": "Narrative · Two Visits to the Pond",
+                  "type": "narrative",
+                  "passage": "On the first visit, Mara reached the pond before sunrise. Mist covered the water, and a single duck crossed the pale surface. She sat on the wooden step and listened until the town began to wake.\n\nThree weeks later, she returned at noon. The water was clear, the reeds moved in a warm wind, and children were throwing small stones near the bank. Mara sat on the same step. This time she opened her notebook and drew the line where the reeds met the water.\n\nShe wrote two sentences beneath the drawings: \"The pond keeps its own time.\" The place had not changed its name, but the light and the people made it feel different. Mara kept both visits in the same notebook.",
+                  "wordCount": 123,
+                  "questions": [
+                    {
+                      "prompt": "Which detail is repeated to connect the two visits?",
+                      "options": [
+                        {
+                          "t": "Mara sits on the same wooden step beside the pond",
+                          "ok": true,
+                          "say": "The repeated place links the scenes while the time, light, and activity change."
+                        },
+                        {
+                          "t": "A duck crosses the water on both visits",
+                          "ok": false,
+                          "say": "The duck appears only in the first visit."
+                        },
+                        {
+                          "t": "Children throw stones during both visits",
+                          "ok": false,
+                          "say": "The children appear only in the second visit."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "okSay": "You completed one timed reading and checked its meaning. The record is useful only beside accuracy and comprehension."
             }
+
           ],
           name: { title: "Works by the same author", body: "Comparing works by one author means looking for choices that hold when the plot changes, and for choices that do not. A repeated cluster — sentence length, what gets named, what never gets named — is evidence of style. A repeated topic is evidence of interest, not automatically of style. Two works are a start, not a law. A later work can limit the claim. You describe the cluster. You do not grade the author." },
           exit: "You can see a hand across plots. Two writers can attempt the same kind of job and still not share that hand."
@@ -256,7 +294,45 @@
                 { t: "Yes. One chair proves a friendless life.", ok: false, say: "One chair supports a guess about this moment. A whole city’s worth of friends is not on the page. The conclusion outruns the evidence." },
                 { t: "No. You can infer a lonely moment. You cannot inventory her life from a chair.", ok: true, say: "Drawing a conclusion from description means stopping where the details stop. A wider conclusion needs wider evidence. This is the same “able to lose” rule, applied to a picture of a room." }
               ]
+            },
+            {
+              "kind": "log",
+              "label": "Timed reading · Informational · The Dry Creek Bed",
+              "prompt": "Read the passage silently. Record the seconds you used and the words you missed; enter 0 if you missed none. Then answer the comprehension question. Your rate is information, not a prize.",
+              "entries": [
+                {
+                  "id": "timed-dry-creek",
+                  "label": "Informational · The Dry Creek Bed",
+                  "type": "informational",
+                  "passage": "A dry creek bed may look like an empty strip of stones, but it still has a job. During a storm, water can move through the channel and away from nearby paths. When the weather is dry, the stones and sand remain visible, and small plants may grow between them.\n\nThe banks are often higher than the center. That shape helps guide water through the channel instead of across the surrounding ground. After heavy rain, a person may see fresh leaves caught between stones or a new line of mud along the bank.\n\nThe creek bed is not broken because it is dry today. Its shape shows where water can travel when rain returns.",
+                  "wordCount": 114,
+                  "questions": [
+                    {
+                      "prompt": "What can a reader infer from the mud line along the bank after rain?",
+                      "options": [
+                        {
+                          "t": "Water recently moved through the creek bed",
+                          "ok": true,
+                          "say": "The mud line is evidence left by moving water."
+                        },
+                        {
+                          "t": "The creek bed has been paved",
+                          "ok": false,
+                          "say": "The passage describes stones, sand, and plants, not pavement."
+                        },
+                        {
+                          "t": "The plants have stopped growing forever",
+                          "ok": false,
+                          "say": "The text says small plants may grow there during dry weather."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "okSay": "You completed one timed reading and checked its meaning. The record is useful only beside accuracy and comprehension."
             }
+
           ],
           name: { title: "Conclusions from description", body: "Descriptive text often implies what it does not state. An inference draws that implication from sensory evidence. An evaluation judges the person or the writing. A conclusion is warranted only as far as the details reach. “The lamp stays off” can support a reading of this moment. It cannot, alone, support a biography. Say which drawer you are in. Do not write “the text says she is lonely” when the text says the lamp stayed off." },
           exit: "You can stop a descriptive conclusion where the details stop. An argument is built to push a conclusion, and it will mix checkable claims with judgments on purpose."
