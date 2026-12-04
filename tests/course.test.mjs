@@ -481,10 +481,25 @@ test("the extended reading library includes long and attributed complete texts",
   assert.match(passageText("t18s2"), /The Swing — Robert Louis Stevenson/);
 
   const longStory = passageText("t20s4");
-  assert.match(longStory, /Chapter One: Sandpaper/);
-  assert.match(longStory, /Chapter Two: The Rain/);
-  assert.match(longStory, /Chapter Three: The Strip/);
-  assert.ok(logic.wordCount(longStory) > 500, "the multi-chapter story should exceed 500 words");
+  for (const chapter of [
+    "Chapter One: Sandpaper",
+    "Chapter Two: The Rain",
+    "Chapter Three: The Strip",
+    "Chapter Four: The Notice",
+    "Chapter Five: The Photograph",
+    "Chapter Six: Three Columns",
+    "Chapter Seven: The Detour",
+    "Chapter Eight: The Record",
+    "Chapter Nine: The Meeting",
+    "Chapter Ten: The Repair Plan",
+    "Chapter Eleven: The Storm",
+    "Chapter Twelve: Another Day"
+  ]) assert.ok(longStory.includes(chapter), "missing " + chapter);
+  assert.ok(logic.wordCount(longStory) > 2000, "the twelve-chapter story should exceed 2,000 words");
+
+  const analysis = stepById("t20s4");
+  assert.match(analysis.name.body, /Niko/);
+  assert.doesNotMatch(analysis.name.body, /Priya|the brother's talk|the cup and the bridge/);
 });
 
 
