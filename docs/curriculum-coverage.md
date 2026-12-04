@@ -227,7 +227,7 @@ These were added inside existing steps. They do not add a path or a step. Severa
 - **The Three Billy Goats Gruff:** the classroom version is a new, simplified retelling of a Norwegian traditional tale collected by Peter Christen Asbjørnsen and Jørgen Moe and translated by George Webbe Dasent. The public-domain English collection is *Popular Tales from the Norse*, Project Gutenberg eBook 8933: https://www.gutenberg.org/ebooks/8933
 - **Who Has Seen the Wind?:** Christina Rossetti, public-domain text checked against the Academy of American Poets: https://poets.org/poem/who-has-seen-wind
 - **The Swing:** Robert Louis Stevenson, from *A Child’s Garden of Verses* (1885), public-domain text checked against the Academy of American Poets: https://poets.org/poem/swing
-- **What a Beaver Dam Changes:** an original student-facing summary checked against National Park Service accounts of beaver habitat and dam effects: https://www.nps.gov/mnrr/learn/nature/beaver.htm and https://www.nps.gov/articles/000/acadbeavers.htm
+- **What a Beaver Dam Changes:** an original student-facing summary checked against National Park Service accounts of beaver habitat and dam effects: https://www.nps.gov/mnrr/learn/nature/beaver.htm, https://www.nps.gov/articles/000/acadbeavers.htm, and https://www.nps.gov/articles/000/bdas.htm
 - **The Bench at Maple Stop:** original course fiction written for this reading sequence.
 
 ## Content completeness
