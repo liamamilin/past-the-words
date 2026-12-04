@@ -550,7 +550,45 @@
               expect: [3],
               okSay: "“Hung” is the clue that does the work. A sports bat can be small, and it can be under a bridge if someone left it there. It does not hang the way this sentence means. Context is often one verb.",
               hint: "“Small” fits both senses. Look for the action a stick does not do."
+            },
+            {
+              "kind": "log",
+              "label": "Timed reading · Narrative · The Crane at the Marsh",
+              "prompt": "Read the passage silently. Record the seconds you used and the words you missed; enter 0 if you missed none. Then answer the comprehension question. Your rate is information, not a prize.",
+              "entries": [
+                {
+                  "id": "timed-crane",
+                  "label": "Narrative · The Crane at the Marsh",
+                  "type": "narrative",
+                  "passage": "At low tide, Eli walked beside the marsh with his aunt. A tall crane stood in the shallow water. It held still for so long that Eli thought it was a wooden post. Then the bird lifted one leg, bent its long neck, and stepped toward a fish.\n\n\"Is that a crane?\" Eli asked.\n\nHis aunt pointed to the bird's narrow beak. \"Yes. The word can also name a machine that lifts heavy things, but this one is alive.\"\n\nA truck was unloading boards near the bridge. Its crane swung a bundle of timber over the road. Eli watched the machine, then the bird. The same word named two things. The marsh and the beak helped him choose the right one.",
+                  "wordCount": 121,
+                  "questions": [
+                    {
+                      "prompt": "In the first paragraph, what does the word “crane” name?",
+                      "options": [
+                        {
+                          "t": "A tall bird standing in shallow water",
+                          "ok": true,
+                          "say": "The long neck, narrow beak, and movement toward a fish identify a bird."
+                        },
+                        {
+                          "t": "A machine lifting timber beside the bridge",
+                          "ok": false,
+                          "say": "That machine appears later. The first crane is standing in the marsh and moving like a bird."
+                        },
+                        {
+                          "t": "A wooden post used to mark the tide",
+                          "ok": false,
+                          "say": "Eli first mistakes the bird for a post, but it moves and catches a fish."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "okSay": "You completed one timed reading and checked its meaning. The record is useful only beside accuracy and comprehension."
             }
+
           ],
           name: { title: "Vocabulary in context (语境中的词义)", body: "A word you recognize can still be the wrong meaning. Context is the other words in the sentence or passage, used as evidence for which sense is working. You do not prove a sense by saying you have seen the word before. You prove it by showing which nearby words rule the other senses out." },
           exit: "You can feel which sense fits. A printed definition can still be the true definition of the sense this sentence is not using."
