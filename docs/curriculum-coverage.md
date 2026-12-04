@@ -179,7 +179,7 @@ The five stages and 23 paths are unchanged. Step count is still 115. This round 
 
 ## Complete reading materials
 
-These are original. They sit inside existing steps. A term in a choice is not counted as a complete text.
+Course-written pieces are original. Public-domain works are named and sourced; adaptations are labeled. All readings sit inside existing steps. A term in a choice is not counted as a complete text.
 
 | Piece | Kind | Words | Step | What the learner does with it |
 | --- | --- | --- | --- | --- |
@@ -187,6 +187,8 @@ These are original. They sit inside existing steps. A term in a choice is not co
 | The Last Bus | Narrative | 223 | t8 / t8s5, and silently in t23 / t23s1 | Chooses a theme sentence the ending can pay, against a topic word and a moral. Silent log asks what Jun loses. |
 | Why Leaves Change Color | Informational | 218 | t4 / t4s4, and silently in t23 / t23s1 | Names the cause the article claims for gold leaves, and rejects cold paint and raking. Silent log asks the same explanation. |
 | How a Library Card Works | Informational | 192 | t5 / t5s2 | Says the job is explanation, and notices where the article limits a claim to “many libraries.” |
+| What a Beaver Dam Changes | Informational | 195 | t5 / t5s2 | Traces water-to-pond cause and effect, then keeps both habitat gains and losses visible. |
+| The Bench at Maple Stop | Three-chapter realistic fiction | 685 | t20 / t20s4 | Uses events across three chapters to analyze character change and the work done by setting. |
 | After Supper | Descriptive | 156 | t5 / t5s1 | Says the paragraph order guides the eye through one room, and that “then” would invent a plot. |
 | Keep the Creek Path Open | Persuasive letter | 155 | t21 / t21s2 | Separates the request, the checkable count, the labeled judgment, and the leap the letter itself refuses. |
 | Porch Light | Poem, three ABAB stanzas | 69 | t18 / t18s2 | Labels the end-rhyme pattern across the whole poem. |
@@ -216,6 +218,17 @@ These were added inside existing steps. They do not add a path or a step. Severa
 | The Blue Thread | Story for foreshadowing | t11 / t11s6 | A hint that is not the ending’s only cause |
 | Eastern monarch migration | Informational, silent | t4 / t4s4 | Cause of the trip; rate is not the prize |
 | Rosa’s graph, as a writing situation | Narrative paragraph | t22 / t22s1 | Acts and a turn, not the word honest |
+| The Three Billy Goats Gruff (classroom retelling) | Norwegian traditional folktale | t13 / t13s2 | Repeated encounters, a changed final response, and source provenance |
+| Who Has Seen the Wind? | Public-domain poem by Christina Rossetti | t18 / t18s1 | Repeated stanza opening and changed images |
+| The Swing | Public-domain poem by Robert Louis Stevenson | t18 / t18s2 | End-rhyme scheme in the first stanza |
+
+## Source notes and rights
+
+- **The Three Billy Goats Gruff:** the classroom version is a new, simplified retelling of a Norwegian traditional tale collected by Peter Christen Asbjørnsen and Jørgen Moe and translated by George Webbe Dasent. The public-domain English collection is *Popular Tales from the Norse*, Project Gutenberg eBook 8933: https://www.gutenberg.org/ebooks/8933
+- **Who Has Seen the Wind?:** Christina Rossetti, public-domain text checked against the Academy of American Poets: https://poets.org/poem/who-has-seen-wind
+- **The Swing:** Robert Louis Stevenson, from *A Child’s Garden of Verses* (1885), public-domain text checked against the Academy of American Poets: https://poets.org/poem/swing
+- **What a Beaver Dam Changes:** an original student-facing summary checked against National Park Service accounts of beaver habitat and dam effects: https://www.nps.gov/mnrr/learn/nature/beaver.htm and https://www.nps.gov/articles/000/acadbeavers.htm
+- **The Bench at Maple Stop:** original course fiction written for this reading sequence.
 
 ## Content completeness
 
@@ -224,8 +237,8 @@ Not a claim that the course is finished at 100. The page still cannot hear a voi
 | Dimension | Score | Evidence |
 | --- | --- | --- |
 | Knowledge coverage | 25 / 30 | The tracked objectives are taught with a definition, a counterexample, and a task. Plot, theme, cause, description, information, persuasion, poetry, and drama now meet a complete text. Dialect, jargon, hyperbole, idiom, and some point-of-view work are still practiced on short examples. |
-| Reading materials | 20 / 25 | Nine original pieces cover the asked kinds: two stories, two articles, one description, one persuasive letter, two poems, one scene. They are complete short works, not chapters of a book. |
-| Reading practice | 16 / 20 | Those pieces are used for plot, conflict, theme, cause, description, informative purpose, persuasion, rhyme, line break, and drama. Oral reading has the short passage and the full cup story. Silent reading has four passages of two kinds, each with a meaning question. Meter, irony, and point of view are not reapplied to a long text. |
-| Writing | 11 / 15 | Narrative, description, comparison, problem and solution, cause and effect, sequence, chronology, and informative writing each ask for one paragraph of at least five sentences, a line-by-line check, and a revision when a line is unmet. The page does not judge the paragraph. These are not multi-paragraph essays. |
-| Course sequence | 8 / 10 | Still 5 stages, 23 paths, 115 steps, in the same order. New texts sit in the step that needs them. A full story is not in the first oral lesson. The full oral reading of that story is in the last trail. |
-| Total | 80 / 100 | Enough to start at lesson one and meet the core Grade 5 reading jobs on real, short, original texts. Not enough to call the course a full reader or a finished writing program. |
+| Reading materials | 23 / 25 | The library now includes short complete pieces, a three-chapter story, a sourced traditional folktale retelling, two public-domain poems, and several original nonfiction texts. It is broader and longer, but it is not yet a full year of varied reading. |
+| Reading practice | 18 / 20 | Learners use the longer texts for character and setting analysis, traditional-story structure, stanza development, rhyme scheme, and cause-and-effect explanation. The page still does not score oral expression or independently judge open writing. |
+| Writing | 12 / 15 | The new multi-chapter story and beaver article add evidence-based paragraph work. Writing remains mostly single-paragraph transfer, not a sustained multi-paragraph composition program. |
+| Course sequence | 8 / 10 | Still 5 stages, 23 paths, 115 steps, in the same order. New texts sit inside existing steps; no path or step has been added. |
+| Total | 86 / 100 | The course now has a more substantial reading library, including one complete multi-chapter story and attributed public-domain works. It is still not a full Grade 5 reader or a finished writing program. |
