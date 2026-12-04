@@ -10,7 +10,7 @@ Seed: I can recognize every word. Why might I still not have truly understood th
 
 The home page shows only the question you have reached. Finishing a trail hints the next question and does not teach it.
 
-Passages and poems are original. This is not a guide to any commercial reader.
+Course-written passages and poems are original. Public-domain works and retellings are identified with their sources and adaptation status. This is not a guide to any commercial reader.
 
 ## Open locally
 
