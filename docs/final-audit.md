@@ -65,7 +65,7 @@ Collaboration, in `t21s6`: the required path is labeled a solo adaptation and is
 
 Biblical worldview stays Excluded. That is a scope choice, not a completed lesson.
 
-Paths: 23. Steps: 115. Tasks: 231, of which 198 are choices.
+Paths: 23. Steps: 115. Tasks: 236, of which 200 are choices.
 
 ### Tests and deploy, for this branch
 
@@ -90,3 +90,20 @@ Failed tests block deploy because deploy needs the test job. A pull request does
 - Most tasks are still choices among readings.
 - The language-level question in `docs/language-difficulty.md` is unanswered. The course was not rewritten for a different audience.
 - Biblical worldview remains excluded.
+
+## Round 3 — reading library extension
+
+This round adds reading material inside existing steps. It does not change the sequence, page behavior, task types, or deployment workflow.
+
+- `t5s2`: a 195-word original informational article on beaver dams, including the difference between a dam and a lodge, habitat creation, and habitat loss.
+- `t13s2`: a simplified classroom retelling of the Norwegian traditional tale *The Three Billy Goats Gruff*, with collector, translator, edition, and adaptation status named.
+- `t18s1` and `t18s2`: complete public-domain poems by Christina Rossetti and Robert Louis Stevenson, used for stanza development and end-rhyme analysis.
+- `t20s4`: *The Bench at Maple Stop*, a 685-word original story in three chapters, used for character and setting analysis.
+- README, lesson-quality rules, and curriculum coverage now distinguish course-written work from sourced public-domain texts and labeled retellings.
+
+### Validation
+
+- GitHub Actions run `47285944354`: `node --test tests/course.test.mjs` — 13 passed, 0 failed.
+- The deploy job was skipped because this is a pull request. The live site was not changed.
+- The browser UI suite was not rerun in this round; no UI or interaction code changed.
+- PR #4 is stacked on PR #3's branch. It is not merged and does not deploy.
