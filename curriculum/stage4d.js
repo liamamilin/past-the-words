@@ -721,6 +721,15 @@
             },
             {
               kind: "choice",
+              label: "A trap",
+              prompt: "Do “through” and “though” rhyme?",
+              options: [
+                { t: "Yes. They share most of their letters.", ok: false, say: "Rhyme is sound. Those two do not share an ending sound in ordinary speech. Spelling is the trap." },
+                { t: "No. The ending sounds differ. Letters are not the test.", ok: true, say: "Exact rhyme is an ending sound you can hear: day/say, light/sight. A rhyme scheme is built from those heard matches. If you label by spelling, you will invent a pattern the poem does not sound." }
+              ]
+            },
+            {
+              kind: "choice",
               label: "A complete published poem",
               prompt: "Read all three stanzas. What is the end-rhyme scheme of the first stanza?",
               passages: [
