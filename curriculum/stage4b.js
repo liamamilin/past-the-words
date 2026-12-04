@@ -201,7 +201,45 @@
               ],
               reference: "On Thursday night Rosa copies Mina’s graph and puts her own name on it. On Friday she tells the judge the numbers are not hers and turns the board around. On Saturday she runs the trials herself and keeps the crooked results. The copying shows she wanted a smooth board more than a true one. The speech and the new timer show she will not leave Mina’s line under her name. She is not the same at the end, because she replaces the stolen line with her own.",
               okSay: "One reading can point to the copied line, the speech in the gym, and the Saturday timer. Yours may weigh those moments differently. The page did not grade the paragraph."
+            },
+            {
+              "kind": "log",
+              "label": "Timed reading · Narrative · The Lunch Box",
+              "prompt": "Read the passage silently. Record the seconds you used and the words you missed; enter 0 if you missed none. Then answer the comprehension question. Your rate is information, not a prize.",
+              "entries": [
+                {
+                  "id": "timed-lunchbox",
+                  "label": "Narrative · The Lunch Box",
+                  "type": "narrative",
+                  "passage": "Every morning, Asha packed two apples in her lunch box. Her brother said she should take one because he never wanted fruit. On Wednesday, she noticed that he had left his sandwich on the counter.\n\nAt lunch, Asha opened her box and placed one apple beside his sandwich. She did not say anything about the forgotten food. When he came back from the playground, she had already gone to return a library book.\n\nThe next morning, two apples were in her brother's lunch box. He had packed them himself. Asha saw them when he closed the lid, but she did not point them out. She only moved the lunch boxes closer together in the bag.",
+                  "wordCount": 115,
+                  "questions": [
+                    {
+                      "prompt": "Which action most strongly shows Asha's character?",
+                      "options": [
+                        {
+                          "t": "She quietly places an apple beside her brother's forgotten sandwich",
+                          "ok": true,
+                          "say": "The action shows care without a speech telling the reader what kind of person she is."
+                        },
+                        {
+                          "t": "Her brother says he never wants fruit",
+                          "ok": false,
+                          "say": "That tells us about the brother's preference, not Asha's character."
+                        },
+                        {
+                          "t": "Asha returns a library book",
+                          "ok": false,
+                          "say": "That is an ordinary action and gives less evidence about how she treats her brother."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "okSay": "You completed one timed reading and checked its meaning. The record is useful only beside accuracy and comprehension."
             }
+
           ],
           name: { title: "Characterization (人物塑造)", body: "Characterization is how a text builds a person in the reader’s mind. The usual methods are direct statement (“she was brave”), action, speech, private thought, and other characters’ reactions. Direct statement is fast. Action and speech let you test it. If the methods conflict, keep the conflict. Do not let the adjective delete the act. Character analysis is this work: list the methods, then say what they support together or where they split." },
           exit: "You can show how a person is built at one moment. A change from the beginning of the story to the end is a different claim."
@@ -511,7 +549,45 @@
                 { t: "A detour. This present door does not need the old damage.", ok: true, say: "The test is need. The scene can be a flashback in form and still be a detour in this story. Name the form, then judge the need." },
                 { t: "Foreshadowing, because it is earlier.", ok: false, say: "It is told later, about an earlier time, and then unused. Foreshadowing is an earlier hint that prepares a later development. This scene is not that hint. Do not swap the names." }
               ]
+            },
+            {
+              "kind": "log",
+              "label": "Timed reading · Narrative · The Station Clock",
+              "prompt": "Read the passage silently. Record the seconds you used and the words you missed; enter 0 if you missed none. Then answer the comprehension question. Your rate is information, not a prize.",
+              "entries": [
+                {
+                  "id": "timed-station-clock",
+                  "label": "Narrative · The Station Clock",
+                  "type": "narrative",
+                  "passage": "Mina stood beneath the station clock and watched the minute hand move. The platform had changed since she last came: the old wooden bench was gone, and a bright sign listed the new train times.\n\nThe clock reminded her of another morning. She was six, holding her mother's hand while they waited for the first train to the coast. Her mother had given her a paper bag with two warm rolls. Mina had dropped one, and a station worker had picked it up before it reached the track.\n\nThe memory ended when a train pulled in. Mina stepped back from the yellow line and checked the sign again. She was traveling alone this time, but she still carried a paper bag.",
+                  "wordCount": 121,
+                  "questions": [
+                    {
+                      "prompt": "Which part is the flashback?",
+                      "options": [
+                        {
+                          "t": "The memory of waiting at the station with her mother when she was six",
+                          "ok": true,
+                          "say": "The story leaves the present and briefly shows an earlier event."
+                        },
+                        {
+                          "t": "Mina watching the minute hand move now",
+                          "ok": false,
+                          "say": "That is part of the present scene."
+                        },
+                        {
+                          "t": "The train pulling in at the end",
+                          "ok": false,
+                          "say": "That returns the story to the present after the memory."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "okSay": "You completed one timed reading and checked its meaning. The record is useful only beside accuracy and comprehension."
             }
+
           ],
           name: { title: "Flashback (倒叙)", body: "A flashback is a scene from earlier in the story’s time, told after the present line of the story has already started. Page order and clock order disagree on purpose. The present turn either needs the scene or it does not. A single verb of memory (“she remembered her coat”) is not a flashback scene. Do not delete a flashback only to make the page match the clock. Do not keep it only because the dates were careful." },
           exit: "You can let the page leave the present and come back. An early detail that looks idle is a different problem: the ending may be the thing that gives it a job."
