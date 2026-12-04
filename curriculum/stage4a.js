@@ -128,7 +128,45 @@
               { t: "Knowing the memory. The voice cannot see inside his past unless he shows it.", ok: true, say: "The shake is evidence. The specific memory is a mind on the other side. A first-person narrator may guess it, and must not report it as known. That is the wall." },
               { t: "Neither. “I” may report anyone’s memory.", ok: false, say: "Then the pronoun would be decoration. The point of view would have no limit, which means you could not be wrong. That is not a point of view." }
             ]
-          }
+          },
+            {
+              "kind": "log",
+              "label": "Timed reading · Narrative · The Ticket in My Pocket",
+              "prompt": "Read the passage silently. Record the seconds you used and the words you missed; enter 0 if you missed none. Then answer the comprehension question. Your rate is information, not a prize.",
+              "entries": [
+                {
+                  "id": "timed-ticket-pocket",
+                  "label": "Narrative · The Ticket in My Pocket",
+                  "type": "narrative",
+                  "passage": "I kept the ticket in my coat pocket for three days. It was folded twice, and the ink had begun to fade where my thumb touched it. I had planned to show it to Dad after dinner, but each evening he came home tired and went straight to the kitchen to make tea.\n\nOn Thursday, I placed the ticket beside his keys. He picked it up and read the date. \"You saved the seat?\" he asked.\n\nI nodded. The ticket was for the school concert, where my class would play the short piece we had practiced since September. Dad put it back beside the keys. \"I'll be there,\" he said.\n\nI had carried the ticket because I wanted him to know. I had not known how to ask.",
+                  "wordCount": 128,
+                  "questions": [
+                    {
+                      "prompt": "What does the first-person narrator reveal that an outside observer might not know?",
+                      "options": [
+                        {
+                          "t": "The narrator wanted Dad to attend but was unsure how to ask",
+                          "ok": true,
+                          "say": "The narrator directly shares a private wish and uncertainty."
+                        },
+                        {
+                          "t": "Dad had already bought a ticket for himself",
+                          "ok": false,
+                          "say": "The passage says the narrator saved a seat; it does not say Dad bought a ticket."
+                        },
+                        {
+                          "t": "The class had stopped practicing in September",
+                          "ok": false,
+                          "say": "The class had practiced since September, not stopped then."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "okSay": "You completed one timed reading and checked its meaning. The record is useful only beside accuracy and comprehension."
+            }
+
         ],
         name: { title: "First-person point of view (第一人称)", body: "First-person point of view is told by an “I” who is a character. That voice can report its own thoughts, words, and what it can sense. It cannot honestly report another person’s private thoughts or a scene it did not witness, except as a guess. The pronoun is the hint. The test is the wall: could this person know that?" },
         exit: "You can test an “I.” A “she” is about to look like freedom from the wall, and it is not."
