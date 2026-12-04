@@ -109,5 +109,5 @@ This round adds content inside existing steps. It does not add or reorder trails
 - GitHub Actions is triggered by this pull-request update. Its result is pending.
 - The deploy job must remain skipped for this pull request. The live site is unchanged.
 - The course remains 5 stages, 23 paths, and 115 steps. Task count is 256; 200 are choice tasks. No new feature or task type was added.
-- The next major content gap is sustained reading: the longest original story is 685 words across three chapters. A substantial continuous novel and a biographical work, with chapter-level reading and cumulative analysis, are still needed.
+- Expanded The Bench at Maple Stop from three chapters to twelve chapters (2,024 words) and changed its final task into a cumulative book response using evidence across the work. Sustained fiction is now present; a sustained biographical work remains the next major content gap.
 
