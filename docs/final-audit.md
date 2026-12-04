@@ -65,7 +65,7 @@ Collaboration, in `t21s6`: the required path is labeled a solo adaptation and is
 
 Biblical worldview stays Excluded. That is a scope choice, not a completed lesson.
 
-Paths: 23. Steps: 115. Tasks: 236, of which 200 are choices.
+Paths: 23. Steps: 115. Tasks: 256, of which 200 are choices.
 
 ### Tests and deploy, for this branch
 
@@ -85,25 +85,29 @@ Failed tests block deploy because deploy needs the test job. A pull request does
 ### Still unresolved on this branch
 
 - The page cannot hear accuracy, fluency, volume, or poise. Those performances stay unverified.
-- Two silent entries are not a year of timed reading.
+- The 25 timed narrative and informational selections now match the printed selection count, but there is no full-year rate-growth chart or externally judged reading assessment.
 - A dishonest writing self-check can still be clicked.
 - Most tasks are still choices among readings.
 - The language-level question in `docs/language-difficulty.md` is unanswered. The course was not rewritten for a different audience.
 - Biblical worldview remains excluded.
 
-## Round 3 — reading library extension
+## Round 3 — reading library and timed-reading completion
 
-This round adds reading material inside existing steps. It does not change the sequence, page behavior, task types, or deployment workflow.
+This round adds content inside existing steps. It does not add or reorder trails or steps, change page behavior, add a task type, or change deployment.
 
-- `t5s2`: a 195-word original informational article on beaver dams, including the difference between a dam and a lodge, habitat creation, and habitat loss.
-- `t13s2`: a simplified classroom retelling of the Norwegian traditional tale *The Three Billy Goats Gruff*, with collector, translator, edition, and adaptation status named.
-- `t18s1` and `t18s2`: complete public-domain poems by Christina Rossetti and Robert Louis Stevenson, used for stanza development and end-rhyme analysis.
-- `t20s4`: *The Bench at Maple Stop*, a 685-word original story in three chapters, used for character and setting analysis.
-- README, lesson-quality rules, and curriculum coverage now distinguish course-written work from sourced public-domain texts and labeled retellings.
+- Added 20 original timed narrative and informational passages across 20 existing steps. Together with the five existing selections, the course now has 25 timed selections and 25 individual comprehension quizzes.
+- Every selection records seconds and missed words using the existing reading-log interaction. The passages are distributed through the course instead of being stacked into one screen.
+- The 20 additions cover vocabulary in context, chronological and sequential reading, evidence for structure, description, comparison, problem/solution, narrative events, inference, fact/opinion, prediction, author purpose, point of view, characterization, flashback, historical fiction, biography, repeated detail, and descriptive inference.
+- One biographical selection on Jane Goodall is an original summary checked against the Jane Goodall Institute's published timeline and biography: https://janegoodall.org/jgi-timeline/ and https://janegoodall.org/jane-goodalls-story/
+- Corrected escaped paragraph breaks in the four files changed for the previous reading-library extension. The added multi-paragraph passages now render as separate paragraphs rather than literal backslash-n characters.
+- Corrected the curriculum scope note: Past the Words targets only the Grade 5 Language Arts: Reading section on pages 95–96. Language Arts: Language and Penmanship/Creative Writing are separate sections and are not silently treated as missing from this Reading project.
+- Removed the previous 86/100 overall score. It mixed objective tracking with actual course completeness and was not a defensible measure.
 
 ### Validation
 
-- GitHub Actions run `47285944354`: `node --test tests/course.test.mjs` — 13 passed, 0 failed.
-- The deploy job was skipped because this is a pull request. The live site was not changed.
-- The browser UI suite was not rerun in this round; no UI or interaction code changed.
-- PR #4 is stacked on PR #3's branch. It is not merged and does not deploy.
+- The new regression test requires exactly 25 timed selections, unique IDs, accurate word counts, and one comprehension quiz per selection.
+- GitHub Actions is triggered by this pull-request update. Its result is pending.
+- The deploy job must remain skipped for this pull request. The live site is unchanged.
+- The course remains 5 stages, 23 paths, and 115 steps. Task count is 256; 200 are choice tasks. No new feature or task type was added.
+- The next major content gap is sustained reading: the longest original story is 685 words across three chapters. A substantial continuous novel and a biographical work, with chapter-level reading and cumulative analysis, are still needed.
+
