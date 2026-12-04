@@ -660,6 +660,20 @@
                 ]
               },
               okSay: "You read the poem twice and said what the second stanza adds. The page did not grade the sound."
+            },
+            {
+              kind: "choice",
+              label: "A published poem: the wind",
+              prompt: "Read the complete poem. What does the second stanza repeat and change?",
+              passages: [
+                { h: "Who Has Seen the Wind? — Christina Rossetti", t: "Who has seen the wind?\\nNeither I nor you.\\nBut when the leaves hang trembling,\\nThe wind is passing through.\\n\\nWho has seen the wind?\\nNeither you nor I.\\nBut when the trees bow down their heads,\\nThe wind is passing by." },
+                { h: "Source note", t: "Christina Rossetti, from Sing-Song: A Nursery Rhyme Book. This poem is in the public domain; the text is checked against the Academy of American Poets." }
+              ],
+              options: [
+                { t: "It repeats the question but changes the order of the speakers and gives a second visible sign: trees bowing instead of leaves trembling.", ok: true, say: "The repeated question holds the poem together. The second stanza changes the order of the speakers and gives another sign of wind. The wind stays unseen; its effects are the evidence." },
+                { t: "It introduces a new speaker who says that the wind can be seen directly.", ok: false, say: "Neither stanza claims to see the wind itself. Both point to what leaves and trees do when it passes." },
+                { t: "It changes the subject from wind to a storm that destroys the trees.", ok: false, say: "The poem gives no destruction. The trees bow, and the wind passes by. Do not add an event the lines do not state." }
+              ]
             }
           ],
           name: { title: "Stanza (诗节)", body: "A stanza is a group of lines in a poem, set off as a unit, often by a blank line. It works a little like a paragraph: it holds a step of the poem. A break between stanzas is larger than a line break inside the group. A poem may have one stanza or many. Do not call every line a stanza. Do not call the blank line a rhyme. When you read a stanza, say what that group is doing that the next group is not." },
@@ -707,11 +721,16 @@
             },
             {
               kind: "choice",
-              label: "A trap",
-              prompt: "Do “through” and “though” rhyme?",
+              label: "A complete published poem",
+              prompt: "Read all three stanzas. What is the end-rhyme scheme of the first stanza?",
+              passages: [
+                { h: "The Swing — Robert Louis Stevenson", t: "How do you like to go up in a swing,\\nUp in the air so blue?\\nOh, I do think it the pleasantest thing\\nEver a child can do!\\n\\nUp in the air and over the wall,\\nTill I can see so wide,\\nRiver and trees and cattle and all\\nOver the countryside—\\n\\nTill I look down on the garden green,\\nDown on the roof so brown—\\nUp in the air I go flying again,\\nUp in the air and down!" },
+                { h: "Source note", t: "Robert Louis Stevenson, from A Child’s Garden of Verses (1885). This poem is in the public domain; the text is checked against the Academy of American Poets." }
+              ],
               options: [
-                { t: "Yes. They share most of their letters.", ok: false, say: "Rhyme is sound. Those two do not share an ending sound in ordinary speech. Spelling is the trap." },
-                { t: "No. The ending sounds differ. Letters are not the test.", ok: true, say: "Exact rhyme is an ending sound you can hear: day/say, light/sight. A rhyme scheme is built from those heard matches. If you label by spelling, you will invent a pattern the poem does not sound." }
+                { t: "AABB: swing/blue, then thing/do.", ok: false, say: "Swing rhymes with thing, and blue rhymes with do. The first and third lines answer each other; the second and fourth do too." },
+                { t: "ABAB: swing/thing and blue/do.", ok: true, say: "The first stanza alternates its end sounds: swing and thing are A; blue and do are B. That is ABAB." },
+                { t: "ABCB: only the last two lines rhyme.", ok: false, say: "The first and third lines rhyme too. Check the sounds at all four line ends." }
               ]
             }
           ],
