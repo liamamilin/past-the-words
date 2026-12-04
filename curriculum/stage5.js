@@ -181,34 +181,34 @@
           concepts: ["character-setting-analysis"],
           reviewOf: ["characterization", "setting", "protagonist"],
           tag: "GROWTH · 04",
-          title: "A new story, the same two questions",
+          title: "A longer story, the same two questions",
           intro: "Definitions you can repeat are not analysis until you use them on a page that did not teach them.",
-          bridgeTitle: "The library closes in an hour, and Priya will not say why she needs the book",
+          bridgeTitle: "The marks on the bench have more than one story, and not every story is known",
           bridge: "This is a longer story, so do not try to hold all twelve chapters in your head at once. Follow one question as you read: how does Niko's understanding of the marks on the bench change? At first he wants to sand them away and finish quickly. Later, people offer memories and a photograph, but none of them explains every mark. Watch how Niko learns to separate what is known, what is possible, and what remains unknown. Also notice how the bus stop, the detour, the weather, and the town's repair plan change what the characters can do. When you write about the story, use moments from different chapters rather than relying on the first scene alone.",
-          anchor: "Name the person, the methods, and the load-bearing place or time. Leave the old stories out of the evidence.",
-          eyebrow: "PLAY 04 · A NEW PAGE",
-          playTitle: "Who, how you know, and what the hour does",
-          playLead: "Priya will not say why she needs the book. Her brother asks. The sign says the library closes in an hour. She starts walking.",
-          focus: "The brother’s questions are pressure. The hour is the setting’s work.",
+          anchor: "Track what Niko wants, what each new piece of evidence changes, and what the bus stop makes possible.",
+          eyebrow: "PLAY 04 · A LONGER STORY",
+          playTitle: "How does Niko change, and what does the place make possible?",
+          playLead: "Niko begins by wanting to sand the bench smooth. As he hears memories and sees old photographs, he learns that some marks can be explained and others must remain unknown.",
+          focus: "Do not turn a memory into proof or an unknown mark into a made-up story.",
           next: "Finish this trail",
           tasks: [
             {
               kind: "choice",
-              prompt: "Who is the protagonist, and what is the main method by which you know her want?",
+              prompt: "Who is the protagonist of The Bench at Maple Stop, and what makes that clear?",
               options: [
-                { t: "The brother, because he speaks more. You know him by his questions.", ok: false, say: "He supplies pressure. The want that moves the walk is hers, and you know it by what she does — she walks — and by what she withholds. Speech count is the old trap." },
-                { t: "Priya. Action and refusal to speak show the want. The brother is secondary pressure.", ok: true, say: "In this story the events are organized around Priya. Her want and her walk are how you see that. A want that drives events is a clue here, not a requirement for every protagonist. The brother supplies pressure." },
-                { t: "The library, because buildings are important.", ok: false, say: "The library is a place. It is not a person the events are organized around. You will deal with it as setting, not as protagonist." }
+                { t: "Niko, because the story follows how his choices and understanding change.", ok: true, say: "The story begins with Niko's goal, follows what he learns, and ends with the way he responds to another child. The other characters contribute memories and pressure, but the main change is his." },
+                { t: "Mrs. Bell, because she knows the history of some marks.", ok: false, say: "Mrs. Bell supplies an important memory, but the story does not follow her choices and change across the chapters. Her account helps Niko understand the bench." },
+                { t: "Uncle Tomas, because he brings the tools to repair the bench.", ok: false, say: "Tomas helps with the work and guides Niko, but the central learning and decisions belong to Niko." }
               ]
             },
             {
               kind: "choice",
-              label: "The hour",
-              prompt: "Delete “closes in an hour.” She can go tomorrow. What did that detail do?",
+              label: "What the setting does",
+              prompt: "How does Maple Stop and the surrounding town affect the events?",
               options: [
-                { t: "Nothing. Time of day is always paint.", ok: false, say: "This time limit is why she starts walking now. Delete it and the urgency breaks. That is load-bearing setting, not paint." },
-                { t: "It is setting doing plot work: the deadline makes waiting a real cost.", ok: true, say: "Character and setting analysis together: her withholding is the character evidence, and the hour is the setting evidence. Deletion here shows a structural role. A place or a time that the events could survive would still be the setting. A reading that mentions only her personality misses why she moves now." },
-                { t: "It is the climax. Clocks are always climaxes.", ok: false, say: "The climax would be the turn, which has not happened. A deadline can build rising action. It is not automatically the pivot." }
+                { t: "It is only a background. The same events would happen anywhere.", ok: false, say: "The buses bring people to the bench, the timetable gives the place a rhythm, and road work moves the stop. The place changes who meets and what they can do." },
+                { t: "Waiting, bus arrivals, road work, and weather bring people together and change what Niko can do.", ok: true, say: "That is setting doing work. The stop is where memories are shared; the detour changes where people wait; the storm delays the repair. These details shape the events." },
+                { t: "The setting proves that every mark belongs to Mrs. Bell's family.", ok: false, say: "The story says the opposite: some marks are known, some are possible, and some remain unknown. A place can hold many people's histories." }
               ]
             },
             {
