@@ -486,3 +486,30 @@ test("the extended reading library includes long and attributed complete texts",
   assert.match(longStory, /Chapter Three: The Strip/);
   assert.ok(logic.wordCount(longStory) > 500, "the multi-chapter story should exceed 500 words");
 });
+
+
+test("the reading course contains 25 timed narrative and informational selections", () => {
+  const entries = [];
+  for (const trail of trails) {
+    for (const step of trail.steps) {
+      for (const task of step.tasks) {
+        if (task.kind !== "log") continue;
+        for (const entry of task.entries || []) {
+          entries.push({ step: step.id, entry });
+        }
+      }
+    }
+  }
+
+  assert.equal(entries.length, 25, "the timed reading set must contain 25 selections");
+  assert.equal(new Set(entries.map(({ entry }) => entry.id)).size, 25, "each selection needs a unique id");
+
+  for (const { step, entry } of entries) {
+    assert.ok(entry.passage && entry.passage.length > 300, step + " " + entry.id + " needs a complete passage");
+    assert.equal(logic.wordCount(entry.passage), entry.wordCount, step + " " + entry.id + " word count");
+    assert.equal(entry.questions.length, 1, step + " " + entry.id + " needs its own comprehension quiz");
+    const options = entry.questions[0].options;
+    assert.equal(options.filter((option) => option.ok).length, 1, step + " " + entry.id + " needs exactly one correct answer");
+    assert.ok(options.filter((option) => !option.ok).length >= 2, step + " " + entry.id + " needs plausible wrong answers");
+  }
+});
