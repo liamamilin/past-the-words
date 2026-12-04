@@ -146,7 +146,7 @@
           title: "A new story, the same two questions",
           intro: "Definitions you can repeat are not analysis until you use them on a page that did not teach them.",
           bridgeTitle: "The library closes in an hour, and Priya will not say why she needs the book",
-          bridge: "This story is not the cup and not the bridge. Priya needs a book for a talk she has not told anyone about. The library closes in an hour. Her brother offers a ride and a string of questions. You already know the words protagonist, characterization, and setting. The work is to use them: who drives this, how you know what Priya wants, and what the closing time makes impossible.",
+          bridge: "This story is not the cup and not the bridge. Priya needs a book for a talk she has not told anyone about. The library closes in an hour. Her brother offers a ride and a string of questions. You already know the words protagonist, characterization, and setting. The work is to use them: who the events are organized around, how you know what Priya wants, and what the closing time makes impossible.",
           anchor: "Name the person, the methods, and the load-bearing place or time. Leave the old stories out of the evidence.",
           eyebrow: "PLAY 04 · A NEW PAGE",
           playTitle: "Who, how you know, and what the hour does",
@@ -159,8 +159,8 @@
               prompt: "Who is the protagonist, and what is the main method by which you know her want?",
               options: [
                 { t: "The brother, because he speaks more. You know him by his questions.", ok: false, say: "He supplies pressure. The want that moves the walk is hers, and you know it by what she does — she walks — and by what she withholds. Speech count is the old trap." },
-                { t: "Priya. Action and refusal to speak show the want. The brother is secondary pressure.", ok: true, say: "Analysis uses the tests on this page: want, cost, methods. You did not need the cup story’s facts. You needed the cup story’s tools." },
-                { t: "The library, because buildings are important.", ok: false, say: "The library is a place. It is not the person whose want drives the plot. You will deal with it as setting, not as protagonist." }
+                { t: "Priya. Action and refusal to speak show the want. The brother is secondary pressure.", ok: true, say: "In this story the events are organized around Priya. Her want and her walk are how you see that. A want that drives events is a clue here, not a requirement for every protagonist. The brother supplies pressure." },
+                { t: "The library, because buildings are important.", ok: false, say: "The library is a place. It is not a person the events are organized around. You will deal with it as setting, not as protagonist." }
               ]
             },
             {
@@ -169,12 +169,12 @@
               prompt: "Delete “closes in an hour.” She can go tomorrow. What did that detail do?",
               options: [
                 { t: "Nothing. Time of day is always paint.", ok: false, say: "This time limit is why she starts walking now. Delete it and the urgency breaks. That is load-bearing setting, not paint." },
-                { t: "It is setting doing plot work: the deadline makes waiting a real cost.", ok: true, say: "Character and setting analysis together: her withholding is the character evidence, and the hour is the setting evidence. A reading that mentions only her personality misses why she moves now." },
+                { t: "It is setting doing plot work: the deadline makes waiting a real cost.", ok: true, say: "Character and setting analysis together: her withholding is the character evidence, and the hour is the setting evidence. Deletion here shows a structural role. A place or a time that the events could survive would still be the setting. A reading that mentions only her personality misses why she moves now." },
                 { t: "It is the climax. Clocks are always climaxes.", ok: false, say: "The climax would be the turn, which has not happened. A deadline can build rising action. It is not automatically the pivot." }
               ]
             }
           ],
-          name: { title: "Character and setting analysis", body: "Analyzing character and setting means using the tests on a text, not reciting the definitions beside it. For character: who wants, who pays, which methods show it, whether they change. For setting: which time and place change what can happen. The brother’s talk and the library’s hour are the evidence in this story. The cup and the bridge are not. If your analysis would still be true if this page were blank, it is a definition, not a reading." },
+          name: { title: "Character and setting analysis", body: "Analyzing character and setting means using the tests on a text, not reciting the definitions beside it. For character: who the main events are organized around. In this story that is Priya, and her want is a clue, not the definition. Also which methods show her, and whether she changes. For setting: name when and where, then say what that time and place does. It may change the events, as the library’s hour does here, or it may locate the scene without driving them. The brother’s talk and the hour are the evidence in this story. The cup and the bridge are not. If your analysis would still be true if this page were blank, it is a definition, not a reading." },
           exit: "You can compare works and predict a turn with evidence. A description that never states its judgment, an argument that mixes fact and push, a picture, and a chart still have to be held to evidence."
         }
       ]
@@ -280,6 +280,19 @@
               options: [
                 { t: "No. Money arguments never follow.", ok: false, say: "You refused the form instead of checking the fit. These premises do support “not tonight,” if the amounts are right. That is a conclusion that fits." },
                 { t: "Yes, if the amounts are right. This conclusion stays inside the evidence. It does not claim hatred.", ok: true, say: "You inferred and concluded from persuasive or practical text without swallowing a larger push. Fit is the test. A later evaluation may still say the policy is unkind. That evaluation is extra, and labeled." }
+              ]
+            },
+            {
+              kind: "choice",
+              label: "A whole letter",
+              prompt: "Read Mara’s letter. Which reading of it is fair?",
+              passages: [
+                { h: "Keep the Creek Path Open", t: "To the town board:\n\nPlease keep the creek path open after school. Children use it to walk home when the bus is gone. Last October the path was the dry way around the flooded bend for three days. I counted twelve students on it in one afternoon. You can ask the school office about that same afternoon. The count is something a person can check.\n\nThe path is the route that stays when the road ditch fills. Closing it would push walkers onto the bend the town already blocks in high water.\n\nI think a closed path is unfair to anyone without a ride. That is my judgment. You may not share it. It does not, by itself, prove that the board dislikes children. A fair decision can look at the twelve walkers, the flood days, and the cost of a gate. Please do not close the path until those numbers are posted.\n\nMara Ell" }
+              ],
+              options: [
+                { t: "The letter proves the board dislikes children, because Mara feels the closing would be unfair.", ok: false, say: "Mara labels unfair as her judgment, and she says that feeling does not prove dislike. Treating her judgment as proof of hatred is the leap she already refused." },
+                { t: "She asks the board not to close the path yet. Her checkable support is the October count and the flooded bend. “Unfair” is her judgment, and she does not let it carry a claim about dislike.", ok: true, say: "That is persuasive reading on a complete letter. The claim asks for an action. The count and the flood are the support a reader can ask about. The judgment is marked as a judgment. The letter’s own limit is part of the evidence." },
+                { t: "It is only a story about twelve children, so it has no claim.", ok: false, say: "The twelve are evidence inside a request. The first sentence asks the board to keep the path open. A narrative can contain a count. This piece is organized to persuade." }
               ]
             }
           ],
@@ -419,7 +432,7 @@
           title: "The overlap has to be pointable, and so does the other reader",
           intro: "A diagram and a disagreement are the same discipline: no item without a source.",
           bridgeTitle: "Nell and Cal both touch the cup. Only one of them hid it. A classmate says they are “basically the same.”",
-          bridge: "A Venn diagram has two circles. The overlap is likeness. The outer parts are difference. “Both are in the kitchen” can go in the overlap if the passage says so. “Both hid the cup” cannot. A second reader says Nell and Cal are basically the same because they both care. Caring may be true of one of them and unstated of the other. Working with that reader, even alone, means stating their strongest evidence and then showing what the text will not hold. You do not need a partner in the room to practice taking the other reading seriously.",
+          bridge: "A Venn diagram has two circles. The overlap is likeness. The outer parts are difference. “Both are in the kitchen” can go in the overlap if the passage says so. “Both hid the cup” cannot. A second reader says Nell and Cal are basically the same because they both care. If you are alone, you can still practice answering that reading. That solo path is an adaptation. It is not two people thinking together. If someone is with you, pass the keyboard. Each of you writes a reading. Then you judge whether the text can hold the other person’s sentence.",
           anchor: "Every region of the diagram needs a line. Every rival reading needs its best evidence before you answer it.",
           eyebrow: "PLAY 06 · TWO CIRCLES",
           playTitle: "Where does each fact sit?",
@@ -445,17 +458,31 @@
               hint: "Likeness in the middle. If only one person did it, it does not go in the middle."
             },
             {
-              kind: "choice",
-              label: "The other reader",
-              prompt: "A classmate says, “They are the same person, morally, because both care about cups.” How do you answer, using their best point and the text?",
-              options: [
-                { t: "They are wrong because I do not like their tone. No need to look.", ok: false, say: "Tone is not evidence. A collaborative reading, even done solo, states the other side’s strongest point before answering. You skipped that." },
-                { t: "Their strongest point is that both end beside the cup. The text still will not show that both hid it or both were ignorant. Sameness of moral identity is larger than the overlap.", ok: true, say: "You gave the other reading its best evidence, then showed the limit. That is the solo version of thinking with someone else. Agreement was not required. A serious answer was." },
-                { t: "Add “both are saints” to the overlap so the diagram matches their sentence.", ok: false, say: "The diagram does not expand to rescue a claim. Unsupported overlap is the error the diagram was built to catch." }
-              ]
+              kind: "pair",
+              label: "Solo adaptation, or two readers",
+              prompt: "Choose one path. Alone, say so, then answer. With another person, each of you writes a different reading, then judge the text.",
+              solo: {
+                label: "I am alone. This is not a live discussion.",
+                prompt: "A classmate says they are the same person, morally, because both care about cups. What is the careful answer?",
+                options: [
+                  { t: "They are wrong because I do not like their tone.", ok: false, say: "Tone is not evidence. Even on the solo path, you still use the text. And this path is an adaptation, not collaboration." },
+                  { t: "Their strongest point is that both end beside the cup. The text still will not show that both hid it or both were ignorant.", ok: true, say: "You used the text. You also marked that you are alone. That is a solo adaptation of a discussion. It is not collaborative learning, because nobody else responded." },
+                  { t: "Add “both are saints” to the overlap.", ok: false, say: "The diagram does not grow to rescue a claim. Unsupported overlap is still the error." }
+                ]
+              },
+              pair: {
+                label: "Two of us, one keyboard",
+                minWords: 8,
+                promptA: "Reader A: in one or two sentences, what do Nell and Cal share, using only this scene?",
+                promptB: "Reader B: in one or two sentences, where do they differ? Do not copy Reader A.",
+                options: [
+                  { t: "A shared sentence can go in the overlap only if the scene states it. A difference stays outside.", ok: true, say: "You each wrote, and the sentences were not the same. The page still does not grade those sentences. It checks that two people put different readings on the page, and that you know where a claim is allowed to sit." },
+                  { t: "If both people agree, every claim belongs in the overlap.", ok: false, say: "Agreement is not evidence. Two readers can share a mistake. The scene still decides the overlap." }
+                ]
+              }
             }
           ],
-          name: { title: "Venn diagrams and a second reader", body: "A Venn diagram charts likeness and difference: overlap for what is shared, outer parts for what is not. Only pointable items go in. It is a compare-and-contrast tool, not a decoration. Thinking with another reader works the same way. You do not need a live partner: write their strongest evidence, then say what the text will and will not hold. Loyalty, tone, and “basically” are not regions of the diagram. This is the critical-thinking practice of collaboration, done so one person can actually complete it." },
+          name: { title: "Venn diagrams and a second reader", body: "A Venn diagram charts likeness and difference. Only pointable items go in. The discussion task has two paths. The solo path is an adaptation: you answer another reading alone, and you say that you are alone. It is not collaborative learning. The two-reader path needs two different sentences from two people at one keyboard. The page checks that the sentences exist and differ, and that you know what the overlap is allowed to hold. It does not grade the quality of either sentence." },
           exit: "You can judge with a piece of the text, a picture, or a chart in your hand. The next work is to write so the structure you mean is the structure a reader can check."
         }
       ]
@@ -465,12 +492,12 @@
       stage: 5,
       seed: "You can judge with a piece of the text in your hand. How do you write so the reading you just did stays in the structure of the piece?",
       seedGloss: "依据已经能拿在手里了。怎样写，才能让你刚读懂的那种结构真的留在文章里？",
-      chips: ["Show the act.", "Qualities, not a fake then.", "Steps are not a diary."],
+      chips: ["Show the act.", "A picture can move.", "Steps are not a diary."],
       endTitle: "The paragraph contains the slots the structure promised.",
       nextSeed: "You can build a short piece in the structure you mean. Here is a passage whose words you already know. What will you do past the words?",
       findings: [
         ["01", "Narrative craft", "A narrative shows an act and a turn. Naming a trait is not a substitute for the act."],
-        ["02", "Description", "A descriptive paragraph can fail the “then” test and still let a reader sense the place."],
+        ["02", "Description", "Descriptive writing presents features and sensory experience. Movement can serve that picture. The “then” test is a check, not a ban."],
         ["03", "Compare", "Both subjects stay. The likeness or difference is stated."],
         ["04", "Cause, then response", "A cause paragraph explains why. Add a response and the structure becomes problem and solution."],
         ["05", "Steps and time", "The same apples can be directions or a diary. The shape is the difference."],
@@ -495,15 +522,16 @@
             {
               kind: "write",
               label: "A short narrative",
-              minWords: 25,
-              prompt: "Write 3–5 sentences. Nell has cracked a cup. She delays. Then she tells Cal. Show the acts. Do not rely on the word brave.",
+              minWords: 40,
+              prompt: "Write one paragraph of at least five sentences. Nell has cracked a cup. She delays. Then she tells Cal. Show the acts. Do not rely on the word brave. If a check below is not met, change the paragraph and mark that line again.",
               rubric: [
                 "Something happens that a stranger could retell.",
                 "There is a delay and then a telling, so a turn exists.",
                 "You did not replace the acts with only “she was brave.”",
-                "The cup or the blame is specific enough to picture."
+                "The cup or the blame is specific enough to picture.",
+                "The sentences make one paragraph about this situation."
               ],
-              reference: "Nell kept the cracked cup in her sleeve while Cal blamed himself. She stood in the doorway. Then she set the cup on the table and said, “It was me.”",
+              reference: "Nell had cracked the cup that morning, and she hid it in her sleeve while Cal blamed himself. She stood in the doorway for a long time and did not speak. Cal waited at the table with his hands flat. Then she set the cracked cup down and said it was her fault. Cal looked up, and the false blame ended when they washed the cup together.",
               okSay: "The draft has to carry acts. The reference shows one way to do the delay and the telling without handing the reader an adjective instead of a scene."
             },
             {
@@ -517,49 +545,51 @@
             }
           ],
           name: { title: "Writing a narrative", body: "A short narrative contains events, a problem, and a turn a reader can retell. Techniques that serve that job: show the act instead of only naming a trait, choose verbs with the right force, and do not wander into a different day. This is not a full composition course. It is the transfer from reading narrative structure to writing a piece whose structure a reader can check. If the draft can be summarized only as “she was good,” it is not finished." },
-          exit: "You can put a turn on the page. A paragraph of qualities has to survive the opposite test: “then” should be a lie."
+          exit: "You can put a turn on the page. A picture of a place can include a movement and still not be that kind of turn."
         },
         {
           id: "t22s2",
           concepts: ["write-descriptive"],
           tag: "GROWTH · 02",
-          title: "If “then” works, you slipped into a story",
-          intro: "Description was a reading test. It is now a writing constraint.",
-          bridgeTitle: "The hall is cold, the lamp is out, the coat holds a shape — and nobody may act yet",
-          bridge: "The moment you write “then she opened the door,” you have started a narrative. A descriptive paragraph for this step stays inside qualities a reader can sense. No plot turn. The old “then” test is the self-check. Specific sensory detail is the technique. “It was nice” fails it.",
-          anchor: "Read your draft with “then” between the sentences. If “then” is honest, you wrote time, not a picture.",
-          eyebrow: "PLAY 02 · NO THEN",
-          playTitle: "Write the room, not the plot",
-          playLead: "Cold, dark, a coat, a cup. No one confesses in this paragraph.",
-          focus: "Sensory and still. That is the whole assignment.",
+          title: "A moving picture is not yet a confession",
+          intro: "Description’s job is what a reader can sense. Movement does not, by itself, cancel that job.",
+          bridgeTitle: "The lamp can fade, and the paragraph can still be a picture of the hall",
+          bridge: "“The hall was cold. The lamp faded. Steam thinned over the cup.” A reader can stand in that room. The fading and the thinning are changes, and the main job is still the place. “Then she confessed. Then Cal smiled” is a different job: events organized as a narrative, with one descriptive sentence at the front. Descriptive writing presents features and sensory experience of people, places, or things. It may include action, time, and change. The “then” test is a supporting check for a clock you did not mean, not a ban on those words. “It was nice” still fails, because the reader cannot sense the place.",
+          anchor: "Judge the purpose, the organization, and what the reader can sense. A confession sequence is narrative-led. A fading lamp can stay description-led.",
+          eyebrow: "PLAY 02 · THE PICTURE",
+          playTitle: "Write the room, not the confession",
+          playLead: "Cold, a fading lamp, a coat, steam. A small movement may show the room. Nobody confesses in this paragraph.",
+          focus: "Purpose first. The “then” test is a check you can use, not the assignment.",
           next: "Continue",
           tasks: [
             {
               kind: "write",
               label: "The room",
-              minWords: 20,
-              prompt: "Write 2–4 sentences describing the kitchen or hall. Include at least two senses. Do not make anyone act in a sequence.",
+              minWords: 40,
+              prompt: "Write one paragraph of at least five sentences whose main job is to let a reader sense the kitchen or hall. You may include a movement or a change if it shows the place, such as steam rising or a lamp fading. Do not turn the paragraph into a confession. If a check below is not met, change the paragraph and mark that line again.",
               rubric: [
-                "A reader can sense the place.",
-                "At least two senses appear, such as sight and smell or touch.",
-                "Adding “then” between the sentences would invent time the draft does not need.",
-                "No confession and no plot turn."
+                "A reader can sense the place, person, or thing.",
+                "The organizing purpose is description, not a plot turn.",
+                "At least two senses appear, or one sense plus a concrete feature.",
+                "A small action or change may serve the picture. A confession sequence would make narrative the main job.",
+                "The sentences make one paragraph about this place."
               ],
-              reference: "The hall was cold. The lamp was out, and the coat on the chair still held the shape of her shoulders. The air smelled faintly of the cracked cup’s metal rim.",
-              okSay: "A description lets someone stand in the room. The reference is one picture. Yours can be another room, as long as “then” would be a lie."
+              reference: "The kitchen was still warm from the oven, and a square of late light stopped at the table leg. The air smelled of bread crust and of the cold metal sink. A blue cup sat in a ring of water, and the crack in its side caught a thin bright line. A damp towel dripped slowly onto the wooden chair. From the hall came the tick of the cooling stove and the wool smell of an empty coat.",
+              okSay: "A description lets someone sense the room. The reference includes a fading lamp and thinning steam, and the main job stays the place. Yours can be another room. A confession sequence would be a different job."
             },
             {
               kind: "choice",
-              label: "A slip",
-              prompt: "“The hall was cold. Then she confessed. Then Cal smiled.” Is the middle of this a descriptive paragraph?",
+              label: "A mix",
+              prompt: "“The hall was cold. Then she confessed. Then Cal smiled.” What is this draft?",
               options: [
-                { t: "Yes. Cold is an adjective, so the whole thing is description.", ok: false, say: "The first sentence is descriptive. The next two are events in order. The dominant job became narrative. One adjective does not name the whole draft." },
-                { t: "No. “Then” is honest, and a turn happens. The description did not stay a description.", ok: true, say: "You used the reading test as a writing check. That is the transfer. Fixing it means taking the events out, not adding the word “vivid.”" }
+                { t: "Description from start to finish, because it contains the word cold.", ok: false, say: "The first sentence describes. One sensory word does not name the whole draft. The next two sentences are events." },
+                { t: "Mixed, and narrative-led. The opening describes the hall. The confession and the smile are the main job.", ok: true, say: "Description and narrative can sit in one draft. Judge the purpose and the organization. Here the reader mainly gets a turn, not a picture of the hall. Fixing it means deciding which job you meant, not banning the word “then.”" },
+                { t: "Not description in any part, because an action or the word “then” is forbidden in description.", ok: false, say: "Action, change, and time order are allowed inside description when they serve the picture. This draft’s problem is the main job, not the presence of a verb." }
               ]
             }
           ],
-          name: { title: "Writing a description", body: "A descriptive paragraph organizes sensory details so a reader can picture a place, person, or thing. It does not rely on a clock. The check is the “then” test: if “then” between your sentences invents time, you have left description. Use specific sensory words rather than “nice” or “bad.” You may write this kind of paragraph as its own piece or, later, as a sentence inside a narrative. For this step the whole paragraph has to remain a picture." },
-          exit: "You can hold a picture still. Two subjects will collapse if the draft names only one of them."
+          name: { title: "Writing a description", body: "Descriptive writing presents the features and sensory experience of a person, place, or thing. Action, time order, and change are not forbidden. A passage may be description-led, narrative-led, or mixed. The “then” test is a supporting check: if “then” invents a sequence you did not mean, look again at the purpose. It is not the definition. Judge a draft mainly by its purpose, its organization, and the experience the reader gets. Specific sensory detail does more than “nice” or “bad.” You may write this kind of paragraph as its own piece or as a part inside a narrative." },
+          exit: "You can write a picture, including one that moves, and still keep description as the main job. Two subjects will collapse if the draft names only one of them."
         },
         {
           id: "t22s3",
@@ -579,15 +609,16 @@
             {
               kind: "write",
               label: "The pair",
-              minWords: 20,
-              prompt: "Write 2–4 sentences comparing oak and pine as door wood. Keep both names. State at least one difference.",
+              minWords: 40,
+              prompt: "Write one paragraph of at least five sentences comparing oak and pine as door wood. Keep both names. State at least one difference. If a check below is not met, change the paragraph and mark that line again.",
               rubric: [
                 "Oak and pine are both named.",
                 "A difference is stated, not left for the reader to invent.",
                 "You did not merge them into “wood is good” and stop.",
-                "Any likeness, if you included one, is actually shared."
+                "Any likeness, if you included one, is actually shared.",
+                "The sentences make one paragraph about these two woods."
               ],
-              reference: "Oak and pine can both be made into doors. Oak keeps a room’s heat in longer. Pine lets air and heat pass more easily, so the room breathes and also chills.",
+              reference: "Oak and pine can both be cut into door wood, and both can hang on the same kind of hinge. Oak is denser, so it keeps a room’s heat in for longer. Pine lets more air and heat pass, so the room cools faster. Oak also feels heavier when you lift a plank. Pine is lighter to carry, but it dents more easily if a cart hits the door.",
               okSay: "Both names and a difference are the slots. The reference fills them one way. Your sentences may use other true contrasts, and they still have to keep both woods."
             },
             {
@@ -622,15 +653,16 @@
             {
               kind: "write",
               label: "Cause only",
-              minWords: 18,
-              prompt: "Write 2–3 sentences that explain why Priya cannot take the book tonight. Do not describe her paying or borrowing the money.",
+              minWords: 40,
+              prompt: "Write one paragraph of at least five sentences that explain why Priya cannot take the book tonight. Do not describe her paying or borrowing the money. If a check below is not met, change the paragraph and mark that line again.",
               rubric: [
                 "A cause is stated: the fine, the block, or the missing money.",
                 "A result is stated: she does not get the book tonight.",
                 "No one solves it in this paragraph.",
-                "You did not switch into a story about a different errand."
+                "You did not switch into a story about a different errand.",
+                "The sentences make one paragraph about this cause."
               ],
-              reference: "Priya’s card was blocked because she still owed a forty-cent fine. She had only thirty cents, so the desk would not check the book out tonight.",
+              reference: "Priya cannot take the book home tonight because her library card is blocked. The card is blocked because she still owes a forty-cent fine. She has only thirty cents in her pocket, so she cannot pay the whole fine. The desk will not check a book out while that record stays open. She leaves without the book, and nobody pays the fine in this account.",
               okSay: "Cause and result, no rescue. If your draft secretly paid the fine, it became the other structure. The reference keeps the block in place."
             },
             {
@@ -664,15 +696,16 @@
             {
               kind: "write",
               label: "One order",
-              minWords: 18,
-              prompt: "Write either a 3-step set of directions for baking apple slices, or a 3-event chronological account of a morning with apples. Do not mix commands with a diary.",
+              minWords: 40,
+              prompt: "Write one paragraph of at least five sentences. Make it either directions for baking apple slices or a chronological account of a morning with apples. Do not mix commands with a diary. If a check below is not met, change the paragraph and mark that line again.",
               rubric: [
                 "A stranger can tell whether to follow it or to remember it.",
                 "The order matters: swap two parts and something goes wrong or the clock lies.",
                 "You did not mix “then bake” commands with “at 9 the power failed.”",
-                "Apples are actually in the paragraph."
+                "Apples are actually in the paragraph.",
+                "The sentences make one paragraph in one order."
               ],
-              reference: "Wash the apples. Slice them thin. Bake them until they are soft. — Directions. A diary would instead say: At 8 she washed apples. At 9 the power failed. At 10 she ate one raw.",
+              reference: "Wash the apples under cool water until the skins are clean. Cut out the cores, and then slice the apples thin so they cook evenly. Spread the slices in one layer in a shallow pan. Bake them until they are soft and the edges turn a little gold. Let the pan cool for a few minutes before anyone eats the apples.",
               okSay: "The reference shows both shapes so you can see which one you approached. Your draft was asked to be only one of them."
             },
             {
@@ -706,15 +739,16 @@
             {
               kind: "write",
               label: "From the notes",
-              minWords: 18,
-              prompt: "Write 2–4 sentences explaining what a hinge is and how it lets a door move. Use only the notes.",
+              minWords: 40,
+              prompt: "Write one paragraph of at least five sentences explaining what a hinge is and how it lets a door move. Use only the notes. If a check below is not met, change the paragraph and mark that line again.",
               rubric: [
                 "Both leaves and the pin appear.",
                 "A reader could explain why a door can swing.",
                 "You did not add a history, a bird, or a person the notes do not contain.",
-                "The sentences inform. They do not become a story about Nell."
+                "The sentences inform. They do not become a story about Nell.",
+                "The sentences make one paragraph from the notes."
               ],
-              reference: "A hinge has two leaves joined by a pin. One leaf is fixed to the frame and the other to the door. The pin lets those leaves swing, so the door can open and close.",
+              reference: "A hinge is a small metal piece that lets a door swing. It has two flat leaves and a pin that joins them. One leaf is screwed to the door frame, and the other leaf is screwed to the door. The pin lets the two leaves turn against each other. Because the leaves can turn, the door can open and close without leaving the frame.",
               okSay: "The reference stays inside the notes. Your wording can differ. A singing hinge or a grandmother would be a new, unsupported claim."
             },
             {
@@ -782,6 +816,75 @@
                 { t: "Inference: she will never read again. Main idea: people should abolish fines everywhere.", ok: false, say: "The inference leaps past one evening. The “main idea” is a rule for the world. Both are larger than this page can pay." },
                 { t: "Inference: thirty cents was not enough to clear the fine, if the card stayed blocked after she set the money down. Main idea: Priya challenges the fine and still leaves without the book.", ok: true, say: "The inference can lose if a later line says the card was blocked for a different reason. The main idea keeps the challenge and the result. It does not preach. That is the seed, answered on a new page: past the words, you match, infer carefully, and stop at the point the parts hold." }
               ]
+            },
+            {
+              kind: "oral",
+              label: "Read a whole story aloud",
+              prompt: "Read “The Cup on the Table” aloud, twice. The timer only checks that you stayed with the words for at least fifty seconds. It does not grade volume, poise, expression, or fluency. If you can, also read it once to another person. Their ear is a check this page cannot do. A microphone, if you turn one on, is still only a rough mirror.",
+              passage: "Wednesday evening, Nell stood in the cold hall with the cracked cup in her sleeve. She had knocked it off the shelf that morning. The crack ran from the rim to the foot. Cal had been in the kitchen, and he thought his elbow had done it.\n\nA dog barked once in the lane and went quiet. Nell did not go to the door. She watched the lamp flicker over the table, where Cal sat with his hands flat, waiting for her to say he could stop apologizing.\n\nThe west bridge was the long way home, and its rail was still green from the summer’s paint. Nell was already inside. What held her was the lie she had not corrected. If she stayed quiet, Cal would keep a blame that was not his. If she spoke, she would have to hear it out loud.\n\nShe set the cup on the table. “It was me,” she said. The lamp flickered again, and neither of them looked at it. Cal’s hands opened. They washed the cup together at the sink. The crack was still there. The false blame was not.",
+              minSeconds: 50,
+              repeats: 2,
+              checks: [
+                { id: "words", prompt: "I said the words on the page, including the crack and the false blame." },
+                { id: "pause", prompt: "I paused where the paragraphs and sentences end, not in the middle of a phrase." },
+                { id: "stress", prompt: "I used stress to mark a point a listener could hear, such as the blame or the words “It was me.” I did not give every word the same push." },
+                { id: "volume", prompt: "A person a few steps away could have heard me without shouting." }
+              ],
+              question: {
+                prompt: "Comprehension, graded from the words: what is still true after they wash the cup?",
+                options: [
+                  { t: "The crack is still in the cup, and the false blame is not.", ok: true, say: "The page can check this against the story. It still cannot hear whether your pauses or your volume worked. Those stay in your marks, or in another person’s ear." },
+                  { t: "The green rail caused the confession, so the rail is gone too.", ok: false, say: "The rail is mentioned, and it does not cause the confession. The last sentences are about the crack and the blame." },
+                  { t: "Cal had cracked the cup after all.", ok: false, say: "Nell says it was her. Washing the cup does not move the blame back onto Cal." }
+                ]
+              },
+              limit: {
+                prompt: "What has this page actually measured about this reading?",
+                options: [
+                  { t: "My expression, volume, and fluency, because the story was long.", ok: false, say: "Length does not give the page an ear. The boxes are your report. A microphone transcript, if you used one, is not a score." },
+                  { t: "Whether I answered from the story, and that I spent at least fifty seconds twice. Not my voice.", ok: true, say: "That is the limit. The two timings are a floor so the reading cannot be skipped. They are not a rate contest and not a fluency grade." }
+                ]
+              },
+              okSay: "You read the whole story twice and answered what the ending keeps. The page did not grade the sound."
+            },
+            {
+              kind: "log",
+              label: "Silent reading, two kinds",
+              prompt: "Read each passage silently. Record the seconds and the words you missed. Write 0 if you missed none. Then answer. The rate is information. It is not a prize, and it does not count if the meaning check fails. Two entries are not a whole year of timed reading.",
+              entries: [
+                {
+                  id: "jun",
+                  label: "A story",
+                  wordCount: 223,
+                  passage: "Rain had already filled the ditch beside the school shed when Jun heard the thin cry. His science-fair board was under his coat, and the last bus home left in ten minutes. If he missed it, he would have to walk the creek path in the dark, and the board would get wet.\n\nThe cry came from a crate under the shed steps. Mrs. Adey’s orange cat, Brick, was shut in, one paw caught in the slat. Jun knew the cat. Brick followed the lunch smells and got into places he could not get out of.\n\nJun looked at the bus stop. Two children were already there. He set the board on a dry step, worked the slat loose, and lifted Brick out. The cat bit his thumb and then went still against his jacket. The bus doors hissed shut before Jun reached them.\n\nHe walked Brick to Mrs. Adey’s porch. She was on the step with a towel, calling into the rain. When she saw the cat, she sat down hard and laughed once, the way people laugh when they have been afraid. Jun’s board was soft at one corner. The fair was in the morning. He did not feel like a hero. He felt like someone who had chosen the cat, lost the bus, and could still explain the soft corner.",
+                  questions: [
+                    {
+                      prompt: "What did Jun lose by freeing the cat?",
+                      options: [
+                        { t: "The last bus, and a dry corner of his board.", ok: true, say: "Both are in the story. The meaning check is about those results, not about how fast you read." },
+                        { t: "The cat, because Brick ran away at the porch.", ok: false, say: "Mrs. Adey sees the cat. Jun does not lose Brick. He loses the bus." },
+                        { t: "Nothing. He felt like a hero, so the bus did not matter.", ok: false, say: "The story says he did not feel like a hero, and the doors shut before he reached them." }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  id: "leaves",
+                  label: "An explanation",
+                  wordCount: 218,
+                  passage: "In summer a green leaf is busy. It makes food from sunlight, water, and air. The green comes from chlorophyll, the substance that catches the light. Other colors are in the leaf too, but the green covers them.\n\nWhen days grow shorter in autumn, the tree gets a signal that winter is coming. It stops replacing chlorophyll. The green fades. Yellow and orange colors that were already in the leaf, called carotenoids, can then be seen. That is why many leaves turn gold.\n\nRed is different, and not every tree makes it. In some species the leaf makes a new red pigment in autumn. That pigment is called anthocyanin. Bright days and cool nights that are not a hard freeze help, because sugars stay in the leaf. Cold alone does not paint a leaf red. A leaf kept in a dark box will not turn red just because the air is chilly.\n\nBrown is a later change, and it is not the same in every tree. As a leaf dies, its cells break down. Compounds called tannins, and what remains of the other pigments, can turn the leaf tan or brown. Oaks often brown this way. Brown is not leftover trash. Raking does not cause the color. The change happens on the tree, before the leaf lets go.",
+                  questions: [
+                    {
+                      prompt: "According to the article, why do many leaves look gold?",
+                      options: [
+                        { t: "Chlorophyll fades, and yellow and orange colors that were already in the leaf can be seen.", ok: true, say: "That is the explanation’s main cause and result. Your time is stored beside this answer. It does not replace it." },
+                        { t: "Cold paint covers the leaf, and raking finishes the color.", ok: false, say: "The article says cold alone does not color a leaf, and raking is not the cause." },
+                        { t: "The leaf turns gold because someone tells a story about it.", ok: false, say: "This passage explains a process. It does not depend on a character." }
+                      ]
+                    }
+                  ]
+                }
+              ]
             }
           ],
           name: { title: "Past the words, in prose", body: "On a new passage, the reading is the set of moves: match the words including the small ones, name the structure you can evidence, keep stated events, inferences, and judgments in separate drawers, and say a main idea that the parts support. Recognizing every word is the start. It is not the finish. A conclusion that cannot lose is a slogan. A structure you cannot point at is a costume." },
@@ -795,21 +898,21 @@
           title: "The line break is not a typo, and the fish is not dinner",
           intro: "You do not need a new poetry unit. You need the tests on a short piece.",
           bridgeTitle: "If you pull “refused” up into the first line, the silence moves",
-          bridge: "his true name / is refused / the key in his hand / a cold fish / the key in his hand / a cold fish. You know these devices. The question is whether you use them. Is the break doing work? Is “cold fish” literal? What is the repetition pressing? A limerick test would be the wrong tool. A five-stage plot would be the wrong tool. Bring the tools that fit the piece in front of you.",
+          bridge: "This is the same poem from the free-verse lesson, not a revision. his true name / is refused / not by a shout / by the quiet / after the gate / clicks / the key in his hand / a cold fish / he does not / throw it. You know these devices. The question is whether you use the ones this poem actually has. Is the break doing work? Is “cold fish” literal? Does the image return, or only appear once? A limerick test would be the wrong tool. A five-stage plot would be the wrong tool.",
           anchor: "Name the device you can test. Refuse the device that does not fit.",
-          eyebrow: "PLAY 02 · FOUR LINES AND A REPEAT",
+          eyebrow: "PLAY 02 · THE SAME POEM",
           playTitle: "What is this poem using?",
           playLead: "Do not call it blank verse unless you can count a steady meter and show the missing rhyme as a pair.",
-          focus: "The repeated pair is not an accident until you have a reason to think it is.",
+          focus: "A device has to be in this poem. Do not import a repeat from a different draft.",
           next: "Continue",
           tasks: [
             {
               kind: "choice",
-              lines: ["his true name", "is refused", "", "the key in his hand", "a cold fish", "", "the key in his hand", "a cold fish"],
-              prompt: "Which description fits?",
+              lines: ["his true name", "is refused", "", "not by a shout", "by the quiet", "after the gate", "clicks", "", "the key in his hand", "a cold fish", "", "he does not", "throw it"],
+              prompt: "Which description fits this same poem?",
               options: [
-                { t: "A limerick, because it is a poem and it repeats.", ok: false, say: "No AABBA, no 3-3-2-2-3, no five-line snap. Repetition is not a limerick. You brought a box the poem does not sit in." },
-                { t: "Free-verse line breaks that isolate “refused,” a metaphor of the key as a cold fish, and a repetition of that image.", ok: true, say: "The break puts weight on the refusal. The fish is not a literal animal in his hand; it is the cold slip of the key, a metaphor and an image. The repeat presses the image. You used the tests. You did not dump every poetry word." },
+                { t: "A limerick, because it is a poem and the key image repeats.", ok: false, say: "No AABBA, no 3-3-2-2-3, and no five-line snap. The cold-fish image also appears only once. You brought a box, and a repeat, that this poem does not have." },
+                { t: "Free-verse breaks that isolate “refused,” and a metaphor of the key as a cold fish. That image appears once, so it is not repetition.", ok: true, say: "The break puts weight on the refusal. The fish is not a literal animal in his hand. It is the cold slip of the key, a metaphor and an image. The poem does not bring that image back, so do not call it repetition." },
                 { t: "Blank verse in iambic pentameter.", ok: false, say: "The lines are too short and uneven for a five-beat meter, and you did not show a count. No-rhyme alone is not blank verse. Free verse is the better fit because the breaks are the chosen rhythm." }
               ]
             },
@@ -819,7 +922,7 @@
               prompt: "You join the first two lines into “his true name is refused” with no break. What is lost?",
               options: [
                 { t: "Nothing. Poems are about spelling.", ok: false, say: "The refusal no longer gets a line’s silence. In free verse that loss is a change in pressure. Spelling was never the device." },
-                { t: "The pause that made “refused” a stop of its own. The metaphor and the repetition are still available later.", ok: true, say: "You separated the tools. One change damages one device and leaves the others. That is competent reading: you know what each move was doing, so you know what a revision costs." }
+                { t: "The pause that made “refused” a stop of its own. The metaphor of the cold fish is still later in the poem, and it is not repeated.", ok: true, say: "You separated the tools. One change damages the break and leaves the metaphor. This poem never repeats the fish, so a revision of the break does not remove a repetition." }
               ]
             }
           ],

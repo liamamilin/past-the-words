@@ -266,7 +266,9 @@ button, textarea { font: inherit; }
   resize: vertical;
 }
 .rubric { margin: 10px 0; padding-left: 18px; color: #3d4a40; }
-.rubric li { margin: 4px 0; }
+.rubric li, .rubric-line { margin: 8px 0; }
+.rubric-line { display: grid; gap: 8px; list-style: none; }
+.limit-note { font-size: 13px; line-height: 1.5; color: var(--green-dark); margin: 8px 0; }
 .reference { background: #f4f7ee; margin-top: 10px; }
 .log-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0; }
 .log-grid label { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }

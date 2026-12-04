@@ -37,3 +37,5 @@ The playable site is not a catalog. The objective map is `docs/curriculum-covera
 ```bash
 node --test tests/course.test.mjs
 ```
+
+`tests/browser-ui.mjs` repeats the browser checks. It needs Chrome with remote debugging on port 9222 and the site on port 8765. GitHub Actions runs the Node tests before a deploy from `main`. A pull request runs the tests and does not publish the live site.

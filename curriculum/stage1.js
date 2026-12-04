@@ -185,13 +185,13 @@
       stage: 1,
       seed: "You can match the page, group the words, and obey the marks. What is a listener actually grading when you read aloud, and what is a timer not allowed to decide alone?",
       seedGloss: "字已经读对了，别人听的时候到底在评什么？计时器又不能单独做主什么？",
-      chips: ["Stress the word that works.", "Clear is not shouting.", "Fast and lost is not a better rate."],
+      chips: ["Stress follows the point.", "Clear is not shouting.", "Fast and lost is not a better rate."],
       endTitle: "The voice, the timer, and the meaning are three scores.",
       nextSeed: "You can read a line accurately, at a pace that still holds the meaning, aloud or silently. Why can a word you already recognize still break the sentence?",
       findings: [
-        ["01", "Expression", "Expression (重读与语气) puts weight on the word that does the work."],
+        ["01", "Expression", "Expression (重读与语气) uses sentence stress for new information, contrast, or intent. No one word is the stress in every context. Lexical stress is the strong syllable inside a word."],
         ["02", "Volume and poise", "Volume (音量) is clear enough to hear. Poise (镇定) is steady. Neither one is accuracy."],
-        ["03", "Fluency", "Fluency (流畅) is a smooth reading in phrases. It is not accuracy, and it is not comprehension."],
+        ["03", "Fluency", "Fluency (流畅) is accuracy, automaticity, and prosody together. A smooth reading of the wrong words is not fluency."],
         ["04", "Rate", "Rate (语速) is a speed. A higher number that drops the words or the meaning is not progress."],
         ["05", "Oral and silent", "A listener can grade the voice. A silent quiz can grade speed and understanding. Those checks do not swap."],
         ["06", "The log", "A reading log keeps time, misses, and a meaning check together. The fastest line with a blank meaning is not your best rate."]
@@ -203,37 +203,47 @@
           tag: "THE SEED · 01",
           title: "Every word got the same weight",
           intro: "A listener can hear a list even when you caught the words.",
-          bridgeTitle: "The command disappeared because “the” was as loud as “shut”",
-          bridge: "You can read “Shut the window on the rain” accurately, in phrases, and still give every word the same push. Out loud, the act disappears. The listener hears words. The listener does not hear a command.",
-          anchor: "Stress the word that does the work. A function word cannot carry the act.",
+          bridgeTitle: "Equal weight hid the point, and the point was not glued to one word",
+          bridge: "You can read “Shut the window on the rain” accurately and still give every word the same push. A listener then hears words and no point. The point is not always the verb. If someone is about to open the window, “SHUT” carries the contrast. If someone is about to shut the door, “WINDOW” carries it. “Shut THE window, not a window” puts the weight on a function word. Lexical stress is a different fact: in “window,” the first syllable is the strong one no matter which contrast you mean.",
+          anchor: "Lexical stress sits inside the word. Sentence stress sits on the point: new information, contrast, or intent.",
           eyebrow: "PLAY 01 · THE WEIGHT",
           playTitle: "Where does the voice lean?",
-          playLead: "The words can stay. The act can vanish.",
-          focus: "Equal weight is a way of stressing nothing.",
+          playLead: "The words can stay. The point still has to be chosen.",
+          focus: "Equal weight stresses nothing. One required word teaches the wrong lesson.",
           next: "Continue",
           tasks: [
             {
               kind: "mark",
-              label: "The command",
-              prompt: "In “Shut the window on the rain,” mark the one word that has to take the weight or the command disappears.",
+              label: "This contrast",
+              prompt: "The listener already knows the action is to shut something. The news is which thing, not the door. In “Shut the window on the rain,” mark the word that carries that news.",
               words: ["Shut", "the", "window", "on", "the", "rain"],
-              expect: [0],
-              okSay: "“Shut” is the act. Hit that, and a listener can hear the job. The rain is what the window is shut against. It is not the command.",
-              hint: "A little word like “the” or “on” cannot carry the act. The thing you act on is not the act itself."
+              expect: [2],
+              okSay: "In this context “window” is the news. “Shut” would take the weight if the contrast were shut, not open. Sentence stress follows the point. It is not a fixed word.",
+              hint: "Lexical stress is the strong syllable inside a word, such as WIN-dow, and it stays put. Sentence stress is the word this context is pointing at. Here the context already gave you the action."
             },
             {
               kind: "choice",
-              label: "A contrast",
-              prompt: "The line is “I wanted the small key, not the new one.” Which stress keeps the contrast?",
+              label: "A function word",
+              prompt: "The line is “Shut the window, not a window.” Which stress keeps this contrast?",
               options: [
-                { t: "Lean on “wanted.” The feeling is the point.", ok: false, say: "The sentence is contrasting two keys. Stressing the wanting hides which key is which." },
-                { t: "Lean on “small” and “new.” Those are the two sides.", ok: true, say: "Expression (重读与语气) shows the move. Here the move is a contrast. The voice has to mark the two keys, or the “not” has nothing to push against." },
-                { t: "Lean on both “the”s, so the phrase sounds even.", ok: false, say: "Even stress sounds neat and erases the contrast. Expression is not a flat polish." }
+                { t: "Lean on “Shut.” A command always stresses the verb, and a little word cannot carry the point.", ok: false, say: "“Shut” would fit a different contrast, such as shut rather than open. This line contrasts “the” with “a.” A function word can take sentence stress when it is the point." },
+                { t: "Lean on “the.” The contrast is which window is meant.", ok: true, say: "Expression (重读与语气) is the voice showing the move. Here the move is a contrast, and the contrasted word is a function word. Sentence stress marks new information, contrast, or intent." },
+                { t: "Give every word the same push, so the line sounds even.", ok: false, say: "Even stress hides this contrast. That is one way to be accurate and still inexpressive. It is not a rule that “the” is never allowed to be loud." }
+              ]
+            },
+            {
+              kind: "choice",
+              label: "Another contrast",
+              prompt: "The line is “I wanted the small key, not the new one.” Which stress keeps this contrast?",
+              options: [
+                { t: "Lean on “wanted.” The feeling is always the point of a want.", ok: false, say: "This sentence is contrasting two keys. Stressing the wanting hides which key is which. A different sentence could make the wanting the news." },
+                { t: "Lean on “small” and “new.” Those are the two sides of this contrast.", ok: true, say: "In this line the move is a contrast between keys. The voice marks those two words. A different contrast could move the stress, including onto a function word." },
+                { t: "Lean on both “the”s, because function words are never the point, so an even phrase is safer.", ok: false, say: "These two “the”s are not the contrast, so stressing them hides “small” and “new.” In “the window, not a window,” “the” would be the point. Function words are not banned from stress." }
               ]
             }
           ],
-          name: { title: "Expression (重读与语气)", body: "Expression is how the voice shows the move: stress, pause, and tone that match the meaning. It is not volume. It is not a performance added after the meaning is lost. If you stress words that do no work, the listener hears a sentence with no point. You can be accurate and still be inexpressive." },
-          exit: "The weight can sit on the right word and still fail to reach the room, or reach it in a rush that will not hold still."
+          name: { title: "Expression (重读与语气)", body: "Expression is how the voice shows the move: sentence stress, pause, and tone that match the meaning. Sentence stress highlights new information, a contrast, or the speaker’s intent. It is not a fixed list of which word must be loud. Lexical stress is the strong syllable inside a word, such as WIN-dow, and it does not change with the point of the sentence. A function word can take sentence stress when the contrast is there. Flat, equal weight hides the point. Expression is not volume, and it is not a performance added after the meaning is lost. You can be accurate and still be inexpressive." },
+          exit: "The stress can match the point and still fail to reach the room, or reach it in a rush that will not hold still."
         },
         {
           id: "t2s2",
@@ -278,25 +288,25 @@
           id: "t2s3",
           concepts: ["fluency"],
           tag: "GROWTH · 03",
-          title: "Smooth, correct, and understood are three different reports",
-          intro: "Do not let one compliment stand in for the other two.",
+          title: "Smooth is not the whole of fluency",
+          intro: "A voice can sound finished and still have read a different sentence.",
           bridgeTitle: "Ada sounded finished. She had read the wrong winter.",
-          bridge: "The sentence is “The winter window stuck.” Ada reads it smoothly, with a phrase and a real stress: “The window window stuck.” It sounds fluent, and one word is wrong. Bo reads every word correctly, with a long pause after each one, flat as a list. Asked later, Bo can say what the problem was. A smooth sound and a correct meaning just came from different readers.",
-          anchor: "Fluency is the way the line moves. Accuracy is the words. Comprehension is the meaning.",
-          eyebrow: "PLAY 03 · THREE REPORTS",
-          playTitle: "Which name belongs to which reader?",
-          playLead: "Use the reader who actually shows the thing you were asked about.",
-          focus: "A fluent reading can be wrong. A choppy reading can be understood.",
+          bridge: "The sentence is “The winter window stuck.” Ada reads it smoothly, with a phrase and a real stress: “The window window stuck.” One word is wrong. Bo reads every word correctly, stops to sound out several of them, and gives each word the same flat push. Asked later, Bo can say what the problem was. Chen reads the words that are there, knows them without stopping to sound them out, and groups them so a listener hears the stuck window. Only one of these is fluent.",
+          anchor: "Fluency needs accurate words, little effort to recognize them, and expression that fits.",
+          eyebrow: "PLAY 03 · THREE READERS",
+          playTitle: "Who is actually fluent?",
+          playLead: "Do not give the name to the smoothest voice.",
+          focus: "Prosody that rides on the wrong words is not fluency.",
           next: "Continue",
           tasks: [
             {
               kind: "choice",
-              label: "Name the smooth one",
-              prompt: "Who is showing fluency, whether or not the words are all correct?",
+              label: "Who is fluent",
+              prompt: "Who is reading fluently?",
               options: [
-                { t: "Bo. He was careful, and care is fluency.", ok: false, say: "Bo’s pauses and flat list are the opposite of fluency. Care is not the definition. He may be accurate, and he may understand. He is not fluent on this reading." },
-                { t: "Ada. The line moved in a phrase, with stress, and she did not get stuck.", ok: true, say: "Fluency (流畅) is a smooth reading in meaningful phrases, with expression that fits, without stumbling. Ada is fluent here and not accurate. The smoothness does not repair “window” where the page said “winter.”" },
-                { t: "Whichever reader can explain the sentence afterward.", ok: false, say: "Explaining is comprehension. A reader can be fluent and miss the point, and a choppy reader can still explain it. You do not trade one score for the other." }
+                { t: "Ada. The line moved in a phrase, and she did not get stuck.", ok: false, say: "The voice was smooth, and the word was wrong. Fluency includes accuracy: the words have to be the words on the page. A smooth misreading is not prosody either. Prosody (韵律) — stress, pause, and expression — needs the right words and some grasp of the meaning." },
+                { t: "Bo. Every word was correct, so the reading was fluent.", ok: false, say: "Bo was accurate, and he understood when asked. He was not automatic: he stopped to work the words out. He was not using prosody. Accuracy is one part of fluency. It is not the whole." },
+                { t: "Chen. The words match, he recognizes them without grinding to a halt, and the phrasing fits the meaning.", ok: true, say: "Fluency (流畅) is reading with accuracy, automaticity (自动化认词), and prosody together. Automaticity means the words come with little effort, at a pace that leaves room for the meaning. Prosody is the stress, intonation, pause, and phrasing — aloud or in your head — and it depends on getting the words right. Chen has all three. Ada has a smooth voice only. Bo has accuracy only." }
               ]
             },
             {
@@ -304,13 +314,13 @@
               label: "Bo speeds up",
               prompt: "Bo reads faster. He is still pausing inside phrases, and now he skips a line. What did the speed give him?",
               options: [
-                { t: "Fluency. Faster feels smoother.", ok: false, say: "Speed is not fluency. He is still not grouping the words, and he has now lost accuracy too." },
-                { t: "Nothing that counts as fluency. The phrases are still broken, and a line is gone.", ok: true, say: "Fluency needs the groups and the onward movement. A faster stumble is still a stumble. Comprehension is not even in this report yet." },
+                { t: "Fluency. Faster feels smoother.", ok: false, say: "Speed is not fluency, and a faster voice that skips a line has lost accuracy. Automaticity is effortless recognition of the words that are there, not a hurry past them." },
+                { t: "Nothing that counts as fluency. He is still not grouping the words, and a line is gone.", ok: true, say: "Fluency still needs the right words, recognition that is not a struggle, and phrasing that fits. A faster stumble is none of those. Understanding the story, if he still could, would be a separate check." },
                 { t: "Accuracy, because he tried to be quick and careful.", ok: false, say: "He skipped a line. Accuracy failed. Trying is not a third definition that covers the miss." }
               ]
             }
           ],
-          name: { title: "Fluency (流畅)", body: "Fluency is reading onward in meaningful phrases, smoothly enough to follow, with expression that fits, and without getting stuck. It is not accuracy. It is not comprehension. A smooth wrong reading is fluent and inaccurate. A choppy correct reading is accurate and not fluent. A beautiful reading that cannot be explained may still have failed comprehension. Those are three reports." },
+          name: { title: "Fluency (流畅)", body: "Reading fluency is reading with accuracy, automaticity, and prosody. Accuracy is reading the words correctly. Automaticity is recognizing those words with little effort, so attention can move to the meaning. Prosody is the stress, intonation, pausing, phrasing, and expression that fit the meaning, aloud or silently in your head. Prosody requires the words to be right and some understanding of them. A smooth reading of the wrong words is not fluent. An accurate reading that stops on every word is not fluent either. Fluency frees attention for comprehension. It is not itself the comprehension score. You can still understand a text you read slowly and with effort, and you still ask a question to check meaning after a fluent reading." },
           exit: "You can describe the voice without yet knowing whether a faster clock is a better reading."
         },
         {
@@ -344,7 +354,7 @@
               prompt: "Nell and Priya both read accurately and understood. Which rule is the sound one?",
               options: [
                 { t: "Only a rate over 200 words a minute is real Grade 5 reading.", ok: false, say: "There is no universal number hiding in the definition. Readers differ. A number that loses the passage is not the standard." },
-                { t: "Both rates are usable. Work for a pace that stays smooth while accuracy and comprehension still hold.", ok: true, say: "The fitting rate is as quick as this reader can go on this passage without dropping words or meaning. Among readings that hold, a smoother pace is worth practice. The fastest broken reading is not the goal." },
+                { t: "Both rates are usable. Work for a pace where the words stay correct and start to feel effortless, while the meaning still holds.", ok: true, say: "The fitting rate is as quick as this reader can go on this passage without dropping words or meaning. That ease is automaticity, one part of fluency. The fastest reading that breaks the words is not the goal." },
                 { t: "Always choose the slowest accurate reading. Speed is never allowed.", ok: false, say: "Rate is allowed to improve. The limit is the checks, not a ban on speed. Appropriate speed is speed that still carries the reading." }
               ]
             }
@@ -383,7 +393,7 @@
               prompt: "What can a timed silent reading honestly be used to grade?",
               options: [
                 { t: "Poise and volume.", ok: false, say: "Those are features of a heard voice. Silence does not display them. Pretending it does inflates the quiz." },
-                { t: "Rate and comprehension, if you time the reading and ask about the meaning. You still have not heard phrasing.", ok: true, say: "Silent reading (默读) is checked with a clock and with questions. You do not award expression, volume, or poise from a page nobody heard. Oral fluency and silent comprehension need separate practice." },
+                { t: "Rate and comprehension, if you time the reading and ask about the meaning. You still have not heard volume, poise, or the spoken phrasing.", ok: true, say: "Silent reading (默读) is checked with a clock and with questions. Prosody can also happen in the reader’s head, but a silent page does not let you score volume or poise. A smooth silent time is not an oral grade." },
                 { t: "The author’s private feelings.", ok: false, say: "A quiz does not open an author’s mind. It checks what this reader understood at this pace." }
               ]
             }
@@ -401,35 +411,80 @@
           bridge: "Last week Cal wrote “30 seconds” next to a passage and left the comprehension line blank. He called it his best rate because it was his fastest. The log cannot say that. A reading record is useful only when time, missed words, and a meaning check sit on the same line.",
           anchor: "Record the pace. Record the misses. Then prove the meaning. Keep the rate only if those hold.",
           eyebrow: "PLAY 06 · THE LOG",
-          playTitle: "Read, record, and check the meaning",
-          playLead: "Read this silently. Time yourself if you can. The page uses your numbers as a record, then checks whether you understood.",
-          focus: "Words per minute are written down. They do not grade themselves.",
+          playTitle: "Read it aloud, then read two others silently",
+          playLead: "First read one short passage aloud, twice. Then keep a silent log for a story and for an explanation. The page can time you and check meaning. It cannot grade your voice.",
+          focus: "A log is a record you can add to. One finished box is not a year’s rate.",
           next: "Finish this trail",
           tasks: [
             {
+              kind: "oral",
+              label: "Read aloud, twice",
+              prompt: "Read this passage aloud. Start the timer, read every word, then stop. Mark what you noticed. Do it a second time and look at what changed. If the browser can use a microphone, the transcript is a rough mirror, not a score.",
+              passage: "The winter window stuck. Nell held the key and did not call out. She waited, then said it was her fault.",
+              minSeconds: 8,
+              repeats: 2,
+              checks: [
+                { id: "words", prompt: "I said the words on the page, including did not." },
+                { id: "pause", prompt: "I paused at the periods." },
+                { id: "stress", prompt: "I used stress to mark a point a listener could hear, such as what stuck, what she did not do, or whose fault it was. I did not give every word the same push." },
+                { id: "volume", prompt: "A person a few steps away could have heard me without shouting." }
+              ],
+              question: {
+                prompt: "Comprehension check, graded by the page: what did Nell finally say?",
+                options: [
+                  { t: "That it was her fault.", ok: true, say: "The page can check this answer against the passage. It cannot check whether your voice was loud enough. That part stays in your own marks." },
+                  { t: "That Cal should fix the window.", ok: false, say: "Cal is not in the passage. The comprehension check has to come from the words you just read." },
+                  { t: "Nothing. She stayed silent.", ok: false, say: "She waited, and then she said it was her fault. Silent was only the middle." }
+                ]
+              },
+              limit: {
+                prompt: "What has this page actually measured?",
+                options: [
+                  { t: "My volume, poise, and fluency, because I clicked the boxes.", ok: false, say: "The boxes are your report. The page did not hear you. Clicking them does not make them a grade." },
+                  { t: "Whether I answered the meaning question, and that I spent long enough twice to have read the lines aloud. Not my voice.", ok: true, say: "That is the limit. Two timings and a right meaning answer are system checks. Accuracy of your voice, volume, and expression are self-checks unless a person heard you. A microphone transcript, if you used one, is a rough mirror, not a fluency score." }
+                ]
+              },
+              okSay: "You read the same lines twice and answered what they say. The page did not grade the sound."
+            },
+            {
               kind: "log",
-              label: "Your record",
-              prompt: "Read the passage once, silently. Enter the seconds and the words you missed. Write 0 if you missed none. Then answer.",
-              passage: "Nell stood in the hall with the key in her fist. The kitchen light was on, and Cal's bowl was still on the table. She had come to say that the cracked cup was her fault. The words stayed behind her teeth. She set the key on the chair, turned the light off, and left the bowl where it was. In the morning Cal found the key and the dark kitchen, and he did not know what she had decided.",
-              wordCount: 80,
-              okSay: "The log now has a time, a note about misses, and a meaning that holds. The words-per-minute figure is useful beside those, and only beside those.",
-              questions: [
+              label: "Two silent records",
+              prompt: "Read each passage silently. Record seconds and missed words for each one. Write 0 if you missed none. Then answer. These are two entries in one log, not one task standing in for a whole year of timed reading.",
+              entries: [
                 {
-                  prompt: "What did Nell fail to do?",
-                  options: [
-                    { t: "She failed to say that the cracked cup was her fault.", ok: true, say: "The passage states that she had come to say it, and that the words stayed behind her teeth. That is the meaning check. Your speed does not replace it." },
-                    { t: "She failed to find the kitchen.", ok: false, say: "She was in the hall, and the kitchen light was on. She found the room. The thing she did not do was speak." },
-                    { t: "She lost the key in the street.", ok: false, say: "She set the key on the chair. A reading log that misses a stated action is a comprehension miss, whatever the clock says." }
+                  id: "story",
+                  label: "A short story",
+                  passage: "Nell stood in the hall with the key in her fist. The kitchen light was on, and Cal's bowl was still on the table. She had come to say that the cracked cup was her fault. The words stayed behind her teeth. She set the key on the chair, turned the light off, and left the bowl where it was. In the morning Cal found the key and the dark kitchen, and he did not know what she had decided.",
+                  wordCount: 80,
+                  questions: [
+                    {
+                      prompt: "What did Nell fail to do?",
+                      options: [
+                        { t: "She failed to say that the cracked cup was her fault.", ok: true, say: "The passage states that she had come to say it, and that the words stayed behind her teeth. Your speed does not replace that." },
+                        { t: "She failed to find the kitchen.", ok: false, say: "She was in the hall, and the kitchen light was on. The thing she did not do was speak." },
+                        { t: "She lost the key in the street.", ok: false, say: "She set the key on the chair. A fast time does not make a wrong event right." }
+                      ]
+                    }
                   ]
                 },
                 {
-                  prompt: "You recorded a very short time, and this meaning answer was wrong. Is that short time your best rate?",
-                  options: [
-                    { t: "Yes. The smallest number of seconds wins.", ok: false, say: "A fast wrong reading is not your best rate. The record would be advertising a miss." },
-                    { t: "No. A rate counts as a good working rate only while accuracy and comprehension still hold.", ok: true, say: "This is the rule the log is for. You may keep practicing speed. You record a best working rate only for readings that still match the page and still answer the meaning." }
+                  id: "explain",
+                  label: "A short explanation",
+                  passage: "A hinge is a small metal piece with two leaves and a pin. One leaf is screwed to the door frame. The other leaf is screwed to the door. The pin lets the leaves turn, so the door can swing open and shut. If the pin is missing, the leaves stay apart and the door will not swing. A hinge does not decide who may come in. It only makes the swinging possible.",
+                  wordCount: 73,
+                  questions: [
+                    {
+                      prompt: "What does the pin do?",
+                      options: [
+                        { t: "It lets the two leaves turn so the door can swing.", ok: true, say: "That is stated. This second entry is a different kind of text and a different length. The log can hold both. It still is not twenty-five timed quizzes." },
+                        { t: "It chooses who may open the door.", ok: false, say: "The passage says a hinge does not decide who may come in. The pin’s job is the swing." },
+                        { t: "It keeps the door from ever moving.", ok: false, say: "Without the pin, the door will not swing. With the pin, it will. The missing pin is the case that stops the swing." }
+                      ]
+                    }
                   ]
                 }
-              ]
+              ],
+              okSay: "Two silent entries are stored: a story and an explanation. Each has a time, a miss note, and a meaning check. Words per minute sit beside those. They are not a score by themselves, and two entries are not a full year of timed reading."
             },
             {
               kind: "choice",
@@ -442,7 +497,7 @@
               ]
             }
           ],
-          name: { title: "A reading log (阅读记录)", body: "A useful reading log records three things about the same attempt: how long it took, which words you missed or were unsure about, and whether you could answer a question about the meaning. Words per minute are then information. They become a “best rate” only for attempts where accuracy and comprehension held. Oral practice still has its own grades. This log does not measure volume or poise." },
+          name: { title: "A reading log (阅读记录)", body: "A useful reading log can hold more than one attempt. For each attempt it records time, words you missed, and a meaning check. Words per minute are information beside those, and only beside those. The oral passes above are your own marks plus a system check of the meaning and of the time you spent. They are not a grade of volume, poise, or fluency. Two silent entries, one story and one explanation, show that the log can take different texts. They do not replace a year of timed reading." },
           exit: "You can read a line accurately, at a pace that still holds the meaning, aloud or silently. A word you recognize on sight can still be the wrong sense in this sentence."
         }
       ]

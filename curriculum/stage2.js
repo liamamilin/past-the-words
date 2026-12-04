@@ -178,6 +178,19 @@
                 { t: "The cause is claimed by the events: a dead lamp brings the dark. The word “after” is weaker evidence than “because,” and the result still gives it away.", ok: true, say: "Signal words help. They are not the whole test. Ask whether the passage is built to explain why the result happened. Here the dark is the effect of the dead lamp, not a separate event that merely followed." },
                 { t: "Neither. Darkness cannot be an effect.", ok: false, say: "Darkness is exactly the kind of result a cause-and-effect passage can explain. Refusing every result makes the structure impossible to use." }
               ]
+            },
+            {
+              kind: "choice",
+              label: "A full explanation",
+              prompt: "Read the article. Which cause does it actually claim for the gold color of many autumn leaves?",
+              passages: [
+                { h: "Why Leaves Change Color", t: "In summer a green leaf is busy. It makes food from sunlight, water, and air. The green comes from chlorophyll, the substance that catches the light. Other colors are in the leaf too, but the green covers them.\n\nWhen days grow shorter in autumn, the tree gets a signal that winter is coming. It stops replacing chlorophyll. The green fades. Yellow and orange colors that were already in the leaf, called carotenoids, can then be seen. That is why many leaves turn gold.\n\nRed is different, and not every tree makes it. In some species the leaf makes a new red pigment in autumn. That pigment is called anthocyanin. Bright days and cool nights that are not a hard freeze help, because sugars stay in the leaf. Cold alone does not paint a leaf red. A leaf kept in a dark box will not turn red just because the air is chilly.\n\nBrown is a later change, and it is not the same in every tree. As a leaf dies, its cells break down. Compounds called tannins, and what remains of the other pigments, can turn the leaf tan or brown. Oaks often brown this way. Brown is not leftover trash. Raking does not cause the color. The change happens on the tree, before the leaf lets go." }
+              ],
+              options: [
+                { t: "Cold weather paints the leaves, so any chill is the cause.", ok: false, say: "The article refuses that cause. It says cold alone does not color a leaf. You imported a familiar story the paragraphs contradict." },
+                { t: "Shorter days lead the tree to stop replacing chlorophyll, so yellow and orange that were already there can be seen.", ok: true, say: "That is the cause-and-effect chain the article is built to explain. The result is the gold color. Raking is not the cause, and the article says so." },
+                { t: "People rake the leaves, and raking turns them gold.", ok: false, say: "The last paragraph says the change happens on the tree, before the leaf lets go. Raking is a later action. It is not the cause the article claims." }
+              ]
             }
           ],
           name: { title: "Cause and effect (因果结构)", body: "A cause-and-effect passage is organized to show why something happened or what result followed from a cause. A chronological passage can include the same events and only order them in time. “After” is a clue that often means time. Promote it to a cause only when the passage is actually claiming a reason, the way “because” and “so” do more openly. An order of events is not automatically a cause." },
@@ -241,7 +254,7 @@
       endTitle: "A paragraph has a job, and “then” cannot do all of them.",
       nextSeed: "You can name the job a paragraph is doing. What changes when the same facts are built in a different shape?",
       findings: [
-        ["01", "Description", "Description hangs qualities together. If “then” is a lie, it is not a sequence of events."],
+        ["01", "Description", "Description presents features and sensory experience. The “then” test can catch an invented clock. It does not ban movement, and a mixed passage is named by its main job."],
         ["02", "Informative", "Informative nonfiction explains a subject. The name is the job, not a promise that every sentence is true."],
         ["03", "Compare and contrast", "Two subjects stay visible, joined by one likeness or difference."],
         ["04", "Problem and solution", "A trouble, and what meets it. A failed response can still be the structure."],
@@ -281,9 +294,22 @@
                 { t: "The description test. The details let you sense the soup.", ok: true, say: "New subject, same job. Sensory details organized to show a thing are description, even when no hall and no coat are involved." },
                 { t: "Sequential steps for a cook.", ok: false, say: "A cook is not being told what to do next. The sentence is not a recipe. It is a picture of the result." }
               ]
+            },
+            {
+              kind: "choice",
+              label: "A whole room",
+              prompt: "Read “After Supper.” The paragraphs move from the light on the floor, to the cup and towel, to the coat in the hall. What is that order doing?",
+              passages: [
+                { h: "After Supper", t: "The kitchen still held the heat of the oven. A square of late light lay on the floorboards and stopped at the table leg, as if it had decided not to climb. The air smelled of bread crust and the metal of the sink.\n\nOn the table, a blue cup sat in a ring of water. The crack in its side caught the light in a thin bright line. A damp towel was folded once and left crooked, one corner dripping onto the chair. The drip was slow. It darkened one corner of the towel and spotted the chair.\n\nFrom the hall came the tick of the cooling stove and the wool smell of a coat on the hook. The coat held the shape of someone’s shoulders. No one was in it. The room was a picture of what had just been used: heat, water, bread, a cracked cup, and the quiet after the water stopped running." }
+              ],
+              options: [
+                { t: "A plot. The drip is the conflict, and the empty coat is the ending that solves it.", ok: false, say: "The drip and the coat help you sense the room. Nobody acts, and nothing is solved. Calling it a plot because details are in a row invents events." },
+                { t: "A description organized by where a reader looks. “Then” between the paragraphs would invent a timeline the piece does not claim.", ok: true, say: "The main job is the picture: heat, smell, water, cloth, and the quiet. The order guides the eye. A slow drip is a small change inside the picture, not a confession plot." },
+                { t: "A recipe, because a towel and a cup could be ingredients.", ok: false, say: "No one is told what to do next. The sentences show what is already in the room." }
+              ]
             }
           ],
-          name: { title: "Descriptive structure (描写)", body: "Description organizes details, often sensory ones, so the reader can picture or sense something. The “then” test helps: if adding “then” between the details invents time, you are not looking at a chronology. Description is not “has adjectives.” An event can carry adjectives and still be an event. The test is whether the passage is organized to show qualities rather than to order actions." },
+          name: { title: "Descriptive structure (描写)", body: "Description organizes features and sensory details so the reader can picture or sense a person, place, or thing. Action, time order, and change are not banned. A lamp fading or steam thinning can still serve a picture. The “then” test is a supporting check: if adding “then” invents a clock the passage never claimed, you are not looking at a chronology. It is not the definition, and it is not a ban on movement. Description is not “has adjectives.” A passage may be description-led, narrative-led, or mixed. Name the main job, and say when a part is doing the other one. An event can carry adjectives and still be an event." },
           exit: "You can hang qualities on a thing. You can still meet a paragraph with no scene at all, whose job is to say what a thing is."
         },
         {
@@ -318,6 +344,19 @@
                 { t: "It has no structure, because it is false.", ok: false, say: "False informative writing is still organized as an explanation. Truth is a separate question. You will separate fact from claim later. Do not make “true” the definition of the structure." },
                 { t: "It is still trying to inform: it says what a hinge supposedly is and does.", ok: true, say: "The job is explanation. The content is wrong. Keeping those apart stops you from calling every true sentence “informative structure” and every false one “nothing.”" },
                 { t: "It is description, because birds are vivid.", ok: false, say: "A bird can be described. This sentence is defining and explaining. Vivid is not the test." }
+              ]
+            },
+            {
+              kind: "choice",
+              label: "A real subject",
+              prompt: "Read the article. Which job is it doing?",
+              passages: [
+                { h: "How a Library Card Works", t: "A library card shows the library who the borrower is. It is an identification card, not a list of books. When you check a book out, the library’s system records your name, that book’s title, and the due date. The card identifies you. The system keeps the loans. The due date is the day the book is supposed to come back, because someone else may be waiting.\n\nIf a book comes back late, many libraries charge a fine. A fine is a fee. It is not a grade for how well you read. The amount is posted at the desk or on the library’s site. You can check it. It is not the same amount in every town.\n\nSome libraries block new checkouts when the system still shows a late book or an unpaid fine. The block is meant to get materials back. It does not decide whether you like reading. Paying the fine, or returning the book, usually clears the block. Saying the fine feels unfair does not clear the record. The desk needs the payment or the book, because those are what the library can verify.\n\nThe card does not choose your books. You do. The card only tells the library who you are. The system uses that name so the loan stays honest for the next reader." }
+              ],
+              options: [
+                { t: "A story about Priya, because libraries appear in stories.", ok: false, say: "No character acts. The article explains what a card, a due date, a fine, and a block are. A familiar topic is not a plot." },
+                { t: "Informative nonfiction. It explains how a card and a fine work, and it keeps “many libraries” and “usually” where the practice is not the same everywhere.", ok: true, say: "The job is explanation. The card identifies the borrower. The library system records the loans and the due dates. A fine is a fee you can look up, not a fact that every town charges the same amount." },
+                { t: "Persuasion. Any mention of a fine is an argument to erase fines.", ok: false, say: "The article does not ask the reader to do something about fines. It explains how the card identifies a borrower and how the system records loans. A later letter could argue. This piece does not." }
               ]
             }
           ],
@@ -590,15 +629,16 @@
             {
               kind: "write",
               label: "Your paragraph",
-              minWords: 20,
-              prompt: "Write 2–4 sentences. The card is blocked because of a forty-cent fine, and Priya needs the book tonight. Include what she does about it.",
+              minWords: 40,
+              prompt: "Write one paragraph of at least five sentences. The card is blocked because of a forty-cent fine, and Priya needs the book tonight. Include what she does about it. If a check below is not met, change the paragraph and mark that line again.",
               rubric: [
                 "The trouble is on the page: the card, the fine, or both.",
                 "A response is on the page: something Priya does, even if it is small.",
                 "You did not replace the response with only “because.”",
-                "You did not wander into a different day or a different problem."
+                "You did not wander into a different day or a different problem.",
+                "The sentences make one paragraph about this situation."
               ],
-              reference: "Priya’s library card was blocked over a forty-cent fine, and she needed the book tonight. She emptied her coat pocket, paid the fine at the desk, and the card worked again.",
+              reference: "Priya’s library card was blocked because she still owed a forty-cent fine, and she needed one book before the library closed. She counted the coins in her coat and found she was short. She asked her brother for one dime and promised to pay him back the next day. At the desk she paid the whole fine, and the librarian cleared the block. The card worked again, so she checked the book out and carried it home that night.",
               okSay: "You kept a draft and looked at one way to hold both slots. Your sentences do not have to match the reference. They have to contain a trouble and a response."
             },
             {

@@ -53,7 +53,7 @@
               ]
             }
           ],
-          name: { title: "Mood (情绪基调) and atmosphere (氛围)", body: "Atmosphere is built from setting and sensory details: light, sound, smell, weather, the state of a room. Mood is the feeling that atmosphere invites in the reader — uneasy, warm, tense, playful. You can change atmosphere and shift mood while the plot facts stay. Do not call a fact a mood. Do not promote a mood into a theme until a turn spends it as an idea. Paint that does not change the pressure is neither. It is leftover detail." },
+          name: { title: "Mood (情绪基调) and atmosphere (氛围)", body: "Atmosphere is built from setting and sensory details: light, sound, smell, weather, the state of a room. Mood is the feeling that atmosphere invites in the reader — uneasy, warm, tense, playful. You can change atmosphere and shift mood while the plot facts stay. Do not call a fact a mood. Do not promote a mood into a theme until a turn spends it as an idea. Paint that does not change the pressure is not atmosphere and not mood. It can still be a setting detail." },
           exit: "You can say what the room is doing to the feeling. A door that speaks, and a neighbor who thanks it, is not a mood. It is a rule of the world."
         },
         {
@@ -497,7 +497,27 @@
           tasks: [
             {
               kind: "choice",
-              prompt: "What should an actor playing Nell say aloud?",
+              prompt: "Read the scene. What should an actor playing Nell say aloud from the confession moment?",
+              lines: [
+                "CAST",
+                "NELL",
+                "CAL",
+                "",
+                "The kitchen. Evening. A cracked cup is on the table. Rain at the window.",
+                "",
+                "NELL: I was going to leave it.",
+                "CAL: Leave what?",
+                "NELL: The blame. On you.",
+                "(She puts her hand on the cup. She does not pick it up.)",
+                "CAL: I said I was sorry.",
+                "NELL: You were sorry for a thing you did not do.",
+                "(A dog barks outside. Neither of them goes to the door.)",
+                "NELL: It was me.",
+                "(She sets the cup down. She does not look at him.)",
+                "CAL: Then I am not the one who cracked it.",
+                "NELL: No. You are not.",
+                "(They stand. The lamp flickers. Cal reaches for the towel.)"
+              ],
               options: [
                 { t: "“It was me. She sets the cup down. She does not look at him.”", ok: false, say: "The second half is a stage direction (舞台指示). It tells the action. It is not dialogue (对白). Saying it makes Nell narrate herself, which this script does not ask." },
                 { t: "“It was me.” The cup and the look are done, not said.", ok: true, say: "Dialogue is the spoken line. The direction is the action or the manner. Drama (戏剧) is written to be performed, so the page splits what is said from what is shown." },

@@ -9,14 +9,14 @@
       seedGloss: "声音已经分清了，这个故事到底是谁的，这个地方又在干什么？",
       chips: ["The cost lands on her.", "One adjective cannot hold both acts.", "Delete the bridge and the choice dies."],
       endTitle: "A person and a place earn their names by the work they do.",
-      nextSeed: "You can tell a working character from a label, and a working place from paint. Which event changes what can happen next, and which shape should you refuse to force?",
+      nextSeed: "You can name when and where, and say whether that setting changes the events. Which events organize the story, and which shape should you refuse to force?",
       findings: [
-        ["01", "Protagonist", "The protagonist is the central character whose want drives the plot. The main character is usually that person. Admirable is not the test."],
-        ["02", "Secondary", "A secondary character supplies pressure or help. Delete them and the turn can still belong to someone else."],
+        ["01", "Protagonist", "The protagonist is the central character, or one of them, around whom the main events are organized. They may drive events or be pushed by them. Admirable, successful, and loudest are not the test."],
+        ["02", "Secondary", "A secondary character can supply pressure, help, information, or contrast. The difference is structural position, not importance or moral worth."],
         ["03", "Dimensions", "One-dimensional is one trait doing a job. Multidimensional is more than one trait, and they can conflict. Neither is an insult by itself."],
         ["04", "Characterization", "You learn a person from acts, speech, thoughts, others’ reactions, and what the narrator states."],
         ["05", "Development", "Development is a change the events pay for. Layers without change are not development."],
-        ["06", "Setting", "Setting is time and place. It earns its keep when deleting it breaks what can happen."]
+        ["06", "Setting", "Setting is the time, the place, and the conditions that come with them. Saying what it does is a further question. It need not drive the plot."]
       ],
       steps: [
         {
@@ -26,8 +26,8 @@
           title: "The loudest person was not the one the turn belonged to",
           intro: "You can list every name and still not know whose story you are in.",
           bridgeTitle: "The neighbor fills the doorway, and the cost lands on Nell",
-          bridge: "The neighbor talks, blocks the door, and leaves. He has more lines than Cal. A reader names him the main character because he is noisy. The problem that drives the scene is Nell’s: she is deciding whether to tell the truth. The cost of telling or hiding lands on her. Protagonist names that central character. “Main character” in this grade usually names the same person. Neither name means “the one you like” or “the one who is loudest.”",
-          anchor: "Whose want drives the plot, and who pays?",
+          bridge: "The neighbor talks, blocks the door, and leaves. He has more lines than Cal. A reader names him the main character because he is noisy. In this scene the main events are organized around Nell: she is deciding whether to tell the truth, and the cost of telling or hiding lands on her. Her want does drive these events. That is how this story works, not a law that every protagonist must drive the plot. A protagonist can also be pushed into events and spend the story responding. “Main character” in most Grade 5 stories names the same role. Neither name means “the one you like,” “the one who wins,” or “the one who is loudest.”",
+          anchor: "Whose experience, choices, or actions stand at the center of the main events?",
           eyebrow: "PLAY 01 · THE COST",
           playTitle: "Who is the story following?",
           playLead: "Nell is deciding whether to confess. The neighbor blocks the door and talks about rain. Cal waits at the table.",
@@ -38,9 +38,9 @@
               kind: "choice",
               prompt: "Who is the protagonist of this scene?",
               options: [
-                { t: "The neighbor. He has the doorway and the most noise.", ok: false, say: "He applies pressure. Delete the decision and there is no story, and the decision is not his. Loud is not protagonist (主角)." },
-                { t: "Nell. Her want, to hide or to tell, drives the scene, and the cost lands on her.", ok: true, say: "The protagonist is the central character whose want drives the plot. Main character (主要人物) usually names that same person in a Grade 5 story. She does not have to be the kindest person in the room." },
-                { t: "Cal, because someone should be the hero, and he is quiet.", ok: false, say: "Quiet is not a crown. His want is not what moves this scene. You picked a person you preferred." }
+                { t: "The neighbor. He has the doorway and the most noise.", ok: false, say: "He applies pressure. The main events are Nell’s decision, not his noise. Loud is not protagonist (主角)." },
+                { t: "Nell. In this story the events are organized around her choice, and the cost lands on her.", ok: true, say: "In this story her want, to hide or to tell, does drive the scene, and she bears the cost. That is a clue here, not the definition. The protagonist is the central character around whom the main events are organized. Main character (主要人物) usually names that same role. She does not have to be the kindest person in the room." },
+                { t: "Cal, because someone should be the hero, and he is quiet.", ok: false, say: "Quiet is not a crown, and neither is being the hero you prefer. In this scene the events are organized around Nell’s decision, not around Cal." }
               ]
             },
             {
@@ -48,12 +48,22 @@
               label: "A story that does not admire her",
               prompt: "Nell lies for the whole story, gets what she wants, and never pays. Can she still be the protagonist?",
               options: [
-                { t: "No. A protagonist must be admirable.", ok: false, say: "Admirable is a judgment. The term is about whose want drives the plot. A selfish central character is still the protagonist. You may evaluate her later. Do not rename the role because you dislike her." },
-                { t: "Yes. The plot is still driven by her want, even if you think she is wrong.", ok: true, say: "Keep role and judgment apart. Protagonist is the structural place. Evaluation is what you think of the person who stands there." }
+                { t: "No. A protagonist must be admirable, or must fail and pay.", ok: false, say: "Admirable and successful are judgments. The protagonist is the person the main events are organized around. A selfish central character who gets away with it is still the protagonist." },
+                { t: "Yes. The events are still organized around her, even if you think she is wrong and she never pays.", ok: true, say: "Keep role and judgment apart. Protagonist is the structural place. In this version her want does drive the events. That clue is not a requirement that every protagonist succeed, suffer, or be good." }
+              ]
+            },
+            {
+              kind: "choice",
+              label: "Pushed into the events",
+              prompt: "A flood takes a boy’s boat. He did not choose the water. The story stays with what happens to him and how he responds. His sister on the bank has more lines and tells him what to do. Who is the protagonist?",
+              options: [
+                { t: "The sister. She talks more, and she is the one giving directions.", ok: false, say: "More lines and more instructions are pressure and information. They do not move the center. The main events are organized around the boy in the boat." },
+                { t: "The boy. The flood pushed him, and the story is organized around his experience and his response.", ok: true, say: "A protagonist may drive events through goals or choices, or be pushed into them by circumstances and respond. He had no want that started the flood. The center is still his. A want that drives the plot is a clue in some stories, including Nell’s. It is not a necessary condition." },
+                { t: "Nobody. Without a want that starts the trouble, there is no protagonist.", ok: false, say: "That rule would erase people the story follows because something happened to them. The structural place does not require them to have caused the events." }
               ]
             }
           ],
-          name: { title: "Protagonist (主角) and main character (主要人物)", body: "The protagonist is the central character whose want drives the plot, the person the main cost concerns. In most Grade 5 stories, “main character” names that same person. The protagonist is not always the most admirable, the loudest, or the one who wins. A story can also follow someone who is not a hero. Use the want and the cost, not your affection." },
+          name: { title: "Protagonist (主角) and main character (主要人物)", body: "The protagonist is the central character, or one of the central characters, around whom the main events are organized. They may drive events through their goals or choices, or be pushed into events by circumstances and respond to them. They do not have to be admirable, successful, or the loudest character. In most Grade 5 stories, “main character” names the same role. A want that drives the plot, and the cost a person bears, can be clues in a particular story. In Nell’s scene both clues point to her. They are not the definition. 主角是故事中占据中心位置的人物，主要事件围绕其经历、选择或行动组织起来。主角可以主动推动事件，也可以被事件推动，并对发生的事情作出回应。主角不一定是好人、不一定成功，也不一定是最活跃或话最多的人。" },
           exit: "You can find the center. Other people are in the room, and “not the protagonist” is not the same as “useless.”"
         },
         {
@@ -64,7 +74,7 @@
           intro: "A secondary character can matter and still not own the turn.",
           bridgeTitle: "The neighbor is the reason the confession is hard, and the confession is still hers",
           bridge: "If you delete the neighbor, Nell can still decide to tell Cal. The decision gets easier. If you delete Nell, there is no confession to make. The neighbor is secondary: he supplies pressure. Secondary does not mean “small” in the sense of badly written. It means the turn does not belong to them.",
-          anchor: "Delete them. If you lose pressure or help, they were working. If you lose the owner of the turn, you deleted the protagonist.",
+          anchor: "Delete them. If you lose pressure, help, information, or contrast, they were working. If you lose the person the events are organized around, you deleted the protagonist.",
           eyebrow: "PLAY 02 · PRESSURE",
           playTitle: "What does the neighbor supply?",
           playLead: "He blocks the door, talks, and leaves. Nell still has to face Cal.",
@@ -75,8 +85,8 @@
               kind: "choice",
               prompt: "What is the neighbor in this scene?",
               options: [
-                { t: "The protagonist, because the scene feels different while he is there.", ok: false, say: "Feeling different is the pressure. Pressure is what a secondary character can supply. The want that drives the confession is still Nell’s." },
-                { t: "A secondary character. He supplies pressure, and the turn still belongs to Nell.", ok: true, say: "Secondary character (次要人物) means a character who is not the center: they help, hinder, witness, or complicate. Delete them and the protagonist’s story can still be told, though it may get easier or thinner." },
+                { t: "The protagonist, because the scene feels different while he is there.", ok: false, say: "Feeling different is the pressure. Pressure is what a secondary character can supply. In this scene the main events are organized around Nell’s decision. His noise does not move that center." },
+                { t: "A secondary character. He supplies pressure, and the events are still organized around Nell.", ok: true, say: "Secondary character (次要人物) means a character who is not the structural center. They may supply pressure, help, information, or a contrast. Delete them and the protagonist’s story can still be told, though it may get easier or thinner. Memorable is not the same as central." },
                 { t: "Not a character, because he is not the main one.", ok: false, say: "He speaks and acts. He is a character. “Secondary” is a role, not a way of saying he does not exist." }
               ]
             },
@@ -85,13 +95,13 @@
               label: "A helper",
               prompt: "Priya slips Nell the forty cents for the library fine, then leaves the story. What is Priya?",
               options: [
-                { t: "The protagonist, because money solves things.", ok: false, say: "She helped. If the story is about Nell’s blocked card and Nell’s choice, Priya supplied a means. The want is still Nell’s." },
+                { t: "The protagonist, because money solves things.", ok: false, say: "She helped. The events are organized around Nell’s blocked card and Nell’s choice. Priya supplied a means. Help does not move the center, and neither does being useful." },
                 { t: "A secondary character who supplies help.", ok: true, say: "Help is as real a secondary job as pressure. The term is not an insult and not a prize. It locates the person relative to the turn." },
                 { t: "The setting, because she is only there for a moment.", ok: false, say: "Setting is time and place, not a person who acts. A brief person is still a character." }
               ]
             }
           ],
-          name: { title: "Secondary characters (次要人物)", body: "A secondary character is anyone in the story who is not the protagonist. They may supply pressure, help, information, or a contrast. They can be memorable. The test is whose want drives the plot and who pays the main cost. If deleting the person removes the owner of the turn, they were not secondary. If deleting them removes pressure or help and the turn still has an owner, they were." },
+          name: { title: "Secondary characters (次要人物)", body: "A secondary character is a character who is not the structural center. The main events are organized around someone else. They may supply pressure, help, information, or a contrast. They can be memorable, admirable, louder, or more active than the protagonist. None of that is the difference. The difference is position in the story, not importance and not moral worth. Deletion is a supporting check: if removing the person removes the one the events are organized around, they were not secondary. If removing them removes pressure, help, information, or contrast, and the center remains, they were. A want that drives events can be a clue in some stories. It is not the definition of either role." },
           exit: "You can place people around a center. One adjective is about to fail a person who does two things that will not share a label."
         },
         {
@@ -125,7 +135,7 @@
               options: [
                 { t: "Badly written, because every character must be multidimensional.", ok: false, say: "A story may use a one-dimensional character as pressure, a helper, or a type. The form is allowed. Not every person in a plot has to be a full portrait." },
                 { t: "One-dimensional on purpose: one trait, one job.", ok: true, say: "One-dimensional (单面) means built around a single trait or job. It is a description of the build, not an insult you are required to make. The protagonist in a fable is often one-dimensional. Nell, in the two-act scene, is not." },
-                { t: "The protagonist, because simple people are the real center.", ok: false, say: "Simplicity does not move the center. You already placed the center by want and cost." }
+                { t: "The protagonist, because simple people are the real center.", ok: false, say: "Simplicity does not move the center. The center is the person the main events are organized around. A one-dimensional neighbor can still be secondary." }
               ]
             }
           ],
@@ -221,22 +231,22 @@
           concepts: ["setting"],
           tag: "GROWTH · 06",
           title: "Delete the bridge and the choice dies",
-          intro: "A place-word is not yet a setting. A setting does work.",
-          bridgeTitle: "“Quietly” was paint. The flooded path is not.",
-          bridge: "You once deleted “quietly” and the door still closed. Try that on this story: Nell can reach Cal only by the west bridge, and the bridge is closed because the creek is over it. Delete the closed bridge and she can walk over and confess before supper. The place changed what was possible. Setting is the time and place of a story. It earns the name when it does that kind of work, not when a noun of location appears.",
-          anchor: "Delete the place. If the choice or the events break, the setting was working.",
-          eyebrow: "PLAY 06 · LOAD-BEARING PLACE",
+          intro: "Naming the place is not the same as saying what the place does.",
+          bridgeTitle: "The closed bridge limits the choice. The green rail is still the place.",
+          bridge: "You once deleted “quietly” and the door still closed. Try that on this story: Nell can reach Cal only by the west bridge, and the bridge is closed because the creek is over it. Delete the closed bridge and she can walk over and confess before supper. That place changes what is possible. The rail is also green. Delete the green and the bridge stays closed. The green is still part of where she is. It can color the scene without driving the events. Setting is the time and place, and the conditions that come with them. A structural role is one job a setting can have. It is not the test for whether a place is the setting.",
+          anchor: "First say when and where. Then ask what that setting does. Deletion answers only the structural question.",
+          eyebrow: "PLAY 06 · THE PLACE AND ITS JOB",
           playTitle: "What is the bridge doing?",
-          playLead: "Wednesday evening. The west bridge is closed. Cal is on the far side, waiting for an answer Nell cannot carry across.",
-          focus: "Time can be load-bearing too. “Wednesday” may matter less than the closed bridge, or more, depending on the story.",
+          playLead: "Wednesday evening. The west bridge is closed. The rail is green. Cal is on the far side.",
+          focus: "A setting detail can matter to atmosphere or theme and still leave the events intact.",
           next: "Finish this trail",
           tasks: [
             {
               kind: "choice",
               prompt: "Delete the closed bridge. What happens?",
               options: [
-                { t: "Nothing. A bridge is always just mood.", ok: false, say: "In a different story a bridge might be paint. In this one the closing stops her from reaching him. The deletion test fails the “just mood” reading." },
-                { t: "The pressure breaks. She could go to him. The setting was doing plot work.", ok: true, say: "Setting (背景) is time and place. Here the place limits the choice. That is setting analysis: say what the time and place make possible or impossible." },
+                { t: "Nothing. If a place can be deleted, it was never the setting.", ok: false, say: "Deletion does not decide whether something is the setting. It decides whether this element changes the events. The closed bridge does change them. A place that survived deletion would still be where the story happens." },
+                { t: "The pressure breaks. She could go to him. This part of the setting has a structural role.", ok: true, say: "Setting (背景) is the time and place, plus the conditions that matter there. Here the closed bridge limits the choice, so it has a structural role. That is one kind of setting analysis, not the definition of setting." },
                 { t: "The bridge becomes the protagonist.", ok: false, say: "A place can act on the plot without being a person. Do not promote it into a character unless the story gives it a will. This one gives it high water." }
               ]
             },
@@ -245,32 +255,32 @@
               label: "Paint",
               prompt: "The story also says the bridge rail was green. Delete the green. The bridge stays closed. What was the color?",
               options: [
-                { t: "Load-bearing setting. Color always is.", ok: false, say: "The choice survives the deletion. Color here is a detail. It may become atmosphere later. It is not holding the plot." },
-                { t: "A detail. The working setting is the closed bridge on Wednesday evening, not the paint color.", ok: true, say: "Setting analysis separates the time and place that change events from details that only decorate them. You can like the green rail and still not pretend the plot needs it." },
-                { t: "A character trait of Nell.", ok: false, say: "The rail’s color is not her trait. You left the setting test and grabbed a person word." }
+                { t: "Not setting, because the events survive.", ok: false, say: "The events survive, so the color has no structural role in the plot. It is still a detail of the place. Setting does not have to drive the plot to count as setting." },
+                { t: "Still setting: part of the place. It does not change the events, and it can still affect how the scene looks or feels.", ok: true, say: "Identifying setting and analyzing its role are different jobs. The green rail locates and colors the scene. The deletion test says it is not holding the events up. It might still do work for atmosphere or, later, for a theme." },
+                { t: "A character trait of Nell.", ok: false, say: "The rail’s color is not her trait. You left the place and grabbed a person word." }
               ]
             }
           ],
-          name: { title: "Setting (背景)", body: "Setting is the time and place in which the events happen. Analyze it by asking what it makes possible, impossible, or urgent. If deleting a place or a time breaks the chain of events, it is working. If deleting a detail leaves the chain, that detail may still color the scene, and it is not the structural setting. A setting is not a character unless the story treats it as one. Do not call every noun a setting just because it is a place." },
-          exit: "You can tell a working character from a label, and a working place from paint. You cannot yet say which event changes what is possible after it, without forcing every story into the same five boxes."
+          name: { title: "Setting (背景)", body: "Setting is the time and place in which the story happens, and the conditions that come with them. Identifying setting is saying when and where. Analyzing setting is saying what that time and place does. It may shape events, atmosphere, mood, or a theme, or it may simply locate the scene. Setting does not have to drive the plot. Use deletion only for the structural question: if removing an element breaks the events, that element had a structural role. If the events survive, the element can still be setting and can still matter to atmosphere or theme. A setting is not a character unless the story treats it as one." },
+          exit: "You can name when and where, and say whether that setting changes the events. You cannot yet say which events organize the story, or which plot shape to refuse."
         }
       ]
     },
     {
       id: "t11",
       stage: 4,
-      seed: "You can tell a working character from a label, and a working place from paint. Which event changes what can happen next, and which shape should you refuse to force?",
-      seedGloss: "人物和地点已经能认了，哪一件事改变了后面的可能？哪种情节形状不该硬套？",
+      seed: "You can name when and where, and say whether that setting changes the events. Which events organize the story, and which shape should you refuse to force?",
+      seedGloss: "时间和地点已经能说清了。哪些事件在组织这个故事？哪种情节形状不该硬套？",
       chips: ["Not every event weighs the same.", "The turn is not automatically the last line.", "A joke can be finished without five stages."],
       endTitle: "Plot is a chain. The five-stage picture is a tool, not a law.",
       nextSeed: "You can describe a plot without forcing every story into the same five boxes. What kind of world is this, and what feeling is the room building?",
       findings: [
-        ["01", "Plot", "Plot is the chain of events that creates a problem and answers it. A list of equal events is not yet a plot."],
+        ["01", "Plot", "Plot is a chain of events organized around a core event, conflict, goal, or situation. It may be resolved, unresolved, or open. A list of equal details is not yet a plot."],
         ["02", "Climax", "The climax is the turn, where the outcome pivots. It is not automatically the last sentence or the loudest noise."],
         ["03", "Five stages", "Introduction, rising action, climax, falling action, and conclusion fit many stories. Use them when the story has those parts."],
         ["04", "The limit", "A short anecdote, a story that stops at the climax, or an episodic chapter may not have all five. Do not invent the missing boxes."],
-        ["05", "Flashback", "A flashback tells an earlier scene after the present line has started. The present turn has to need it."],
-        ["06", "Foreshadowing", "Foreshadowing is an early detail a later turn spends. Early and specific is not enough."]
+        ["05", "Flashback", "A flashback tells an earlier scene after the present line has started. The present may need that scene, or the scene may be a detour."],
+        ["06", "Foreshadowing", "Foreshadowing is an earlier hint or preparation for later development. A detail the ending cannot do without is one case, not the definition."]
       ],
       steps: [
         {
@@ -280,20 +290,23 @@
           title: "“And then” made every event weigh the same",
           intro: "A list of true events can still hide which event the story cannot lose.",
           bridgeTitle: "The green rail and the confession are not equal events",
-          bridge: "You can say the setting works and the character changes. You can still retell, “The rail was green, a dog barked, she told the truth, the lamp flickered.” Each item happened. They do not weigh the same. Plot is the chain that creates the problem and answers it. The bark and the rail can fall out. The false blame and the telling cannot.",
-          anchor: "If the story’s problem survives the deletion, that event was not plot. It was a detail.",
+          bridge: "You can say the setting works and the character changes. You can still retell, “The rail was green, a dog barked, she told the truth, the lamp flickered.” Each item happened. They do not weigh the same. Plot is the chain of events organized around a core event, conflict, goal, or situation. Here that core is the false blame. The bark and the rail can fall out of that chain. The story could also stop while she is still silent, and the chain would still be a plot. Solving the blame is not what makes the chain a plot.",
+          anchor: "Ask which events the story is organized around. Deleting a side detail is one check, not the definition.",
           eyebrow: "PLAY 01 · NOT EQUAL",
           playTitle: "Which event is holding the plot?",
-          playLead: "Nell has let Cal think he cracked the cup. A dog barks. She tells him the truth. The lamp flickers.",
+          playLead: "Read the whole story first. The dog, the lamp, and the green rail are in it. So is the confession.",
           focus: "Plot is not “everything that is narrated.”",
           next: "Continue",
           tasks: [
             {
               kind: "choice",
-              prompt: "Which event is plot, not a side detail?",
+              prompt: "Read the story. Which event is part of the plot, not a side detail?",
+              passages: [
+                { h: "The Cup on the Table", t: "Wednesday evening, Nell stood in the cold hall with the cracked cup in her sleeve. She had knocked it off the shelf that morning. The crack ran from the rim to the foot. Cal had been in the kitchen, and he thought his elbow had done it.\n\nA dog barked once in the lane and went quiet. Nell did not go to the door. She watched the lamp flicker over the table, where Cal sat with his hands flat, waiting for her to say he could stop apologizing.\n\nThe west bridge was the long way home, and its rail was still green from the summer’s paint. Nell was already inside. What held her was the lie she had not corrected. If she stayed quiet, Cal would keep a blame that was not his. If she spoke, she would have to hear it out loud.\n\nShe set the cup on the table. “It was me,” she said. The lamp flickered again, and neither of them looked at it. Cal’s hands opened. They washed the cup together at the sink. The crack was still there. The false blame was not." }
+              ],
               options: [
                 { t: "The dog barks.", ok: false, say: "Delete the dog and the false blame can still be corrected. It may set a mood. It is not holding the problem." },
-                { t: "She tells him the truth after letting him take the blame.", ok: true, say: "Plot (情节) is the chain of events that creates the problem and moves it toward an answer. The telling is the event the problem cannot lose. The lamp and the dog are not in that chain unless a later sentence makes them matter." },
+                { t: "She tells him the truth after letting him take the blame.", ok: true, say: "Plot (情节) organizes events around a core situation. Here that situation is the false blame, and the telling belongs to it. The lamp and the dog can be cut as side details. Cutting them is a check, not the definition, and a version that never answers the blame would still be a plot." },
                 { t: "The lamp flickers.", ok: false, say: "A flicker is a detail. You chose it because it is vivid, not because the blame depends on it." }
               ]
             },
@@ -302,14 +315,24 @@
               label: "A chain",
               prompt: "Which list is a plot, not a pile?",
               options: [
-                { t: "Green rail, barking dog, flickering lamp.", ok: false, say: "Three details, no problem being answered. A pile of images is not a plot." },
-                { t: "She hides the crack, he takes the blame, she tells, the blame ends.", ok: true, say: "Problem created, pressure, answer. That chain is the plot even before you give the parts fancy names." },
-                { t: "A definition of porcelain, then a definition of blame.", ok: false, say: "Those are explanations. They are informative sentences, not a narrative chain." }
+                { t: "Green rail, barking dog, flickering lamp.", ok: false, say: "Three details, with no core situation organizing them. A pile of images is not a plot. Order of mention is not yet plot organization." },
+                { t: "She hides the crack, he takes the blame, and the chapter ends with her still silent.", ok: true, say: "The events are organized around the false blame, and the blame is unresolved. Plot may be resolved, partly resolved, unresolved, or open. Solving the problem is not required. The order things happen is not the same question as how the plot organizes them." },
+                { t: "A definition of porcelain, then a definition of blame.", ok: false, say: "Those are explanations. They are informative sentences, not a chain of events." }
+              ]
+            },
+            {
+              kind: "choice",
+              label: "How it grows",
+              prompt: "In “The Cup on the Table,” how does the conflict develop?",
+              options: [
+                { t: "The dog starts it, and the green rail forces her to speak.", ok: false, say: "The bark and the rail are in the story, and the confession does not depend on them. Treating them as the cause invents a chain the paragraphs do not claim." },
+                { t: "She hides the crack, Cal carries the blame, and the pressure lasts until she says it was her. Washing the cup shows the result. It does not start the trouble.", ok: true, say: "The core situation is the false blame. Hiding creates it, the wait hardens it, and the spoken truth turns it. The ending answers that situation. A different story could stop before the answer and still have a plot." },
+                { t: "Nothing develops. A cracked cup is only a picture.", ok: false, say: "The cup is concrete, and the events around it change what Cal is blamed for. A picture of the cup would not need the confession." }
               ]
             }
           ],
-          name: { title: "Plot (情节)", body: "Plot is the chain of events that creates a problem and answers it. Not every narrated moment is plot. Test by deletion: if the problem and its answer survive without the moment, the moment is a detail. A plot is more than a topic and more than a setting. It is not yet a theme. You can retell a plot as a plot summary. You still have not said which event is the turn." },
-          exit: "You can separate the chain from the pile. The turn itself still needs a name, because the last sentence is often not it."
+          name: { title: "Plot (情节)", body: "Plot is a chain of events organized around a core event, conflict, goal, or situation. The order in which events happen is not the same thing as the way the plot organizes them: a telling can start in the middle and still have a plot. A plot may be resolved, partly resolved, unresolved, or open-ended. Tragedy, an open ending, and an episodic chapter can all have plot. Solving a problem is common and not necessary. Not every narrated moment is part of that chain. Deleting a detail is one way to see whether it belongs to the core. It is not the only test, and a moment is not “not plot” merely because the problem would survive without an answer. A plot is more than a topic and more than a setting. It is not yet a theme." },
+          exit: "You can separate the organizing chain from the pile, including a chain that does not resolve. When a story has a turn, that turn still needs a name, because the last sentence is often not it."
         },
         {
           id: "t11s2",
@@ -345,7 +368,7 @@
               ]
             }
           ],
-          name: { title: "Climax (高潮)", body: "The climax is the moment of greatest tension at which the outcome pivots: after it, the old path is no longer the path the story can honestly take. It is not automatically the last sentence, the first sentence, or the loudest event. Find the pivot. The events before it build the problem. The events after it show the result. If you cannot find a pivot, do not invent one to decorate a list." },
+          name: { title: "Climax (高潮)", body: "The climax is the moment of greatest tension at which the outcome pivots: after it, the old path is no longer the path the story can honestly take. It is not automatically the last sentence, the first sentence, or the loudest event. Find the pivot when the story has one. The events before it build toward that turn. When a story goes on, the events after it show the result: falling action and a conclusion name that aftermath, and they are parts of the five-stage tool, not a rule that every plot must solve its problem. An open or tragic ending can still be a plot and may have no resolution to name. If you cannot find a pivot, do not invent one." },
           exit: "You can find a turn. A five-part picture of a story is useful, and it is about to be treated as if every story owed it all five parts."
         },
         {
@@ -396,7 +419,7 @@
               ]
             }
           ],
-          name: { title: "Elements of plot (情节阶段)", body: "A useful tool for many stories has five parts: introduction (the situation and problem are set), rising action (the problem hardens), climax (the pivot), falling action (results and costs), and conclusion (what is left standing). Use the tool when you can point at those different jobs. The names match a picture of shape. They are not five equal events, and they are not a moral. The next step is the limit: some stories do not have all five, and forcing the picture invents parts." },
+          name: { title: "Elements of plot (情节阶段)", body: "A useful tool for many stories has five parts: introduction (the situation is set), rising action (pressure hardens), climax (the pivot), falling action (results and costs), and conclusion (what is left standing, including a resolution when there is one). Use the tool when you can point at those different jobs. Falling action and conclusion describe aftermath. They do not mean a plot must solve its problem. The names are a picture of shape, not five equal events, and not a moral. The next step is the limit: some stories do not have all five, and forcing the picture invents parts." },
           exit: "You can use the tool on a story that fits it. A finished joke is about to be squeezed into five boxes it does not have."
         },
         {
@@ -420,7 +443,7 @@
               options: [
                 { t: "It has a full falling action and conclusion. They are just invisible.", ok: false, say: "Invisible stages are invented stages. You cannot point at them. The five-part tool has a limit, and this is one." },
                 { t: "It has a short setup and a turn, and it stops. Forcing falling action would add a scene the text does not have.", ok: true, say: "The five-stage model is a tool with limits. Some stories end at the climax. Some anecdotes are too short to have all five jobs. Say what is there. Refuse the missing boxes." },
-                { t: "It has no plot, because it lacks five labels.", ok: false, say: "Plot is the chain, which this has: fear, discovery, laugh. The labels are the tool. Missing labels are not a missing plot." }
+                { t: "It has no plot, because it lacks five labels.", ok: false, say: "Plot is the organizing chain, which this short piece has: fear, discovery, laugh. The labels are the tool. Missing labels are not a missing plot, and an unresolved chain would still be a plot." }
               ]
             },
             {
@@ -446,7 +469,7 @@
           bridge: "You can order a clock when the page is already in time order. This page is not. Wednesday’s stuck key is told first. Then the text goes to a winter three years earlier, when she bent the lock. If you call the winter a mistake and delete it, you may lose the reason Wednesday’s key matters. If you call every memory word a flashback, “she remembered to bring a coat” becomes a scene. A flashback is an earlier scene, shown after the present line has started.",
           anchor: "Does the present turn need the scene, or is it a detour?",
           eyebrow: "PLAY 05 · THE REACH BACK",
-          playTitle: "Keep it only if the present uses it",
+          playTitle: "Name the form, then judge whether the present needs it",
           playLead: "On Wednesday the key would not turn. Three winters earlier, she had forced the same key until the lock bent.",
           focus: "A memory-word is not automatically a scene.",
           next: "Continue",
@@ -468,7 +491,7 @@
               options: [
                 { t: "Still essential. Every earlier scene matters.", ok: false, say: "The present turn did not use it. A flashback is not important by being old." },
                 { t: "A detour. This present door does not need the old damage.", ok: true, say: "The test is need. The scene can be a flashback in form and still be a detour in this story. Name the form, then judge the need." },
-                { t: "Foreshadowing, because it is earlier.", ok: false, say: "It is told later, about an earlier time, and then unused. Foreshadowing is a detail planted for a later turn. You have not met a plant that the ending spends. Do not swap the names." }
+                { t: "Foreshadowing, because it is earlier.", ok: false, say: "It is told later, about an earlier time, and then unused. Foreshadowing is an earlier hint that prepares a later development. This scene is not that hint. Do not swap the names." }
               ]
             }
           ],
@@ -479,39 +502,39 @@
           id: "t11s6",
           concepts: ["foreshadowing"],
           tag: "GROWTH · 06",
-          title: "The ribbon looked like paint until the coat was matched",
-          intro: "Idle early is not the same as useless. Suspicion on page one is not the same as a plant.",
-          bridgeTitle: "Delete the ribbon from the ending and the coat has nothing to match",
-          bridge: "A blue ribbon in the boy’s pocket looks like unused description. The ending matches it to a coat: the rescuer knows the coat because of that ribbon. Delete the ribbon and the match breaks. That is foreshadowing: an early detail a later turn spends. A torn sleeve described early and used in every scene is not waiting. It is already working. A ribbon never used is not foreshadowing, no matter how specific it was.",
-          anchor: "From the later turn, delete the early detail. If the hinge breaks, it was planted.",
-          eyebrow: "PLAY 06 · FROM THE ENDING",
-          playTitle: "What is the ribbon?",
-          playLead: "Early: a blue ribbon in the pocket, never used. Late: the rescuer knows the coat because of that ribbon.",
-          focus: "No later need, no plant.",
+          title: "The ribbon prepared the coat, and the sleeve could have done the job alone",
+          intro: "An early hint is not the same as a part the ending cannot do without.",
+          bridgeTitle: "Delete the ribbon and the sleeve can still identify the coat",
+          bridge: "A blue ribbon in the boy’s pocket makes you expect the coat to matter. At the end the rescuer knows the coat by that ribbon, and also by a torn sleeve that would have identified it alone. Delete the ribbon and the match still works. The ribbon was still a hint: it prepared the recognition, and a second reading of the pocket now means more. That is foreshadowing. It is an earlier hint or preparation for later development. It does not have to be the cause the ending cannot survive without. A torn sleeve described early and used in every scene is not waiting. It is already working. A ribbon that never connects to anything later is ordinary detail, not foreshadowing.",
+          anchor: "The core is an earlier hint. Deletion is one way to judge a hint, not the definition.",
+          eyebrow: "PLAY 06 · THE HINT",
+          playTitle: "What is the ribbon doing?",
+          playLead: "Early: a blue ribbon in the pocket. Late: the sleeve would identify the coat alone, and the ribbon had already pointed you there.",
+          focus: "A hint can build expectation without being indispensable.",
           next: "Finish this trail",
           tasks: [
             {
               kind: "choice",
               label: "Used",
-              prompt: "The ending uses the ribbon. What was it?",
+              prompt: "The sleeve could identify the coat without the ribbon. The ribbon, earlier, had already made you watch for the coat. What is the ribbon?",
               options: [
-                { t: "Atmosphere only. Pocket-color, deletable.", ok: false, say: "Delete it and the coat has nothing to match. The ending’s hinge breaks. Atmosphere would survive that deletion." },
-                { t: "Foreshadowing: a detail whose job arrives when the coat is matched.", ok: true, say: "Foreshadowing (伏笔) is an early detail that looks idle until a later turn spends it. The test is deletion from the ending, not a mood of suspicion on page one." },
-                { t: "The climax, moved to page one.", ok: false, say: "The turn is the match, not the pocket. The pocket waits for the match. A plant is not the pivot." }
+                { t: "Not foreshadowing. If you can delete it and the ending still works, it was only color.", ok: false, say: "Deletion is a supporting check. If the later hinge breaks without the detail, that is one reason to call it foreshadowing. The ending can also survive and the early detail can still have been a hint." },
+                { t: "Foreshadowing: an earlier hint that prepared the coat, even though the sleeve could carry the identification alone.", ok: true, say: "Foreshadowing (伏笔) is an earlier hint or preparation for later development. It can build expectation, prepare an action, or make you reread the pocket. It does not have to be a cause the ending cannot do without." },
+                { t: "The climax, moved to page one.", ok: false, say: "The later recognition is the turn. The pocket prepared it. A hint is not the pivot." }
               ]
             },
             {
               kind: "choice",
               label: "Unused",
-              prompt: "The ribbon is never used. A torn sleeve, described early and noticed in every scene, identifies the coat. What is the ribbon?",
+              prompt: "The ribbon is never connected to any later event. A torn sleeve, described early and noticed in every scene, identifies the coat. What is the ribbon?",
               options: [
-                { t: "Still foreshadowing, because it was early and blue.", ok: false, say: "The ending did not spend it. Specific and early is not enough. Color is not a plant." },
-                { t: "Unused detail. The sleeve was working the whole time, so it was not a plant waiting in silence.", ok: true, say: "A plant is earned by the later hinge. A detail that is load-bearing from the start is part of the ongoing plot or setting, not foreshadowing. Unused is unused." },
+                { t: "Still foreshadowing, because it was early and blue.", ok: false, say: "Early and specific is not enough. Nothing later develops from the ribbon. An early detail that never returns is not foreshadowing." },
+                { t: "Ordinary unused detail. The sleeve was already working in scene after scene, so it is ongoing description, not a hint waiting in silence.", ok: true, say: "Foreshadowing prepares a later development. A detail with no later connection is ordinary detail. A detail that keeps doing its job from the start is background or ongoing plot, not a hint." },
                 { t: "A flashback. It came from the past.", ok: false, say: "Nothing jumped back in time. The ribbon is an object in the present scene. You swapped a plot term for a time term." }
               ]
             }
           ],
-          name: { title: "Foreshadowing (伏笔)", body: "Foreshadowing is an early detail, line, or event that later turns out to prepare a turn. It often looks idle when you first meet it. The test is from the ending: delete it and see whether a later hinge breaks. A detail that works in every scene is not “waiting.” A detail the ending never uses is not foreshadowing. Do not call a guess on page one foreshadowing until the text spends it." },
+          name: { title: "Foreshadowing (伏笔)", body: "Foreshadowing is an earlier hint or preparation for later development. It can suggest what is coming, build expectation, prepare a character’s action, or make an earlier detail worth rereading. It often looks idle at first. It does not have to be a cause the ending cannot do without. Deletion is a supporting judgment: if removing the detail breaks a later hinge, that is one reason to call it foreshadowing, not the definition. A detail the text never connects to a later development is ordinary detail, not foreshadowing. A detail that is already working in every scene is background or ongoing plot, not a hint waiting. Do not call a guess on page one foreshadowing until the text gives it something later to prepare." },
           exit: "You can describe a plot without forcing every story into five boxes, and you can tell a plant from a detour. You cannot yet say what kind of world the story is in, or what feeling the room is building besides the facts."
         }
       ]

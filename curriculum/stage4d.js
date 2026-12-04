@@ -224,7 +224,7 @@
         ["03", "Dialect", "Dialect is a pattern of speech tied to a group or place. It is not “wrong English,” and it can do character work."],
         ["04", "Word usage", "Word usage is the choice of the word that carries the right meaning and force. A near neighbor can change the event."],
         ["05", "Wordplay", "Wordplay keeps two meanings visible at once. Delete one and the play dies."],
-        ["06", "Symbol", "A symbol stays a real thing and also carries a larger meaning the story keeps using. One mention is not automatically a symbol."]
+        ["06", "Symbol", "A symbol is a concrete thing that also carries a meaning beyond its literal sense. Repetition is evidence, not a requirement. A private association is not evidence."]
       ],
       steps: [
         {
@@ -413,7 +413,7 @@
             }
           ],
           name: { title: "Wordplay (文字游戏)", body: "Wordplay uses language’s double possibilities on purpose: a pun, a twist, a name that means two things. Both meanings have to stay visible for the effect to work. If you choose only the “serious” meaning, you miss the play. If the context never wakes the second meaning, do not invent a pun. Wordplay is not an idiom, which cashes one unit, and not jargon alone, which cashes the group’s meaning. It is the moment the text spends more than one meaning at once." },
-          exit: "You can keep two senses alive. An object can also keep two jobs across a whole story: itself, and a larger meaning the story keeps spending. That is no longer a pun."
+          exit: "You can keep two senses alive in one line. An object can also stay itself and carry a further meaning. That is no longer a pun, and a repeat is not what will decide it."
         },
         {
           id: "t16s6",
@@ -421,36 +421,36 @@
           tag: "GROWTH · 06",
           title: "The cup stayed a cup, and it kept a second job",
           intro: "A symbol is not every object, and it is not a metaphor you translate once and throw away.",
-          bridgeTitle: "One blue cup in a corner is not hope. The cup she hides, returns, and washes might be the blame itself.",
-          bridge: "You can read the cracked cup as a literal object. She hides it, Cal is blamed for it, she returns it, they wash it, the false blame ends. The cup remains a cup. The story also keeps using it as the thing that carries the blame: while it is hidden, the blame is false; when it is washed in the open, the blame ends. That repeated job is symbolism. A blue cup mentioned once as the color of a shelf is not a symbol of hope unless the story spends that meaning. Do not translate the cup into “blame” and forget they also wash a real cup.",
-          anchor: "It stays itself. The story keeps giving it a larger job. One mention is not a symbol.",
+          bridgeTitle: "The cup stays a cup. A blue shelf is not sadness just because you think of sadness.",
+          bridge: "You can read the cracked cup as a literal object. She hides it, Cal is blamed for it, she returns it, they wash it, the false blame ends. The cup remains a cup. The story also uses its state for the blame: hidden, the blame is false; washed in the open, the blame ends. That second job is symbolism, and the repetition is evidence for it. Repetition is not required. A thing can carry meaning beyond itself once, if the placement, the contrast, or a character’s reaction gives you that evidence. A blue shelf mentioned as a color, with nothing else pointing at it, is not a symbol of sadness. “Blue means sadness” is your association. Do not translate the cup into “blame” and forget they also wash a real cup.",
+          anchor: "It stays itself and carries more. Point at the text. Do not require a repeat, and do not accept a private code.",
           eyebrow: "PLAY 06 · THE SECOND JOB",
           playTitle: "What can the cup carry?",
           playLead: "Hidden, it holds a false blame. Washed in the open, the blame ends. It is still a cup.",
-          focus: "If you cannot point at repetition or a placed weight, do not upgrade a noun.",
+          focus: "Repetition is one kind of evidence. A single placed weight can be another. A mood you brought is neither.",
           next: "Finish this trail",
           tasks: [
             {
               kind: "choice",
               prompt: "What is the careful reading of this cup?",
               options: [
-                { t: "Only a cup. Objects never mean more than themselves.", ok: false, say: "The story keeps matching the cup’s state to the blame’s state. Refusing a second job ignores that pattern. Symbolism (象征) is the pattern, not a mood you add to every noun." },
-                { t: "A real cup that the story also uses for the blame they will not name. It stays a cup.", ok: true, say: "A symbol is an object, person, or event that remains itself and carries a larger meaning the work keeps using. You do not throw away the literal washing. You add the second job the repetition supports." },
-                { t: "Not a cup at all. The word only means “guilt,” so there is nothing to wash.", ok: false, say: "That is how a metaphor can work in one sentence. A symbol in a story is still in the story as a thing. If there is nothing to wash, you deleted the surface." }
+                { t: "Only a cup. Objects never mean more than themselves.", ok: false, say: "The story matches the cup’s state to the blame’s state. Refusing a second job ignores that evidence. Symbolism (象征) is a concrete thing carrying meaning beyond its literal sense. The literal cup still has to stay." },
+                { t: "A real cup that also carries the blame they will not name. It stays a cup. The repetition is evidence, not a rule that a symbol must repeat.", ok: true, say: "A symbol remains itself and carries a further meaning the text supports. Here the repeated match of cup and blame is the evidence. A different text could support a symbol that appears once. You do not throw away the washing." },
+                { t: "Not a cup at all. The word only means “guilt,” so there is nothing to wash.", ok: false, say: "That is how a metaphor can work in one sentence. A symbol in a story is still in the story as a thing. If there is nothing to wash, you deleted the surface. Literal and symbolic meaning can both stand." }
               ]
             },
             {
               kind: "choice",
               label: "One mention",
-              prompt: "A different paragraph says the shelf was blue, once, and never returns to the shelf. Is the shelf a symbol of sadness?",
+              prompt: "Two shelves appear once each. Shelf A is “a blue shelf,” and nothing else points at it. A reader says blue means sadness. Shelf B is the only thing she will not look at, and the paragraph ends on that refusal. Which reading is fair?",
               options: [
-                { t: "Yes. Blue always means sadness.", ok: false, say: "A color tradition is not evidence inside this paragraph. One mention the story does not spend is a detail. Automatic symbols are guesses." },
-                { t: "No. Nothing in the passage keeps using the shelf for a larger meaning.", ok: true, say: "The test matches foreshadowing’s discipline: the later or repeated job earns the name. A symbol you cannot support from the text’s use is a topic you brought." },
-                { t: "It is wordplay. Blue sounds like blew.", ok: false, say: "The paragraph never spends a second meaning of the sound. A pun you invent is not in the text." }
+                { t: "Shelf A is a symbol of sadness, because blue always means that.", ok: false, say: "A color tradition or a private association is not evidence inside this paragraph. You cannot declare a symbol from that alone." },
+                { t: "Neither can be a symbol, because each appears only once.", ok: false, say: "Recurrence is one kind of evidence, not a necessary condition. A single appearance can carry meaning beyond itself when the text places weight on it." },
+                { t: "Shelf B has textual evidence: the refusal and the closing placement. Shelf A does not. One appearance is allowed.", ok: true, say: "A symbol is a concrete thing with a meaning beyond its literal sense, supported by context, placement, contrast, or a character’s reaction. Repetition can help and is not required. “Blue means sadness” is speculation unless this text spends it." }
               ]
             }
           ],
-          name: { title: "Symbolism (象征)", body: "A symbol is a thing in the work — an object, a place, a repeated event — that stays itself and also stands for a larger idea the work keeps using. The cracked cup can remain a cup and carry the blame. Symbolism is that sustained second job. It is not one metaphor in a single sentence, which you translate and leave. It is not a private code in which every blue object means sadness. If the text does not keep using the second meaning, do not award the name. The literal level has to keep working." },
+          name: { title: "Symbolism (象征)", body: "A symbol is a concrete thing in the work — an object, a place, an event — that stays itself and also carries a meaning beyond its literal sense. The cracked cup can remain a cup and carry the blame. Literal and symbolic meaning can coexist. Recurrence is one kind of evidence, not a necessary condition. A single appearance can be symbolic when context, placement, contrast, or a character’s reaction supports the further meaning. A personal association, or a tradition the text never uses, is not enough. Symbolism is not one metaphor you translate and then throw away, and it is not a private code in which every blue object means sadness." },
           exit: "A thing in the story can keep a second job, and a phrase can be a unit. When the words and the situation pull apart on purpose, you still need the kind of pull."
         }
       ]
@@ -653,11 +653,26 @@
           tasks: [
             {
               kind: "choice",
-              lines: ["She waited half the day", "and kept the porch light.", "She did not know what to say.", "The cup was still in sight."],
-              prompt: "What is the rhyme scheme of the line-ends?",
+              lines: [
+                "She waited half the day",
+                "and kept the porch light.",
+                "She did not know what to say.",
+                "The cup was still in sight.",
+                "",
+                "The bus had shut its door.",
+                "The rain began to tick.",
+                "She could not ask for more",
+                "than one dry path of brick.",
+                "",
+                "A coat was on the chair.",
+                "The wool was cold and wet.",
+                "She kept the porch light there",
+                "and would not leave it yet."
+              ],
+              prompt: "What is the rhyme scheme of the line-ends, stanza after stanza?",
               options: [
                 { t: "AABB. The first two lines rhyme, then the next two.", ok: false, say: "Day rhymes with say, not with light. Light rhymes with sight. The pairs are alternating. You labeled a couplet pattern the ends do not have." },
-                { t: "ABAB. Day/say, light/sight.", ok: true, say: "Rhyme scheme (韵式) is the pattern of end rhymes. Same ending sound, same letter, in order. This one alternates: A B A B. Exact rhyme means the ending sounds match, not merely that the lines are about one kitchen." },
+                { t: "ABAB. Day/say and light/sight, then door/more and tick/brick, then chair/there and wet/yet.", ok: true, say: "Rhyme scheme (韵式) is the pattern of end rhymes. Same ending sound, same letter, in order. Each stanza alternates: A B A B. Exact rhyme means the ending sounds match. The poem is about waiting, and the topic is not what makes the pattern." },
                 { t: "No rhyme. The lines are about waiting, and topics are not sounds.", ok: false, say: "The topic is not the rhyme. The sounds at the ends match in pairs. You refused the ear." }
               ]
             },
@@ -824,8 +839,8 @@
           tasks: [
             {
               kind: "choice",
-              lines: ["his true name", "is refused"],
-              prompt: "The line breaks after “name,” so “refused” stands alone. What does that do?",
+              lines: ["his true name", "is refused", "", "not by a shout", "by the quiet", "after the gate", "clicks", "", "the key in his hand", "a cold fish", "", "he does not", "throw it"],
+              prompt: "The line breaks after “name,” so “refused” stands alone before the quiet. What does that do?",
               options: [
                 { t: "Nothing. It is the same sentence either way.", ok: false, say: "In a block, the refusal runs onward. The break makes you arrive on “refused” as its own beat of attention. The silence is the line’s job." },
                 { t: "A stop the sentence’s period had not spent. The refusal gets its own weight.", ok: true, say: "Free verse (自由诗) does not keep a set meter or a required rhyme scheme. It uses the line break as a chosen stop. Moving this break to the middle of “refused” would wreck the pressure. That is the test." },
