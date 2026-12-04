@@ -128,7 +128,45 @@
               ],
               reference: "Someone was in this kitchen not long ago. The oven’s heat is still in the room, and the towel is still dripping onto the chair. The coat on the hook still holds the shape of a person’s shoulders. The passage never says a person just left. Those details are the basis for the inference. It would fail if the next line said the room had been empty all day.",
               okSay: "One possible inference is that someone has just left. Another careful inference could use different details from the same room. The page did not grade the paragraph."
+            },
+            {
+              "kind": "log",
+              "label": "Timed reading · Narrative · The Folded Map",
+              "prompt": "Read the passage silently. Record the seconds you used and the words you missed; enter 0 if you missed none. Then answer the comprehension question. Your rate is information, not a prize.",
+              "entries": [
+                {
+                  "id": "timed-folded-map",
+                  "label": "Narrative · The Folded Map",
+                  "type": "narrative",
+                  "passage": "When the group reached the fork in the trail, everyone stopped. The printed map showed a bridge to the east, but the bridge was hidden behind a wall of young trees. Ben unfolded the map again and checked the small blue line that marked the stream.\n\nA few steps away, the ground was dry and covered with pine needles. On the other side of the trees, Ben could hear water moving over stones. He looked at the map's scale and then at the distance between the fork and the sound.\n\n\"The stream is close,\" he said. \"The bridge may be just beyond those trees.\"\n\nThe others waited while he walked ahead. He did not know the bridge was there yet, but the map and the sound gave him a reason to look.",
+                  "wordCount": 132,
+                  "questions": [
+                    {
+                      "prompt": "Why does Ben think the bridge may be beyond the trees?",
+                      "options": [
+                        {
+                          "t": "The map places a bridge near the stream, and he can hear water nearby",
+                          "ok": true,
+                          "say": "He combines two clues. The passage does not say he has seen the bridge."
+                        },
+                        {
+                          "t": "The group has already crossed the bridge",
+                          "ok": false,
+                          "say": "They are still at the fork and have not found it."
+                        },
+                        {
+                          "t": "The trees are marked as a bridge on the map",
+                          "ok": false,
+                          "say": "The map shows a bridge to the east; the trees are a separate obstacle."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "okSay": "You completed one timed reading and checked its meaning. The record is useful only beside accuracy and comprehension."
             }
+
           ],
           name: { title: "Recall and inference (复述与推断)", body: "Recall answers from what the text states. You can point at it. An inference is a conclusion you draw from evidence, past what the text states outright. A strong inference fits the evidence and can still lose if a later line contradicts it. Do not call an inference a quote. Do not call a quote an inference just because you thought while reading it. Comprehension questions use both, and they are graded differently: one by pointing, one by the fit of the step." },
           exit: "You can tell a step from a quote. You cannot yet tell a checkable claim from a judgment, or a story-statement from a fact about your street."
@@ -174,7 +212,45 @@
                 { t: "“The bridge opened in 1920.”", ok: true, say: "A fact (事实), as we use it here, is a claim that could be checked against evidence. A record could support or contradict the year. That does not mean every stated year in a story is true. It means this kind of claim is checkable rather than a verdict." },
                 { t: "“Bridges are the best buildings.”", ok: false, say: "“Best” is a judgment. No record of an opening date can settle “best.”" }
               ]
+            },
+            {
+              "kind": "log",
+              "label": "Timed reading · Informational · The Garden Notice",
+              "prompt": "Read the passage silently. Record the seconds you used and the words you missed; enter 0 if you missed none. Then answer the comprehension question. Your rate is information, not a prize.",
+              "entries": [
+                {
+                  "id": "timed-garden-notice",
+                  "label": "Informational · The Garden Notice",
+                  "type": "informational",
+                  "passage": "The school garden produced 18 baskets of tomatoes last summer. This year, the garden team planted six more tomato plants and added a second watering can. The notice on the classroom door says the team hopes to collect at least 22 baskets.\n\nThe notice also says, \"Our garden is the best place in the whole town.\" That sentence expresses a judgment. It cannot be checked by counting baskets or plants. Another line says the garden is open to visitors on Friday afternoon. That is a statement people can check by visiting or asking the office.\n\nThe notice mixes numbers, plans, opinions, and practical information. Readers should not treat every sentence as the same kind of claim.",
+                  "wordCount": 116,
+                  "questions": [
+                    {
+                      "prompt": "Which statement is an opinion rather than a checkable fact?",
+                      "options": [
+                        {
+                          "t": "Our garden is the best place in the whole town",
+                          "ok": true,
+                          "say": "“Best” expresses a judgment. The numbers and opening time can be checked."
+                        },
+                        {
+                          "t": "The garden produced 18 baskets last summer",
+                          "ok": false,
+                          "say": "The harvest count can be checked against the garden record."
+                        },
+                        {
+                          "t": "The garden is open to visitors on Friday afternoon",
+                          "ok": false,
+                          "say": "The opening time can be checked with the school."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "okSay": "You completed one timed reading and checked its meaning. The record is useful only beside accuracy and comprehension."
             }
+
           ],
           name: { title: "Fact and opinion (事实与意见)", body: "A fact, in this course, is a claim that can be checked against evidence. An opinion is a judgment of worth, character, beauty, or what ought to be. A text may state either one. Being written down does not turn an opinion into a fact. A further boundary: what a story states is not automatically a fact about the real world. “The door spoke” can be true inside a fantasy and false of your kitchen. Do not treat “the text says so” as the same phrase as “the world is so.”" },
           exit: "You can refuse a verdict and refuse a fantasy-as-kitchen-fact. A reported opinion is about to look like the text’s own opinion."
@@ -251,7 +327,45 @@
                 { t: "It loses. The new line is evidence against it, and you update.", ok: true, say: "That is the point of calling it a prediction rather than a fact. You keep the old evidence, you add the new line, and you do not pretend you knew the refusal all along." },
                 { t: "It becomes a fact, because you said it before the line.", ok: false, say: "Saying a prediction early does not lock it. The text can still contradict you." }
               ]
+            },
+            {
+              "kind": "log",
+              "label": "Timed reading · Narrative · The Spare Key",
+              "prompt": "Read the passage silently. Record the seconds you used and the words you missed; enter 0 if you missed none. Then answer the comprehension question. Your rate is information, not a prize.",
+              "entries": [
+                {
+                  "id": "timed-spare-key",
+                  "label": "Narrative · The Spare Key",
+                  "type": "narrative",
+                  "passage": "On Friday, Noor found a small brass key on the path outside the community hall. A paper tag was tied to it, but the writing had run in the rain. She took it to the front desk instead of trying it in the hall doors.\n\nThe desk worker checked the lost-property book. There was an entry for a key with a blue tag, reported missing by the music teacher. Noor looked again at the wet tag. A thin blue thread was still tied through its hole.\n\nThe music teacher was setting up chairs in the next room. Noor waited while the desk worker called her over. The teacher smiled when she saw the key and said she had been searching for it since morning.",
+                  "wordCount": 124,
+                  "questions": [
+                    {
+                      "prompt": "What is the most reasonable prediction about what the music teacher will do next?",
+                      "options": [
+                        {
+                          "t": "Take the key and return to preparing the room",
+                          "ok": true,
+                          "say": "The teacher recognizes the key and has been looking for it."
+                        },
+                        {
+                          "t": "Ask Noor to unlock every door in the hall",
+                          "ok": false,
+                          "say": "Nothing suggests the key belongs to every door or that Noor should test it."
+                        },
+                        {
+                          "t": "Throw the key away because the tag is wet",
+                          "ok": false,
+                          "say": "The teacher is relieved to see the key, not ready to discard it."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "okSay": "You completed one timed reading and checked its meaning. The record is useful only beside accuracy and comprehension."
             }
+
           ],
           name: { title: "Prediction (预测)", body: "A prediction is an inference about what may happen later, made from evidence you already have. It is not a wish, and it is not a fact. When the passage continues, the prediction can survive or lose. Update it. Do not treat a lucky guess that ignored the page as a skill, and do not treat a fair prediction that later loses as a foolish one." },
           exit: "You can step forward and admit the step might die. Judging whether a choice was a fair one is a different kind of sentence."
@@ -498,7 +612,45 @@
                 { t: "The writer wants you to feel the pause before the confession, so the sentence “It was me” lands as a decision.", ok: true, say: "Author’s intent (作者意图) here means the particular effect recoverable from the choices, not a secret diary. The almost-leaving is a choice that serves the pause. If a later draft cut the pause and started at the speech, this intent would lose its evidence." },
                 { t: "The writer’s private childhood, which you can know without the text.", ok: false, say: "Intent in reading is not mind-reading and not a biography you were not given. If the text does not show the choice, you do not have the intent." }
               ]
+            },
+            {
+              "kind": "log",
+              "label": "Timed reading · Informational · Why the Town Marked the Trail",
+              "prompt": "Read the passage silently. Record the seconds you used and the words you missed; enter 0 if you missed none. Then answer the comprehension question. Your rate is information, not a prize.",
+              "entries": [
+                {
+                  "id": "timed-trail-markers",
+                  "label": "Informational · Why the Town Marked the Trail",
+                  "type": "informational",
+                  "passage": "The town added colored markers to the walking trail after several visitors took the wrong path near the marsh. The markers do not replace the map. They give walkers a quick way to check that they are still on the main route.\n\nBlue markers show the path beside the water. Yellow markers show the short route back to the parking area. At two places, a small sign explains why walkers should stay on the raised path: the ground beside it is soft, and young plants grow there.\n\nThe town's notice is meant to explain the marker system and encourage visitors to use it. It gives practical reasons for the signs. It is not trying to sell a product or tell a story about a lost hiker.",
+                  "wordCount": 126,
+                  "questions": [
+                    {
+                      "prompt": "What is the author's main purpose in this passage?",
+                      "options": [
+                        {
+                          "t": "To explain how the trail markers work and why visitors should follow them",
+                          "ok": true,
+                          "say": "The passage explains the colors, the route, and the reason for staying on the raised path."
+                        },
+                        {
+                          "t": "To persuade readers to buy colored markers for their homes",
+                          "ok": false,
+                          "say": "No product is offered or sold."
+                        },
+                        {
+                          "t": "To tell an adventure story about a lost hiker",
+                          "ok": false,
+                          "say": "No hiker is followed as a character; the passage explains a system."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "okSay": "You completed one timed reading and checked its meaning. The record is useful only beside accuracy and comprehension."
             }
+
           ],
           name: { title: "Purpose (作者目的) and intent (作者意图)", body: "Author’s purpose is the broad job: to inform, to entertain, to persuade, to share an experience, or a combination you can support. Author’s intent, as this course uses it, is the narrower effect the choices aim at — what the writer is trying to get the reader to notice, feel, or reconsider. You infer both from evidence in the text. You do not claim to know private motives the page never cashes. Purpose can be “share an experience” while intent is “make the confession feel costly.” If a choice does not serve the intent you named, drop the intent." },
           exit: "You can say the job and the narrower aim. A lesson that tells you what to do, and an idea about how people work, are still being treated as if they were the main idea."
