@@ -381,6 +381,25 @@
                 { t: "Informative nonfiction. It explains how a card and a fine work, and it keeps “many libraries” and “usually” where the practice is not the same everywhere.", ok: true, say: "The job is explanation. The card identifies the borrower. The library system records the loans and the due dates. A fine is a fee you can look up, not a fact that every town charges the same amount." },
                 { t: "Persuasion. Any mention of a fine is an argument to erase fines.", ok: false, say: "The article does not ask the reader to do something about fines. It explains how the card identifies a borrower and how the system records loans. A later letter could argue. This piece does not." }
               ]
+            },
+            {
+              kind: "write",
+              label: "A stream changed by beavers",
+              minWords: 50,
+              prompt: "Read the article. In one paragraph, explain how a beaver dam changes a stream. Include one effect that can create habitat and one effect that changes or removes habitat. Do not claim that every dam helps every species. The page cannot grade this. Check the lines, revise any unmet line, then look at one possible answer.",
+              passages: [
+                { h: "What a Beaver Dam Changes", t: "Beavers build dams across some streams. They gather branches, sticks, and mud, then place the material across moving water. The dam does not make the stream disappear. It slows the flow, and water spreads behind the barrier to form a pond.\\n\\nA beaver's home is not the dam. The beaver builds a lodge from sticks and mud in or beside the pond. The lodge has entrances under water. A pond with deep water can help protect the beaver as it enters and leaves its home.\\n\\nThe pond changes more than the beaver's home. Wetland plants can grow where the water spreads. Fish, birds, insects, and other animals may use the new habitat. A dam can also catch some of the soil carried by the stream.\\n\\nBut not every plant can live with wet roots. Some trees die when the ground stays flooded, while plants that prefer wet ground may spread. The same change can help one species and make life harder for another. A beaver dam is not simply good or bad for every living thing. Its effects depend on the stream, the land around it, and the species that live there." },
+                { h: "Source note", t: "This course article is an original summary of National Park Service information about beavers, their lodges, and the habitat changes caused by dams. It is not a quotation from a park page." }
+              ],
+              rubric: [
+                "You explain that the dam slows water and forms a pond.",
+                "You distinguish the dam from the beaver's lodge.",
+                "You name one way the pond can create habitat.",
+                "You name one way flooding changes or removes habitat.",
+                "The sentences make one paragraph."
+              ],
+              reference: "A beaver dam slows a stream and allows water to spread into a pond. The beaver lives in a lodge with underwater entrances, not in the dam itself. The pond can support wetland plants, fish, birds, and other animals, and the dam can catch some sediment. But flooding can kill trees that cannot grow in wet ground. The effects depend on the place and the species.",
+              okSay: "The dam changes the water, and the changed water changes the habitat. The page did not grade the paragraph."
             }
           ],
           name: { title: "Informative nonfiction (说明性非虚构)", body: "Informative nonfiction is organized to explain a real subject: what it is, how it works, or how to think about it. It often contains facts, definitions, and sometimes steps or causes inside it. The structure name is the job, not a medal for truth. A passage can be informative in shape and still be mistaken. A story about a person using a hinge is not informative nonfiction just because a hinge is real." },
