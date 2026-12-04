@@ -391,6 +391,25 @@
               ],
               reference: "The child leaves her shadow and carries a lamp that needs no oil, then gives the lamp back and gets the shadow again. The spoon speaks, and the wood treats the light as normal. That wonder runs through the walk, so the shape is a fairy tale’s shape. This telling is new. It is not a folktale a community has passed down, and it is not a report of a real street.",
               okSay: "The trade and the speaking spoon are the wonder. Saying the tale is new keeps the definition honest. The page did not grade the paragraph."
+            },
+            {
+              kind: "write",
+              label: "A tale carried across generations",
+              minWords: 50,
+              prompt: "Read the retelling and its source note. In one paragraph, explain how the repeated bridge encounters build the story, and why the third crossing changes the outcome. Keep the source history separate from the classroom wording. The page cannot grade this. Check the lines, revise any unmet line, then look at one possible answer.",
+              passages: [
+                { h: "The Three Billy Goats Gruff — a classroom retelling", t: "Three goats lived on a hillside where the grass had grown short. Across a stream stood a green meadow. A narrow bridge was the only easy way to reach it. Under the bridge lived a troll who did not like visitors.\\n\\nThe youngest goat came first. Trip-trap, trip-trap went the bridge. The troll climbed out and blocked the way.\\n\\n“I will eat you,” he growled.\\n\\n“Please wait,” said the little goat. “I am small. My brother is coming, and he is bigger.” The troll thought about the larger meal and let him pass.\\n\\nSoon the middle goat crossed. Trip-trap, trip-trap. The troll climbed out again.\\n\\n“I will eat you,” he growled.\\n\\n“Wait for my older brother,” said the middle goat. “He is bigger than I am.” The troll stepped aside, expecting an even larger meal.\\n\\nAt last the biggest goat came. The bridge shook under his hooves. Trip-trap, trip-trap. The troll leaped onto the bridge.\\n\\n“I will eat you,” he shouted.\\n\\nThe biggest goat did not offer another excuse. He lowered his head and charged. His horns struck the troll, who tumbled off the bridge and into the stream. The troll scrambled out on the far bank and ran into the rocks. He did not return.\\n\\nThe three goats climbed the hill and ate the fresh grass. The youngest and middle goats had crossed by delaying the troll. The biggest crossed by facing him. The bridge was still narrow, but it was no longer guarded." },
+                { h: "Source note", t: "This is a simplified classroom retelling of the Norwegian traditional tale “The Three Billy-Goats Gruff,” collected by Peter Christen Asbjørnsen and Jørgen Moe and translated into English by George Webbe Dasent in Popular Tales from the Norse (1859). The wording here is newly written; it is not a verbatim quotation." }
+              ],
+              rubric: [
+                "You name all three crossings, not only the final fight.",
+                "You explain how the first two goats delay the troll and how the third changes the outcome.",
+                "You point to the repeated bridge sound or repeated threat as part of the pattern.",
+                "You distinguish the traditional source from this classroom retelling.",
+                "The sentences make one paragraph."
+              ],
+              reference: "The youngest and middle goats cross by telling the troll to wait for a bigger goat. The repeated threat makes the third crossing expected, but the biggest goat changes the pattern by charging instead of delaying. The source note identifies a Norwegian tale collected by Asbjørnsen and Moe and translated by Dasent. This classroom wording is a new retelling, not the old translation copied word for word.",
+              okSay: "The repeated encounters prepare the third crossing, and the source note tells you what this version is. The page did not grade the paragraph."
             }
           ],
           name: { title: "Folktale and fairy tale (民间故事与童话)", body: "A folktale is a traditional story passed along in a community, not a single modern author’s private invention in the usual way. The group is wide: tricksters, how-something-came-to-be stories, and others. A fairy tale is a traditional wonder story: often an indefinite past, magic or transformation, and a problem solved partly by the marvelous. Fairy tales are part of folk literature. Not every folktale is a fairy tale. An animal that acts like a person is not, by itself, the fairy-tale test. Wonder is." },
