@@ -666,7 +666,7 @@
               label: "A published poem: the wind",
               prompt: "Read the complete poem. What does the second stanza repeat and change?",
               passages: [
-                { h: "Who Has Seen the Wind? — Christina Rossetti", t: "Who has seen the wind?\\nNeither I nor you.\\nBut when the leaves hang trembling,\\nThe wind is passing through.\\n\\nWho has seen the wind?\\nNeither you nor I.\\nBut when the trees bow down their heads,\\nThe wind is passing by." },
+                { h: "Who Has Seen the Wind? — Christina Rossetti", t: "Who has seen the wind?\nNeither I nor you.\nBut when the leaves hang trembling,\nThe wind is passing through.\n\nWho has seen the wind?\nNeither you nor I.\nBut when the trees bow down their heads,\nThe wind is passing by." },
                 { h: "Source note", t: "Christina Rossetti, from Sing-Song: A Nursery Rhyme Book. This poem is in the public domain; the text is checked against the Academy of American Poets." }
               ],
               options: [
@@ -733,7 +733,7 @@
               label: "A complete published poem",
               prompt: "Read all three stanzas. What is the end-rhyme scheme of the first stanza?",
               passages: [
-                { h: "The Swing — Robert Louis Stevenson", t: "How do you like to go up in a swing,\\nUp in the air so blue?\\nOh, I do think it the pleasantest thing\\nEver a child can do!\\n\\nUp in the air and over the wall,\\nTill I can see so wide,\\nRiver and trees and cattle and all\\nOver the countryside—\\n\\nTill I look down on the garden green,\\nDown on the roof so brown—\\nUp in the air I go flying again,\\nUp in the air and down!" },
+                { h: "The Swing — Robert Louis Stevenson", t: "How do you like to go up in a swing,\nUp in the air so blue?\nOh, I do think it the pleasantest thing\nEver a child can do!\n\nUp in the air and over the wall,\nTill I can see so wide,\nRiver and trees and cattle and all\nOver the countryside—\n\nTill I look down on the garden green,\nDown on the roof so brown—\nUp in the air I go flying again,\nUp in the air and down!" },
                 { h: "Source note", t: "Robert Louis Stevenson, from A Child’s Garden of Verses (1885). This poem is in the public domain; the text is checked against the Academy of American Poets." }
               ],
               options: [
